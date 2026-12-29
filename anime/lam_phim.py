@@ -56,12 +56,45 @@ def phan(tam, k):
             if (i - a) % 24 == 0: log(f'khúc {k}: {i - a}/{c - a} ({time.time() - t0:.0f}s)')
         nhip[:] = [time.time(), 150]; f.stdin.close(); assert f.wait() == 0 and not loi, loi
     os.rename(ra + '.t.mp4', ra)
+def chen_kho_nv(phim, bia, kho):
+    """Đè ảnh nhân vật từ kho (kho-mau/ của máy hoặc kho-nhan-vat/ của Rae) lên phim: mỗi người một lượt 4 giây đầu phim,
+    trượt vào từ phải, hít thở/zoom nhẹ. Ảnh bìa cũng ghép nhân vật đầu tiên."""
+    anh = []
+    for nv in kho or []:
+        f = os.path.basename(str(nv.get('file') or nv.get('anh') or ''))
+        duong = os.path.join(O, '..', 'kho-mau' if nv.get('nguon') == 'mau' else 'kho-nhan-vat', f)
+        if f and os.path.exists(duong): anh.append(duong)
+    if not anh: return
+    tam_mp4 = phim + '.kho.mp4'
+    inputs, loc, nhan = ['-i', phim], [], '0:v'
+    for i, a in enumerate(anh[:8]):
+        inputs += ['-loop', '1', '-i', a]
+        bat, tat = 0.5 + i * 4, 4.5 + i * 4
+        # cao 640px, zoom hít thở, trượt vào 0.6s đầu, mờ dần 0.4s cuối
+        loc.append(f"[{i+1}:v]scale=-2:640,"
+                   f"format=rgba,fade=t=in:st={bat}:d=0.4:alpha=1,fade=t=out:st={tat-0.4}:d=0.4:alpha=1[nv{i}]")
+        loc.append(f"[{nhan}][nv{i}]overlay=x='W-w-40+max(0,(0.6-(t-{bat}))/0.6)*300':y='H-h-260+10*sin(t*2)':"
+                   f"enable='between(t,{bat},{tat})'[v{i}]")
+        nhan = f'v{i}'
+    r = subprocess.run([FF, '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(loc),
+                        '-map', f'[{nhan}]', '-map', '0:a?', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast',
+                        '-c:a', 'copy', '-shortest', '-movflags', '+faststart', tam_mp4], capture_output=True, text=True)
+    if r.returncode == 0 and os.path.exists(tam_mp4): os.replace(tam_mp4, phim)
+    else: log('Chèn ảnh kho nhân vật lỗi, giữ phim gốc:', r.stderr[-300:])
+    try:  # bìa: nhân vật đầu tiên đứng góc phải dưới
+        from PIL import Image
+        b = Image.open(bia).convert('RGB'); nv = Image.open(anh[0]).convert('RGB')
+        nv.thumbnail((int(b.width * .52), int(b.height * .62)))
+        b.paste(nv, (b.width - nv.width - 30, b.height - nv.height - 30)); b.save(bia, quality=92)
+    except Exception as e: log('Ghép bìa kho nhân vật lỗi:', e)
+
 def ghep(tam, out):
     d = json.load(open(f'{tam}/du_lieu.json', encoding='utf-8')); os.makedirs(out, exist_ok=True); n = len(d['moc']) - 1; thieu = [k for k in range(n) if not os.path.exists(f'{tam}/hinh_{k:03d}.mp4')]
     if thieu: raise RuntimeError(f'Thiếu {len(thieu)} khúc hình, hãy bấm dựng lại.')
     ten = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFD', d['kb']['ten'].lower().replace('đ', 'd')).encode('ascii', 'ignore').decode()).strip('_')[:50] or 'phim'
     open(f'{tam}/ds.txt', 'w').write(''.join(f"file 'hinh_{k:03d}.mp4'\n" for k in range(n))); subprocess.run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tam}/ds.txt', '-i', f'{tam}/tieng.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', f'{out}/{ten}.mp4'], check=True)
     os.replace(f'{tam}/bia_doc.jpg', f'{out}/bia_doc.jpg')
+    chen_kho_nv(f'{out}/{ten}.mp4', f'{out}/bia_doc.jpg', d['job'].get('kho_nv'))
     return {'ok': True, 'loai': 'anime', 'che': d['job'].get('che', ''), 'kieu': d['kb']['kieu'], 'title': d['kb']['ten'], 'seconds': round(d['T'], 1), 'file': ten + '.mp4', 'co_doc': True, 'canh_bao': d['kb']['bao'][:30], 'bai': d['kb']['bai'][:3000], 'doc_chua_ro': d['doc_chua_ro'], 'cau_mat_tieng': d['cau_mat_tieng'], 'chua_kiem_giong': d['chua_kiem_giong'], 'phut_dung': round((time.time() - d['t0']) / 60, 1), 'script': d['job']['script']}
 XEM = '''([s,o,b])=>{const kb=docKB(s,o);if(!kb.loi.length)return null;dungKB(kb,kb.loi.map(l=>Math.max(.7,l.loi.split(/\\s+/).length/(kb.kieu==='ke'?4.6:4.2))));ENV_=[.5];
  const S=TL_.shots.filter(s=>s.t1-s.t0>.7).slice(0,60),V=kb.tuVe.slice(0,12),n=S.length+V.length,cot=6,w=360,h=640,a=cvs(cot*w,Math.ceil(n/cot)*h),g=a.getContext('2d');window.XT={S,V,cot,w,h,a,g};return{n:S.length,ve:V.map(v=>v.id),cot,tong:n,ten:kb.ten};}'''
