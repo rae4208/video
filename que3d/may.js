@@ -277,7 +277,6 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk) {
 // điểm màn hình trái-phải, gaze hướng mắt, blink, mouth smile/oh/neutral.
 function veActor(nv, px, ground, u, o) {
   const t = o.t || 0, lean = o.lean || 0, dip = o.dip || 0;
-  const quay = kep(o.quay || 0, -1, 1), aq = Math.abs(quay); // -1..1: quay mặt trái/phải, 0 = chính diện
   const xy = (dx, dy) => [px + u * dx, ground + u * dy];
   const pxW = w => Math.max(1, w * u);
   const oval = (c, rx, ry, fill, vien) => {
@@ -296,9 +295,8 @@ function veActor(nv, px, ground, u, o) {
     x.strokeStyle = MUC; x.lineWidth = pxW(vien == null ? 5 : vien); x.stroke();
   };
   const hip = xy(0, -91 + dip + 2 * Math.sin(4 * t));
-  const trunk = (dx, dy) => { const ex = quay * 9 + dx * (1 - .30 * aq); // thân xoay nhẹ theo hướng quay
-    return [hip[0] + u * (Math.cos(lean) * ex - Math.sin(lean) * dy),
-            hip[1] + u * (Math.sin(lean) * ex + Math.cos(lean) * dy)]; };
+  const trunk = (dx, dy) => [hip[0] + u * (Math.cos(lean) * dx - Math.sin(lean) * dy),
+                              hip[1] + u * (Math.sin(lean) * dx + Math.cos(lean) * dy)];
   const shoulder = trunk(0, -62), head = trunk(0, -137);
   const hands = o.hands || [trunk(-59, -6), trunk(59, -6)];
   const bend = o.bend || [1, -1];
@@ -313,19 +311,14 @@ function veActor(nv, px, ground, u, o) {
     pill([fx + 5 * u, fy - 10 * u], 38, 21, 10, nv.giay);
   }
   netU([hip, trunk(0, -79)], 15);
-  elbows.forEach((mid, i) => { // tay xa mờ/nhỏ hơn tay gần khi đứng nghiêng
-    const xa = quay && Math.sign(i ? 1 : -1) !== Math.sign(quay);
-    x.globalAlpha *= xa ? .55 : 1; netU([shoulder, mid, hands[i]], xa ? 8 : 10); x.globalAlpha /= xa ? .55 : 1;
-  });
-  // mặt 3/4: mọi nét mặt/phụ kiện nén ngang + dồn về phía quay
-  const face = (dx, dy) => [head[0] + u * (quay * 30 + dx * (1 - .50 * aq)), head[1] + u * dy];
-  oval(head, 73 * (1 - .20 * aq), 70, GIAY, 8);
+  elbows.forEach((mid, i) => netU([shoulder, mid, hands[i]], 10));
+  const face = (dx, dy) => [head[0] + u * dx, head[1] + u * dy];
+  oval(head, 73, 70, GIAY, 8);
   veGear(nv, face, pill, oval, netU, u, shoulder, trunk);
   const [gx, gy] = o.gaze || [0, 0];
   for (const sign of [-1, 1]) {
     const ex = sign * 25 + 6 + gx * 7, ey = 5 + gy * 7;
-    const xaMat = quay && sign !== Math.sign(quay);
-    oval(face(ex, ey), (o.blink ? 9 : 6) * (xaMat ? .55 : 1), o.blink ? 2 : 12, MUC);
+    oval(face(ex, ey), o.blink ? 9 : 6, o.blink ? 2 : 12, MUC);
     if (!o.blink) oval(face(ex + 2, ey - 4), 2.2, 3, GIAY);
   }
   if (o.mouth === 'oh') oval(face(11, 35), 8, 10, MUC);
@@ -347,14 +340,11 @@ function veNguoi(nv, px, matDat, cao, t, trang) {
   const u = cao / 298, k = trang.k, dir = trang.huong || 1;
   const hipY = -91, shY = -153; // mốc theo mặt đất để tính tay đích
   const T = (dx, dy) => [px + u * dx, matDat + u * dy]; // dy âm = trên mặt đất
-  let lean = Math.sin(t * .9 + nv.pha) * .02 + (trang.noi ? dir * .06 : dir * .045) + (trang.gian ? dir * .07 : 0); // cả hai ngả về phía nhau
+  let lean = Math.sin(t * .9 + nv.pha) * .02 + (trang.noi ? dir * .05 : -dir * .015) + (trang.gian ? dir * .07 : 0);
   let dip = trang.noi ? -Math.abs(Math.sin(t * 6.4 + nv.pha)) * 3 : 0;
-  const quay = trang.quay || 0;
-  // tay gần vươn về phía đối thoại, tay xa thu sát thân (đứng nghiêng)
-  let hands = [T(-59 + (dir < 0 ? 14 : 22), hipY - 6 - (dir < 0 ? 10 : 0)),
-               T(59 - (dir > 0 ? 14 : 22), hipY - 6 - (dir > 0 ? 10 : 0))];
-  // chân bước về phía người đối thoại, chân sau trụ
-  let feet = dir > 0 ? [T(-30, 0), T(52, 0)] : [T(-52, 0), T(30, 0)];
+  let hands = [T(-59, hipY - 6), T(59, hipY - 6)];
+  let feet = [T(-35, 0), T(35, 0)];
+  if (nv.i % 2) feet = [T(-24, 0), T(46, 0)]; else feet = [T(-46, 0), T(24, 0)]; // một chân bước nhẹ
   let mouth = 'smile', gaze = [(trang.nhin || 0), 0];
   const tronDiem = (a, b) => [tron(a[0], b[0], k), tron(a[1], b[1], k)];
   const dat = (tayT, tayP) => { if (tayT) hands[0] = tronDiem(hands[0], tayT); if (tayP) hands[1] = tronDiem(hands[1], tayP); };
@@ -364,7 +354,7 @@ function veNguoi(nv, px, matDat, cao, t, trang) {
     if (dir > 0) hands[1] = w; else hands[0] = w;
   }
   switch (trang.cu) {
-    case 'chi': dat(dir < 0 ? T(-112, shY + 2) : null, dir > 0 ? T(112, shY + 2) : null); lean += dir * .06 * k; break;
+    case 'chi': dat(dir < 0 ? T(-92, shY + 4) : null, dir > 0 ? T(92, shY + 4) : null); lean += dir * .06 * k; break;
     case 'giotay': dat(dir < 0 ? T(-72, shY - 82) : null, dir > 0 ? T(72, shY - 82) : null); break;
     case 'vay': { const w = T(dir * 80 + Math.sin(t * 8) * 12, shY - 86); dat(dir < 0 ? w : null, dir > 0 ? w : null); break; }
     case 'ommat': dat(T(-54, -192), T(66, -192)); lean += .10 * k; mouth = 'frown'; gaze = [0, .8]; break;
@@ -382,9 +372,7 @@ function veNguoi(nv, px, matDat, cao, t, trang) {
   if (trang.noi && trang.mieng > .45 && mouth === 'smile') mouth = 'oh';
   if (trang.gian && mouth === 'smile') mouth = 'neutral';
   const blink = ((t + nv.pha) % 3.4) < .10;
-  x.globalAlpha = trang.mo == null ? 1 : trang.mo;
-  veActor(nv, px, matDat, u, { t: t + nv.pha, lean, dip, hands, feet, gaze, blink, mouth, quay, tear: trang.cu === 'khoc' && k > .3 });
-  x.globalAlpha = 1;
+  veActor(nv, px, matDat, u, { t: t + nv.pha, lean, dip, hands, feet, gaze, blink, mouth, tear: trang.cu === 'khoc' && k > .3 });
   if (trang.noi) { // gạch màu giày dưới chân người nói
     x.strokeStyle = nv.giay; x.lineWidth = 6 * u; x.lineCap = 'round';
     x.beginPath(); x.moveTo(px - 44 * u, matDat + 14 * u); x.lineTo(px + 44 * u, matDat + 14 * u); x.stroke();
@@ -457,31 +445,10 @@ function cauTai(t) {
   for (const c of KB.cau) { if (t >= c.t0) { truoc = hien; hien = c; } else break; }
   return { hien, truoc };
 }
-// Dàn cảnh điện ảnh theo câu: người nói TRƯỚC lệch một bên, lớn nhất, quay 3/4
-// về người nghe; người nghe SAU phía đối diện, nhỏ hơn, quay hẳn về người nói;
-// người thứ ba sâu nhất, nhỏ + mờ. Bên của người nói theo thứ tự vai (chẵn trái).
-function danCanh(cau, tren) {
-  const o = {};
-  const noi = cau && tren.find(n => n.ten === cau.ten);
-  if (!noi || tren.length === 1) {
-    tren.forEach((nv, i) => { o[nv.ten] = { fx: tren.length === 1 ? .5 : .3 + i * .4, fy: .855, s: 1.05, quay: 0, mo: 1, huong: 1 }; });
-    return o;
-  }
-  const ben = (DANH.indexOf(noi) % 2 === 0) ? -1 : 1; // -1 người nói bên trái
-  const khac = tren.filter(n => n !== noi);
-  o[noi.ten] = { fx: .5 + ben * .18, fy: .878, s: 1.04, quay: -ben * .72, mo: 1, huong: -ben };
-  o[khac[0].ten] = { fx: .5 - ben * .26, fy: .812, s: .78, quay: ben * 1, mo: .97, huong: ben };
-  if (khac[1]) o[khac[1].ten] = { fx: .5 - ben * .02, fy: .718, s: .56, quay: ben * .8, mo: .68, huong: ben };
-  return o;
-}
-function tronDan(a, b, k) { // nội suy dàn cảnh khi đổi người nói, không nhảy cắt
-  const o = {};
-  for (const ten in b) {
-    const u = a[ten] || b[ten], v = b[ten];
-    o[ten] = { fx: tron(u.fx, v.fx, k), fy: tron(u.fy, v.fy, k), s: tron(u.s, v.s, k),
-               quay: tron(u.quay, v.quay, k), mo: tron(u.mo, v.mo, k), huong: v.huong };
-  }
-  return o;
+function viTriO(n, i) {
+  if (n === 1) return { fx: 0.5, fy: 0.845, s: 1.06 };
+  if (n === 2) return [{ fx: 0.30, fy: 0.835, s: 1.0 }, { fx: 0.70, fy: 0.855, s: 1.04 }][i];
+  return [{ fx: 0.18, fy: 0.824, s: 0.80 }, { fx: 0.5, fy: 0.862, s: 1.0 }, { fx: 0.82, fy: 0.824, s: 0.80 }][i];
 }
 
 let NEN_ANH = null, NEN_XONG = true;
@@ -509,15 +476,17 @@ window.ve = t => {
   let tren = DANH.slice(0, 3);
   const nguoiNoi = hien ? DANH.find(n => n.ten === hien.ten) : null;
   if (nguoiNoi && !tren.includes(nguoiNoi)) tren = [tren[0], tren[1], nguoiNoi].filter(Boolean);
-  const kDan = hien ? muot((t - hien.t0) / 0.85) : 1;
-  const DAN = tronDan(danCanh(truoc, tren), danCanh(hien, tren), kDan);
-  const oCua = nv => DAN[nv.ten];
+  if (nguoiNoi && tren.length === 3) { // người nói đứng giữa phía trước, cử chỉ không bị che
+    const khac = tren.filter(n => n !== nguoiNoi);
+    tren = [khac[0], nguoiNoi, khac[1]];
+  }
+  const oCua = nv => viTriO(tren.length, tren.indexOf(nv));
 
   // camera: zoom rất nhẹ vào người nói, không rung tay (nét phẳng cần ổn định)
   const dichCam = c => {
     const nv = c && DANH.find(n => n.ten === c.ten);
     if (!nv || !tren.includes(nv)) return { fx: 0.5, z: 1.0 };
-    return { fx: 0.5, z: 1.0 }; // dàn cảnh đã có chiều sâu, camera đứng yên không cắt khung
+    return { fx: 0.5 + (oCua(nv).fx - 0.5) * 0.45, z: 1.04 };
   };
   const camMoi = dichCam(hien), camCu = dichCam(truoc);
   const kCam = hien ? muot((t - hien.t0) / 0.7) : 1;
@@ -537,12 +506,13 @@ window.ve = t => {
     const cu = noi ? cuChi(hien.cu) : '';
     let k = 0;
     if (noi && cu) k = muot((t - hien.t0) / 0.28) * (1 - muot((t - (hien.t1 - 0.30)) / 0.30));
-    const huong = o.huong || 1; // cử chỉ hướng đúng về người đối thoại
+    const doi = nguoiNoi && nguoiNoi !== nv ? nguoiNoi : tren.find(n => n !== nv);
+    const huong = doi ? Math.sign(oCua(doi).fx - o.fx) || 1 : 1;
     const env = KB.env && KB.env.length ? KB.env[kep(Math.floor(t * 60), 0, KB.env.length - 1)] : 0;
     const mieng = noi ? kep(0.25 + env * 0.95 + Math.sin(t * 17 + nv.pha) * 0.14, 0, 1) : 0;
     const gian = noi && /!/.test(hien.loi) ? 0.8 : 0;
-    veNguoi(nv, o.fx * W, o.fy * H, H * 0.44 * o.s, t,
-      { noi, cu, k, huong, mieng, gian, quay: o.quay, mo: o.mo, nhin: huong * (noi ? 0.7 : 1) });
+    veNguoi(nv, o.fx * W, o.fy * H, H * 0.44 * o.s * (noi ? 1.045 : 1), t,
+      { noi, cu, k, huong, mieng, gian, nhin: huong * (noi ? 0.7 : 1) });
   }
   x.setTransform(1, 0, 0, 1, 0, 0);
   if (hien && hien.ket) veKet(hien, t);
