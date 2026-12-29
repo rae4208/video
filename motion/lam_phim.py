@@ -87,6 +87,43 @@ def doc_kich_ban(script, job):
         c['giong'] = giong_cua(c['ten'], vai.get(c['ten'], ''), job)
     return {'ten': ten, 'nhac': nhac, 'vai': vai, 'cau': cau}
 
+def anh_nen(job):
+    """Ảnh nền từ kho (kho-anh-nen/ trong repo) hoặc link trực tiếp -> dataURL jpeg đã thu nhỏ.
+    Lỗi gì cũng trả None để phim vẫn dựng với nền vẽ sẵn."""
+    nen = job.get('nen') or {}
+    if not isinstance(nen, dict):
+        return None
+    try:
+        raw = None
+        f = os.path.basename(str(nen.get('file') or ''))
+        if f:
+            p = os.path.join(O, '..', 'kho-anh-nen', f)
+            if os.path.exists(p):
+                raw = open(p, 'rb').read()
+        if raw is None and str(nen.get('url') or '').startswith('https://'):
+            import urllib.request
+            req = urllib.request.Request(nen['url'], headers={'User-Agent': 'rae-video'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read(8_000_001)
+        if not raw or len(raw) > 8_000_000:
+            return None
+        if not (raw[:3] == b'\xff\xd8\xff' or raw[:8] == b'\x89PNG\r\n\x1a\n' or raw[:4] == b'RIFF'):
+            return None
+        try:
+            from PIL import Image
+            import io
+            im = Image.open(io.BytesIO(raw)).convert('RGB')
+            im.thumbnail((900, 1600))
+            buf = io.BytesIO(); im.save(buf, 'JPEG', quality=82)
+            raw = buf.getvalue(); mime = 'image/jpeg'
+        except Exception:
+            mime = 'image/png' if raw[:8] == b'\x89PNG\r\n\x1a\n' else 'image/webp' if raw[:4] == b'RIFF' else 'image/jpeg'
+        log('Ảnh nền:', nen.get('ten') or f or nen.get('url'), f'{len(raw)//1024}KB')
+        return f"data:{mime};base64," + base64.b64encode(raw).decode()
+    except Exception as e:
+        log('Không dùng được ảnh nền, dựng nền vẽ sẵn:', e)
+        return None
+
 def giong(job, tam):
     import dung_phim as D
     t0 = time.time(); os.makedirs(tam, exist_ok=True)
@@ -109,7 +146,7 @@ def giong(job, tam):
     w, env = D.tron_tieng(tl, G, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam)
     subprocess.run([FF, '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100',
                     '-c:a', 'aac', '-b:a', '160k', f'{tam}/tieng.m4a'], check=True)
-    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env,
+    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job),
                'cau': [{k: c[k] for k in ('t0', 't1', 'ten', 'loi', 'cu', 'canh') if k in c} | ({'ket': c['ket']} if 'ket' in c else {})
                        for c in kb['cau']]}
     N = int(round(T * FPS)); n = max(1, min(20, -(-N // int(KHUC * FPS))))
@@ -122,7 +159,7 @@ def giong(job, tam):
     json.dump(list(range(n)), open(f'{tam}/viec.json', 'w'))
     with sync_playwright() as p:
         b, pg, loi = mo(p)
-        pg.evaluate('d=>datKB(d)', du_lieu)
+        pg.evaluate('d=>datKB(d)', du_lieu); pg.wait_for_function('!window.nenSan || window.nenSan()', timeout=15000)
         dau = next((c for c in du_lieu['cau'] if c['loi']), None)
         bia_t = dau['t0'] + (dau['t1'] - dau['t0']) * .82 if dau else T / 2
         bia = pg.evaluate('t=>ve(t)', bia_t)
@@ -136,7 +173,7 @@ def phan(tam, k):
     a, c = d['moc'][k], d['moc'][k + 1]; ra = f'{tam}/hinh_{k:03d}.mp4'; t0 = time.time()
     with sync_playwright() as p:
         b, pg, loi = mo(p)
-        pg.evaluate('d=>datKB(d)', d['du_lieu'])
+        pg.evaluate('d=>datKB(d)', d['du_lieu']); pg.wait_for_function('!window.nenSan || window.nenSan()', timeout=15000)
         f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS),
                               '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
                               '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',

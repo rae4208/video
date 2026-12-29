@@ -43,6 +43,28 @@ def giong_bac(g):
         if k.lower() == g.lower(): return v
     return g if any(b.lower() in g.lower() for b in GIONG_BAC) else 'Thiện Minh'
 
+
+# ---------------- nguồn giọng: VieNeu / Edge / nhân bản ----------------
+EDGE_GIONG = {'edge:nu': 'vi-VN-HoaiMyNeural', 'edge:nam': 'vi-VN-NamMinhNeural'}
+def doc_edge(chu, giong, p):
+    """Giọng Edge TTS (miễn phí, không key). giong: edge:nu | edge:nam | edge:vi-VN-...Neural"""
+    import asyncio
+    import edge_tts
+    ten = EDGE_GIONG.get(giong.strip().lower(), giong[5:].strip() or 'vi-VN-HoaiMyNeural')
+    mp3 = p + '.mp3'
+    asyncio.run(edge_tts.Communicate(chu, ten, proxy=os.environ.get('https_proxy') or os.environ.get('HTTPS_PROXY') or None).save(mp3))
+    subprocess.run([FF, '-v', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', str(SR), p], check=True)
+    os.remove(mp3)
+def ref_clone(giong, work):
+    """File mẫu nhân bản trong engine/assets/giong -> wav 24kHz mono tối đa 15 giây cho VieNeu."""
+    ten = os.path.basename(giong[6:].strip())
+    src = os.path.join(GOC, 'engine', 'assets', 'giong', ten)
+    if not os.path.exists(src): raise RuntimeError('Không tìm thấy file giọng mẫu trong kho giọng: ' + ten)
+    ref = os.path.join(work, 'ref_' + re.sub(r'[^a-z0-9]+', '_', ten.lower()) + '.wav')
+    if not os.path.exists(ref):
+        subprocess.run([FF, '-v', 'error', '-y', '-i', src, '-ac', '1', '-ar', '24000', '-t', '15', ref], check=True)
+    return ref
+
 def doc_giong(loi, work):
     """Đọc mỗi câu vài lượt, cho Whisper nghe lại, giữ lượt rõ chữ nhất."""
     rx, mp = phat_am(); ra = []
@@ -51,17 +73,26 @@ def doc_giong(loi, work):
             n = int(SR * max(.8, len(l['loi'].split()) / 4.4)); t = np.arange(n) / SR
             ra.append((np.sin(2 * np.pi * 170 * t) * .12 * np.abs(np.sin(t * 13))).astype(np.float32))
         return ra, []
-    from vieneu import Vieneu
-    try: tts = Vieneu(precision='fp32')
-    except TypeError: tts = Vieneu()
-    ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
+    can_vieneu = any(not str(l['giong']).startswith('edge:') for l in loi)
+    tts = None; ds = []
+    if can_vieneu:
+        from vieneu import Vieneu
+        try: tts = Vieneu(precision='fp32')
+        except TypeError: tts = Vieneu()
+        ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
     LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []; giong_cua = []; cam = []
     for i, l in enumerate(loi):
-        chu = sach(l['loi'], rx, mp); gb = giong_bac(l['giong']); g = gb if gb in ds else next((d for d in ds if gb.lower() in d.lower()), next((d for d in ds if 'Thiện Minh' in d), ds[0])); f = []
-        for k in range(LUOT):
+        chu = sach(l['loi'], rx, mp); goc_g = str(l['giong']).strip()
+        if goc_g.startswith(('edge:', 'clone:')): g = goc_g
+        else:
+            gb = giong_bac(goc_g); g = gb if gb in ds else next((d for d in ds if gb.lower() in d.lower()), next((d for d in ds if 'Thiện Minh' in d), ds[0]))
+        f = []
+        for k in range(1 if g.startswith('edge:') else LUOT):
             p = os.path.join(work, f'g{i:03d}_{k}.wav')
             try:
-                tts.save(tts.infer(chu, voice=g), p)
+                if g.startswith('edge:'): doc_edge(chu, g, p)
+                elif g.startswith('clone:'): tts.save(tts.infer(chu, ref_audio=ref_clone(g, work)), p)
+                else: tts.save(tts.infer(chu, voice=g), p)
                 if co_tieng(p): f.append(p)
                 else: log('  câu không ra tiếng, đọc lại', i, k)
             except Exception as e: log('  lỗi giọng', i, k, e)
@@ -86,10 +117,11 @@ def doc_giong(loi, work):
                 d = difflib.SequenceMatcher(None, so_chu(tron(chu)), so_chu(tron(n))).ratio()
                 if d > tot: tot, best, nghe = d, p, n
                 if d > .985: break
-                if q == len(f) and tot < .92 and len(f) < LUOT + 3:          # chưa rõ chữ: đọc thêm lượt
+                if q == len(f) and tot < .92 and len(f) < LUOT + 3 and not giong_cua[i].startswith('edge:'):          # chưa rõ chữ: đọc thêm lượt
                     p2 = os.path.join(work, f'g{i:03d}_{len(f)}.wav')
                     try:
-                        tts.save(tts.infer(chu, voice=giong_cua[i]), p2)
+                        if giong_cua[i].startswith('clone:'): tts.save(tts.infer(chu, ref_audio=ref_clone(giong_cua[i], work)), p2)
+                        else: tts.save(tts.infer(chu, voice=giong_cua[i]), p2)
                         if co_tieng(p2): f.append(p2)
                         else: break
                     except Exception: break

@@ -257,6 +257,7 @@ canvas#c{display:block;max-width:100%;max-height:56vh;width:auto;background:#171
 <div id=anhs></div><div id=khungxem hidden></div>
 <div class=render-box>
 <div class=hai><label>Máy vẽ<select id=mayve><option value="codien">Cổ điển 2.5D</option><option value="three">Three.js 3D</option><option value="motion">Chữ động (hook chữ lớn)</option><option value="que3d">Người que 3D</option></select></label><label>Giọng kể<select id=giongke><option value="">Máy tự chọn</option></select></label><label>Nhạc nền<select id=nhac><option value="">Theo kịch bản</option><option value=tram_lang>Trầm lắng</option><option value=nhe_nhang>Nhẹ nhàng</option><option value=tuoi_sang>Tươi sáng</option><option value=tat>Không nhạc</option></select></label></div>
+<div id=nenBox style="margin:14px 0"><p style="font-weight:800;margin:0 0 4px">Ảnh nền <small style="font-weight:400;opacity:.75">(máy Chữ động / Người que 3D)</small> <a href="/kho-anh-nen" style="font-weight:700">Tìm thêm</a></p><div id=nenDs style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px"></div></div>
 <div id=khoNvBox style="margin:14px 0"><p style="font-weight:800;margin:0 0 4px">Nhân vật từ kho</p><div id=khoNvDs style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px"></div></div>
 <button class="rong to" id=go disabled>Dựng phim</button>
 </div></section>
@@ -359,7 +360,9 @@ $('claudeHook').onclick=async()=>{if(!$('kb').value.trim())return noi('Chưa có
 $('claudeSua').onclick=async()=>{if(!$('kb').value.trim())return noi('Chưa có kịch bản');try{const d=await claudeGoi($('claudeSua'),'sua-kich-ban',{kichBan:$('kb').value,lenh:await lenh()});$('kb').value=d.script;doclai();noi('Claude sửa xong')}catch{}};
 
 const datChe=k=>{che=GOI[k]?k:'ke';for(const x of $('loai').children)x.setAttribute('aria-pressed',String(x.dataset.k===che));$('ytuong').placeholder=GOI[che];layMau(che).catch(()=>{});doclai()};for(const x of $('loai').children)x.onclick=()=>datChe(x.dataset.k)
-for(const g of['Hải Đăng','Quốc Tuấn','Minh Đức','Thiện Minh','Thanh Bình','Xuân Vĩnh','Phạm Tuyên','Thiền Tâm Đức','Trúc Ly','Ngọc Huyền','Ngọc Linh','Mai Anh','Quỳnh Anh','Đoan Trang'])$('giongke').add(new Option(g,g))
+{const og=document.createElement('optgroup');og.label='Edge (miễn phí)';og.append(new Option('Edge nữ HoaiMy','edge:nu'),new Option('Edge nam NamMinh','edge:nam'));$('giongke').append(og);
+ fetch('/api/giong').then(r=>r.json()).then(d=>{if((d.clones||[]).length){const ogc=document.createElement('optgroup');ogc.label='Nhân bản từ kho giọng';for(const c of d.clones)ogc.append(new Option(c.replace(/\.[^.]+$/,'').replace(/_/g,' '),'clone:'+c));$('giongke').append(ogc);try{const s=JSON.parse(nho('amweb')||'{}');if(s.g)$('giongke').value=s.g}catch{}}}).catch(()=>{})}
+{const ogv=document.createElement('optgroup');ogv.label='VieNeu';for(const g of['Hải Đăng','Quốc Tuấn','Minh Đức','Thiện Minh','Thanh Bình','Xuân Vĩnh','Phạm Tuyên','Thiền Tâm Đức','Trúc Ly','Ngọc Huyền','Ngọc Linh','Mai Anh','Quỳnh Anh','Đoan Trang'])ogv.append(new Option(g,g));$('giongke').append(ogv)}
 // ---- kịch bản
 let kbo=null,hen=0,vong=0;const ph=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),tuy=()=>({kieu:che,giongKe:$('giongke').value||null})
 const luu=()=>nho('amweb',JSON.stringify({kb:$('kb').value,y:$('ytuong').value,dai:$('dai').value,che,nhac:$('nhac').value,g:$('giongke').value,may:$('mayve').value,kho_nv:window.khoNvChon?window.khoNvChon():[]}))
@@ -410,7 +413,7 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',el=(t,c,
 function viec(t,s){$('viec').hidden=!t;$('viect').textContent=t||'';$('viecs').textContent=s||''}
 async function theo(id){clearTimeout(hentt);dangdung=true;$('go').disabled=true;$('go').textContent='Đang dựng một phim';try{const s=await api('/api/am/trangthai/'+id);if(s.state==='xong'||s.state==='loi'){nho('amjob',null);dangdung=false;$('go').disabled=!kbo;$('go').textContent='Dựng phim';viec();if(s.state==='xong'){noi('Phim đã xong');dsphim()}else{viec('Phim chưa dựng được',s.error);$('viec').querySelector('i').hidden=true}return}
  const p=s.since?Math.max(0,Math.round((Date.now()-Date.parse(s.since))/60000)):0;$('viec').querySelector('i').hidden=false;viec(s.state==='cho'?'Đang chờ máy dựng':`Đang dựng phim, đã ${p} phút`,'Bạn có thể tắt trang, lát mở lại vẫn thấy.')}catch(e){viec('Đang dựng phim','Mạng chập chờn, sẽ thử lại.')}hentt=setTimeout(()=>theo(id),9000)}
-$('go').onclick=async()=>{if(!kbo)return;if(kbo.thieu.length&&!confirm('Còn '+kbo.thieu.length+' thứ máy chưa vẽ xong ('+kbo.thieu.map(x=>x.ten).join(', ')+'). Vẫn dựng phim với cảnh gần giống?'))return;if(kbo.bao.length&&!confirm(`Còn ${kbo.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/am/tao',{script:$('kb').value,che,nhac:$('nhac').value,giong_ke:$('giongke').value,may:$('mayve').value,kho_nv:window.khoNvChon?window.khoNvChon():[]});nho('amjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
+$('go').onclick=async()=>{if(!kbo)return;if(kbo.thieu.length&&!confirm('Còn '+kbo.thieu.length+' thứ máy chưa vẽ xong ('+kbo.thieu.map(x=>x.ten).join(', ')+'). Vẫn dựng phim với cảnh gần giống?'))return;if(kbo.bao.length&&!confirm(`Còn ${kbo.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/am/tao',{script:$('kb').value,che,nhac:$('nhac').value,giong_ke:$('giongke').value,may:$('mayve').value,kho_nv:window.khoNvChon?window.khoNvChon():[],nen:window.nenChon?window.nenChon():null});nho('amjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
 async function dsphim(){try{if(!window.dsUrl)await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));const{items,an}=await api(window.dsUrl('/api/am/ds')),D=$('ds');DS=items.map(i=>i.title);window.nutCu(D,an,dsphim);D.replaceChildren();if(!items.length)D.innerHTML='<p>Chưa có phim nào trong 2 ngày gần đây. Dựng phim ở bước 3, phim xong sẽ nằm ở đây.</p>'
  for(const i of items){const r=el('div','phim'),g='/am/v/'+i.id,b=el('button','bia');b.setAttribute('aria-label','Xem '+i.title);const m=new Image();m.loading='lazy';m.alt='';m.src=g+'/bia';b.append(m);b.insertAdjacentHTML('beforeend',PLAY);b.onclick=()=>xemTo(g)
  const t=el('div');t.append(el('h4','',i.title),el('small','',ph(i.seconds)+(i.at?' · '+new Date(i.at).toLocaleDateString('vi-VN'):'')));const h=el('div','hang'),a=el('a','nut chinh','Lưu vào máy');a.href=g+'/tai';h.append(a);t.append(h);const mt=i.cau_mat_tieng||[],bao=x=>{const q=el('p','',x);q.style.cssText='color:#b3131f;font-weight:600;margin:8px 0 0';t.append(q)};if(mt.length)bao('Câu bị mất tiếng, cần dựng lại: '+mt.join(' / '));if(i.chua_kiem_giong)bao('Máy chưa kiểm tra được giọng đọc. Hãy nghe lại cả phim trước khi đăng.')
@@ -436,3 +439,23 @@ fetch('/api/kho-nv').then(r=>r.ok?r.json():{items:[],mau:[]}).then(d=>{
 }).catch(()=>{})})();
 </script>
 </html>
+<script>
+(()=>{const ds=document.getElementById('nenDs');if(!ds)return;
+const lay=()=>{try{return JSON.parse(localStorage.getItem('nenChon')||'null')}catch{return null}};
+window.nenChon=()=>lay();
+fetch('/api/anh-nen').then(r=>r.ok?r.json():{items:[]}).then(d=>{
+ const items=d.items||[];const chon=lay();
+ const ve=()=>{ds.innerHTML='';const c=lay();
+  const khong=document.createElement('button');khong.type='button';
+  khong.style.cssText='padding:10px;border:2px solid '+(c?'transparent':'#e8b93e')+';border-radius:14px;background:none;cursor:pointer;color:inherit;font:inherit;font-weight:700';
+  khong.textContent='Không nền';khong.onclick=()=>{localStorage.removeItem('nenChon');ve()};ds.append(khong);
+  for(const a of items){const b=document.createElement('button');b.type='button';
+   b.style.cssText='padding:0;border:2px solid '+(c&&c.id===a.id?'#e8b93e':'transparent')+';border-radius:14px;overflow:hidden;background:none;cursor:pointer;text-align:left;color:inherit';
+   b.innerHTML='<img loading="lazy" src="/anh-nen/anh/'+a.file+'" alt="" style="width:100%;aspect-ratio:9/12;object-fit:cover;display:block"><span style="display:block;padding:6px 8px;font-weight:700;font-size:13px"></span>';
+   b.querySelector('span').textContent=a.ten;
+   b.onclick=()=>{localStorage.setItem('nenChon',JSON.stringify({id:a.id,ten:a.ten,file:a.file,nguon:a.nguon,giay_phep:a.giay_phep,tac_gia:a.tac_gia,trang_nguon:a.trang_nguon,anh_goc:a.anh_goc}));ve()};
+   ds.append(b)}
+  if(!items.length){const p=document.createElement('p');p.style.cssText='opacity:.75;margin:0';p.textContent='Kho trống, bấm Tìm thêm.';ds.append(p)}};
+ ve();
+}).catch(()=>{ds.innerHTML='<p style="opacity:.75;margin:0">Chưa đọc được kho ảnh nền.</p>'})})();
+</script>

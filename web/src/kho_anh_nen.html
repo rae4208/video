@@ -1,0 +1,123 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho ảnh nền — Xưởng video</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#f2f2f4;font:16px/1.5 "Be Vietnam Pro",-apple-system,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 110px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:#9a9aa6;margin:0 0 18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1;min-width:200px;padding:12px 14px;border:1px solid #2a2a33;border-radius:12px;background:#141419;color:inherit;font:inherit}
+button{padding:11px 18px;border:1px solid #2a2a33;border-radius:12px;background:#1b1b22;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+button.chinh{background:#f5c518;border-color:#f5c518;color:#111}
+button[aria-pressed=true]{background:#f5c518;border-color:#f5c518;color:#111}
+.chip{padding:6px 13px;border-radius:999px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.card{background:#141419;border:2px solid #23232c;border-radius:16px;overflow:hidden}
+.card.chon{border-color:#f5c518}
+.card img{width:100%;aspect-ratio:9/12;object-fit:cover;display:block;background:#1d1d26;cursor:zoom-in}
+.in{padding:10px 12px 12px}.in h3{margin:0 0 2px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:#9a9aa6;font-size:13px;margin:0 0 10px}.meta a{color:#c9c9d4}
+.row{display:flex;gap:8px}.row button{flex:1;padding:9px 6px;font-size:14px}
+.row .del{color:#ff8a8a}
+#trangThai{font-weight:700;margin:12px 0 0}#trangThai.loi{color:#ff8a8a}
+#dangChon{background:#1d1a10;border:1px solid #f5c518;border-radius:14px;padding:12px 16px;margin:0 0 16px}
+.rong{color:#9a9aa6;padding:26px 0}
+h2{font-size:20px;margin:30px 0 0}
+#login{max-width:420px;margin:12vh auto;padding:0 18px}
+#sang{position:fixed;inset:0;background:rgba(5,5,9,.94);display:flex;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+#sang img{max-width:94vw;max-height:92vh;border-radius:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style></head><body>
+<div id="login" hidden><h1>Kho ảnh nền</h1>
+<form id="lf"><p><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" style="width:100%;padding:12px;border:1px solid #2a2a33;border-radius:12px;background:#141419;color:inherit;font:inherit"></p>
+<p><button class="chinh" style="width:100%">Vào kho</button></p><p id="pwE" style="color:#ff8a8a;font-weight:700"></p></form></div>
+
+<main id="app" hidden>
+<h1>Kho ảnh nền</h1>
+<p class="sub">Tìm ảnh nền dùng thương mại được, chọn một tấm làm nền phim Chữ động / Người que 3D. Ảnh chọn được lưu vào kho để dùng lại.</p>
+<p id="dangChon" hidden></p>
+<div class="bar">
+<input id="q" placeholder="Tìm ảnh: city night, office, rain street, beach sunset…" autocomplete="off">
+<button id="nguonOv" aria-pressed="true">Openverse</button>
+<button id="nguonPx" aria-pressed="false">Pexels</button>
+<button id="tim" class="chinh">Tìm</button>
+</div>
+<div class="bar" id="chips"></div>
+<p id="trangThai" role="status"></p>
+<div class="grid" id="grid"></div>
+<p><button id="them" hidden>Xem thêm</button></p>
+
+<h2>Ảnh đã lưu trong kho</h2>
+<div class="grid" id="gridKho"></div>
+<p class="rong" id="rongKho" hidden>Kho đang trống. Tìm ảnh ở trên rồi bấm Chọn làm nền.</p>
+</main>
+<div id="sang" hidden><img alt="Ảnh nền"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));
+ if(r.status===401){$('app').hidden=true;$('login').hidden=false;throw Error('Cần đăng nhập')}
+ if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
+const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.className=loi?'loi':''};
+let nguon='openverse',trang=1,pexels=false;
+const GOI=[['Thành phố đêm','city night'],['Văn phòng','modern office'],['Phố mưa','rain street night'],['Biển hoàng hôn','beach sunset'],
+['Rừng','forest fog'],['Quán cà phê','coffee shop interior'],['Phòng khách sang','luxury living room'],['Bệnh viện','hospital corridor'],
+['Trường học','school classroom'],['Núi tuyết','snow mountain'],['Đám cưới','wedding hall'],['Sân thượng','rooftop city view']];
+for(const [nhan,q] of GOI){const b=document.createElement('button');b.className='chip';b.textContent=nhan;
+ b.onclick=()=>{$('q').value=q;tim(1)};$('chips').append(b)}
+function datNguon(n){nguon=n;$('nguonOv').setAttribute('aria-pressed',n==='openverse');$('nguonPx').setAttribute('aria-pressed',n==='pexels');
+ if(n==='pexels'&&!pexels)bao('Pexels chưa gắn key: tạo key miễn phí ở pexels.com/api, thêm secret PEXELS_KEY trong kho GitHub rồi chạy lại workflow Dang trang web. Openverse dùng ngay.',1)}
+$('nguonOv').onclick=()=>datNguon('openverse');
+$('nguonPx').onclick=()=>datNguon('pexels');
+function chonHienTai(){try{return JSON.parse(localStorage.getItem('nenChon')||'null')}catch{return null}}
+function hienChon(){const c=chonHienTai(),e=$('dangChon');
+ if(!c){e.hidden=true;return}
+ e.hidden=false;e.textContent='Đang chọn làm nền: '+c.ten+' ('+c.giay_phep+(c.tac_gia?', '+c.tac_gia:'')+'). Sang trang Anime, máy Chữ động hoặc Người que 3D, rồi Dựng phim.'}
+function the(a,daLuu){const c=document.createElement('article');c.className='card';
+ const chon=chonHienTai();if(chon&&((daLuu&&chon.id===a.id)||(!daLuu&&chon.anh_goc===a.anh)))c.classList.add('chon');
+ c.innerHTML='<img loading="lazy" alt=""><div class="in"><h3></h3><p class="meta"></p><div class="row"></div></div>';
+ const img=c.querySelector('img');img.src=daLuu?'/anh-nen/anh/'+a.file:(a.nho||a.anh);
+ img.onclick=()=>{$('sang').querySelector('img').src=daLuu?'/anh-nen/anh/'+a.file:a.anh;$('sang').hidden=false};
+ c.querySelector('h3').textContent=a.ten||'Ảnh nền';
+ const meta=c.querySelector('.meta');
+ meta.textContent=(a.nguon==='pexels'?'Pexels':'Openverse')+' · '+a.giay_phep+(a.tac_gia?' · '+a.tac_gia:'')+' ';
+ if(a.trang_nguon){const l=document.createElement('a');l.href=a.trang_nguon;l.target='_blank';l.rel='noopener';l.textContent='nguồn';meta.append(l)}
+ const row=c.querySelector('.row');
+ const bChon=document.createElement('button');bChon.className='chinh';bChon.textContent='Chọn làm nền';
+ bChon.onclick=async()=>{bChon.disabled=true;try{
+   let item=a;
+   if(!daLuu){bao('Đang lưu ảnh vào kho…');const d=await api('/api/anh-nen/luu',a);item=d.item}
+   localStorage.setItem('nenChon',JSON.stringify({id:item.id,ten:item.ten,file:item.file,nguon:item.nguon,
+     giay_phep:item.giay_phep,tac_gia:item.tac_gia,trang_nguon:item.trang_nguon,anh_goc:item.anh_goc||a.anh}));
+   bao('Đã chọn nền: '+item.ten);hienChon();taiKho();timLai();
+ }catch(e){bao(e.message,1)}finally{bChon.disabled=false}};
+ row.append(bChon);
+ if(daLuu){const bXoa=document.createElement('button');bXoa.className='del';bXoa.textContent='Xóa';
+  bXoa.onclick=async()=>{if(!confirm('Xóa ảnh nền này khỏi kho?'))return;
+   try{await api('/api/anh-nen/xoa',{id:a.id});
+    const chon=chonHienTai();if(chon&&chon.id===a.id)localStorage.removeItem('nenChon');
+    bao('Đã xóa.');hienChon();taiKho()}catch(e){bao(e.message,1)}};
+  row.append(bXoa)}
+ return c}
+let ketQua=[];
+function timLai(){const g=$('grid');g.innerHTML='';for(const a of ketQua)g.append(the(a,false))}
+async function tim(t){const q=$('q').value.trim();if(!q){bao('Nhập từ khóa đã, tiếng Anh ra nhiều ảnh hơn.',1);return}
+ trang=t;$('tim').disabled=true;bao('Đang tìm trên '+(nguon==='pexels'?'Pexels':'Openverse')+'…');
+ try{const d=await api('/api/anh-nen/tim?q='+encodeURIComponent(q)+'&nguon='+nguon+'&trang='+t);
+  ketQua=t===1?d.items:[...ketQua,...d.items];timLai();
+  $('them').hidden=!d.items.length;
+  bao(d.items.length?'Thấy '+ketQua.length+' ảnh, giấy phép dùng thương mại và sửa được. Bấm ảnh xem to.':'Không thấy ảnh nào, đổi từ khóa khác.');
+ }catch(e){bao(e.message,1)}finally{$('tim').disabled=false}}
+$('tim').onclick=()=>tim(1);
+$('them').onclick=()=>tim(trang+1);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')tim(1)});
+async function taiKho(){const d=await api('/api/anh-nen');pexels=!!d.pexels;
+ const g=$('gridKho');g.innerHTML='';$('rongKho').hidden=d.items.length>0;
+ for(const a of d.items)g.append(the(a,true))}
+$('sang').onclick=()=>$('sang').hidden=true;
+$('lf').onsubmit=async e=>{e.preventDefault();
+ try{await api('/api/login',{pw:$('pw').value});$('login').hidden=true;$('app').hidden=false;taiKho();hienChon()}
+ catch(err){$('pwE').textContent=err.message}};
+(async()=>{try{await taiKho();$('app').hidden=false;hienChon();$('q').value='city night';tim(1)}catch(e){}})();
+</script>
+</body></html>

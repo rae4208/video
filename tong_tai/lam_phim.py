@@ -34,7 +34,13 @@ def lam(job, out, gd=None, che='ca'):
         br, pg, loi, kb = mo(p, job['script']); D.log('Phim:', kb['ten'], len(kb['loi']), 'câu', 'Lưu ý:', kb['bao'], loi)
         if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu thoại nào đúng dạng "Tên (nét mặt): lời". Hãy xem kịch bản mẫu.')
         if gd: giong = [D.doc_wav(f'{gd}/{i:02d}.wav') for i in range(len(kb['loi']))]
-        else: giong, kt = D.doc_giong(kb['loi'], tam)
+        else:
+            gk = str(job.get('giong_ke') or '')
+            if gk.startswith(('edge:', 'clone:')):
+                co_ke = any(l.get('ke') for l in kb['loi'])
+                for l in kb['loi']:
+                    if l.get('ke') or not co_ke: l['giong'] = gk
+            giong, kt = D.doc_giong(kb['loi'], tam)
         if kb['kieu'] == 'ke': giong = [nhanh(x, 1.1) for x in giong]
         D.log(f'Giọng xong sau {time.time() - t0:.0f}s'); dai = [round(len(x) / D.SR, 3) for x in giong]; tl = pg.evaluate('d=>dung(kb,d)', dai)
         w, env = D.tron_tieng(tl, giong, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam); json.dump({'script': job['script'], 'dai': dai, 'env': env}, open(f'{tam}/du_lieu.json', 'w', encoding='utf-8'), ensure_ascii=False)

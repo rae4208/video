@@ -95,6 +95,12 @@ function veNen(loai, t) {
   let g = x.createLinearGradient(0, -H * 0.1, 0, chan);
   g.addColorStop(0, m.tuong1); g.addColorStop(1, m.tuong2);
   x.fillStyle = g; x.fillRect(x0, -H * 0.1, x1 - x0, chan + H * 0.1);
+  if (NEN_ANH) { // ảnh nền phủ phần tường, sàn vẽ vẫn giữ để nhân vật đứng có bóng
+    x.save(); x.beginPath(); x.rect(x0, -H * 0.1, x1 - x0, chan + H * 0.1); x.clip();
+    x.drawImage(NEN_ANH, -W * 0.08, -H * 0.06, W * 1.16, H * 1.16);
+    x.fillStyle = 'rgba(10,12,24,.14)'; x.fillRect(x0, -H * 0.1, x1 - x0, chan + H * 0.1);
+    x.restore();
+  }
   // vệt sáng hắt từ cửa sổ / đèn
   g = x.createRadialGradient(W * 0.78, H * 0.2, 10, W * 0.78, H * 0.2, W * 0.85);
   g.addColorStop(0, m.sang + '55'); g.addColorStop(1, m.sang + '00');
@@ -570,7 +576,28 @@ function viTriO(n, i) { // vị trí ô đứng theo số người trên khung
   return [{ fx: 0.205, fy: 0.840, s: 0.94 }, { fx: 0.5, fy: 0.868, s: 1.05 }, { fx: 0.795, fy: 0.840, s: 0.94 }][i];
 }
 
-window.datKB = d => { KB = d; dungDanhSach(); };
+
+// Ảnh nền từ kho (dataURL trong du_lieu.nen): làm mờ + tối sẵn, thay tường vẽ.
+let NEN_ANH = null, NEN_XONG = true;
+function datNenAnh(src) {
+  NEN_ANH = null; NEN_XONG = !src;
+  if (!src) return;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = Math.round(W / 2); c.height = Math.round(H / 2);
+    const g = c.getContext('2d');
+    const k = Math.max(c.width / img.width, c.height / img.height) * 1.06;
+    try { g.filter = 'blur(2px) brightness(.85) saturate(1.08)'; } catch (e) { /* trình duyệt cũ */ }
+    g.drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k);
+    g.filter = 'none'; g.fillStyle = 'rgba(8,10,20,.10)'; g.fillRect(0, 0, c.width, c.height);
+    NEN_ANH = c; NEN_XONG = true;
+  };
+  img.onerror = () => { NEN_XONG = true; };
+  img.src = src;
+}
+window.nenSan = () => NEN_XONG;
+
+window.datKB = d => { KB = d; datNenAnh(d.nen); dungDanhSach(); };
 window.san = () => true;
 window.ve = t => {
   const { hien, truoc } = cauTai(t);

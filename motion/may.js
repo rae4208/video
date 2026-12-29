@@ -131,8 +131,30 @@ function boCuc(c) {
   return { co: coNho, dong: [], cao: 0, caoDong: coNho * 1.27, hien };
 }
 
+
+/* Ảnh nền từ kho (dataURL trong du_lieu.nen): vẽ mờ + tối sẵn một lần, zoom chậm khi chiếu. */
+let NEN_ANH = null, NEN_XONG = true;
+function datNenAnh(src) {
+  NEN_ANH = null; NEN_XONG = !src;
+  if (!src) return;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = Math.round(W / 2); c.height = Math.round(H / 2);
+    const g = c.getContext('2d');
+    const k = Math.max(c.width / img.width, c.height / img.height) * 1.06;
+    try { g.filter = 'blur(3px) brightness(.78) saturate(1.12)'; } catch (e) { /* trình duyệt cũ */ }
+    g.drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k);
+    g.filter = 'none'; g.fillStyle = 'rgba(10,6,16,.16)'; g.fillRect(0, 0, c.width, c.height);
+    NEN_ANH = c; NEN_XONG = true;
+  };
+  img.onerror = () => { NEN_XONG = true; };
+  img.src = src;
+}
+window.nenSan = () => NEN_XONG;
+
 window.datKB = function (d) {
   KB = d;
+  datNenAnh(d.nen);
   let daHook = false;
   for (const c of KB.cau) {
     c.tu = c.loi ? tachTu(c.loi) : [];
@@ -192,10 +214,15 @@ function lopVien() {
   return c;
 }
 function veNen(t, nenA, nenB, k, luc) {
-  const g = x.createLinearGradient(0, 0, W * 0.35, H);
-  g.addColorStop(0, tron(nenA.tren, nenB.tren, k));
-  g.addColorStop(1, tron(nenA.duoi, nenB.duoi, k));
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (NEN_ANH) {
+    const zoom = 1.04 + 0.07 * kep(t / Math.max(1, (KB && KB.T) || 1), 0, 1);
+    x.drawImage(NEN_ANH, W * (1 - zoom) / 2, H * (1 - zoom) / 2, W * zoom, H * zoom);
+  } else {
+    const g = x.createLinearGradient(0, 0, W * 0.35, H);
+    g.addColorStop(0, tron(nenA.tren, nenB.tren, k));
+    g.addColorStop(1, tron(nenA.duoi, nenB.duoi, k));
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
 
   x.save();
   x.globalCompositeOperation = 'lighter';

@@ -1,0 +1,68 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho giọng — Xưởng video của Rae</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a10;color:#f2f2f4;font:16px/1.5 "Be Vietnam Pro",-apple-system,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 90px}h1{font-size:30px;margin:0 0 6px}.sub{color:#9a9aa8;margin:0 0 22px}
+.panel{background:#14141e;border:1px solid #262636;border-radius:16px;padding:20px;margin-bottom:18px}
+label{display:block;font-weight:700;margin:12px 0 4px}input{width:100%;padding:11px 13px;border:1px solid #2c2c3c;border-radius:12px;background:#0f0f16;color:#f2f2f4;font:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid #2c2c3c;background:#1b1b28;color:#f2f2f4;font-weight:700;cursor:pointer;padding:0 16px}
+button.chinh{background:#ff5c39;border-color:#ff5c39;color:#fff}button.del{color:#ff8a7a}
+.card{display:flex;gap:14px;align-items:center;background:#14141e;border:1px solid #262636;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.card b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}audio{max-width:280px;height:40px}
+#tt{font-weight:700;margin:12px 0 0}#tt.loi{color:#ff8a7a}.rong{color:#9a9aa8;text-align:center;padding:30px 10px}
+#login{max-width:420px;margin:12vh auto;padding:0 20px}[hidden]{display:none!important}
+@media(max-width:640px){.card{flex-wrap:wrap}audio{max-width:100%;flex:1}}
+</style></head><body>
+<div id="login" hidden><div class="panel"><h1 style="font-size:26px">Kho giọng</h1>
+<form id="lf"><label>Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
+<p><button class="chinh" style="width:100%">Vào kho</button></p><p id="pwE" style="color:#ff8a7a;font-weight:700"></p></form></div></div>
+
+<main id="app" hidden>
+<h1>Kho giọng</h1>
+<p class="sub">Tải mẫu giọng 5–15 giây, đặt tên. Khi dựng phim, chọn giọng nhân bản này ở ô Giọng kể. Mẫu rõ, ít tạp âm thì giọng nhân bản càng giống.</p>
+
+<section class="panel">
+<label>Tên giọng</label><input id="ten" placeholder="Ví dụ: giọng kể của tôi">
+<label>File ghi âm (wav, mp3, m4a, ogg, webm)</label><input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm">
+<p><button class="chinh" id="them">Thêm vào kho</button></p>
+<p id="tt"></p>
+</section>
+
+<section><div id="ds"></div><p class="rong" id="rong" hidden>Kho chưa có giọng nhân bản nào.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const d=await r.json().catch(()=>({}));if(r.status===401)throw Object.assign(Error('login'),{login:1});if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d};
+const tt=(s,loi)=>{const e=$('tt');e.textContent=s;e.className=loi?'loi':''};
+async function tai(){
+  const d=await api('/api/giong');const ds=$('ds');ds.replaceChildren();
+  $('rong').hidden=!!(d.clones||[]).length;
+  for(const f of d.clones||[]){
+    const c=document.createElement('div');c.className='card';
+    const b=document.createElement('b');b.textContent=f.replace(/\.[^.]+$/,'').replace(/_/g,' ');
+    const a=document.createElement('audio');a.controls=true;a.preload='none';a.src='/kho-giong/mau/'+encodeURIComponent(f);
+    const x=document.createElement('button');x.className='del';x.textContent='Xóa';
+    x.onclick=async()=>{if(!confirm('Xóa giọng '+b.textContent+'?'))return;x.disabled=true;
+      try{await api('/api/giong/xoa',{file:f});tt('Đã xóa '+b.textContent);tai()}catch(e){tt(e.message,1);x.disabled=false}};
+    c.append(b,a,x);ds.append(c);
+  }
+}
+$('them').onclick=async()=>{
+  const f=$('file').files[0],ten=$('ten').value.trim();
+  if(!ten)return tt('Đặt tên giọng đã.',1);
+  if(!f)return tt('Chọn file ghi âm đã.',1);
+  if(f.size>4500000)return tt('File quá lớn, ghi 5–15 giây thôi.',1);
+  $('them').disabled=true;tt('Đang tải lên…');
+  try{
+    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+    const ext=(f.name.split('.').pop()||'m4a').toLowerCase();
+    await api('/api/giong',{name:ten,b64,ext});
+    tt('Đã thêm giọng '+ten+'. Sang trang Anime chọn ở ô Giọng kể.');
+    $('ten').value='';$('file').value='';tai();
+  }catch(e){tt(e.message,1)}finally{$('them').disabled=false}
+};
+$('lf').onsubmit=async e=>{e.preventDefault();
+  try{await api('/api/login',{pw:$('pw').value});$('login').hidden=true;$('app').hidden=false;tai()}
+  catch(err){$('pwE').textContent='Sai mật khẩu'}};
+(async()=>{try{await tai();$('app').hidden=false}catch(e){if(e.login)$('login').hidden=false;else{$('app').hidden=false;tt(e.message,1)}}})();
+</script></body></html>

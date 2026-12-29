@@ -6,7 +6,9 @@ import PH_PAGE from './phim_hay.html';
 import KT_PAGE from './kich_tinh.html';
 import AM_PAGE from './anime.html';
 import SUA_CANH from './sua_canh.html';
-import KHO_NV_PAGE from './kho_nhan_vat.html'; // kho nhân vật của Rae     // bảng sửa từng cảnh
+import KHO_NV_PAGE from './kho_nhan_vat.html';
+import KHO_GIONG_PAGE from './kho_giong.html';
+import KHO_ANH_PAGE from './kho_anh_nen.html'; // kho ảnh nền Openverse/Pexels // kho nhân vật của Rae     // bảng sửa từng cảnh
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
 
 const WF = 'render.yml';
@@ -366,6 +368,68 @@ async function khoMauList(env) { // kho mẫu có sẵn của máy gốc: kho-ma
   } catch (e) { return []; }
 }
 
+// ---------- KHO ẢNH NỀN: Openverse (không cần key) + Pexels (secret PEXELS_KEY) ----------
+// Ảnh đã chọn lưu vào kho-anh-nen/ trong repo như kho nhân vật, máy dựng đọc thẳng từ checkout.
+const KHO_ANH = 'kho-anh-nen';
+const anhCache = new Map(); // cache nhẹ kết quả tìm kiếm trong isolate
+async function khoAnhList(env) {
+  const r = await gh(env, `/contents/${KHO_ANH}/index.json`);
+  if (!r.ok) return { list: [], sha: null };
+  const j = await r.json();
+  try {
+    const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    const list = JSON.parse(txt);
+    return { list: Array.isArray(list) ? list : [], sha: j.sha };
+  } catch (e) { return { list: [], sha: j.sha }; }
+}
+async function khoAnhSave(env, list, sha, message) {
+  const r = await gh(env, `/contents/${KHO_ANH}/index.json`, { method: 'PUT', body: JSON.stringify({ message, content: b64utf8(JSON.stringify(list, null, 2) + '\n'), sha: sha || undefined }) });
+  if (!r.ok) throw new Error('Không lưu được kho ảnh nền: ' + r.status);
+}
+function nenChon(d) { // ảnh nền gửi kèm lệnh dựng phim
+  if (!d || typeof d !== 'object') return null;
+  const file = String(d.file || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 100);
+  const url = String(d.url || '').slice(0, 600);
+  const out = { id: String(d.id || '').replace(/[^a-z0-9-]/g, '').slice(0, 80), ten: String(d.ten || '').slice(0, 120),
+    nguon: d.nguon === 'pexels' ? 'pexels' : 'openverse', giay_phep: String(d.giay_phep || '').slice(0, 60),
+    tac_gia: String(d.tac_gia || '').slice(0, 120), trang_nguon: /^https:\/\//.test(String(d.trang_nguon || '')) ? String(d.trang_nguon).slice(0, 400) : '' };
+  if (file && /\.(jpe?g|png|webp)$/i.test(file)) out.file = file;
+  else if (/^https:\/\//.test(url)) out.url = url;
+  else return null;
+  return out;
+}
+async function timAnhNen(env, q, nguon, trang) {
+  const key = nguon + '|' + q.toLowerCase() + '|' + trang;
+  const cu = anhCache.get(key);
+  if (cu && Date.now() - cu.t < 600000) return cu.d;
+  let items;
+  if (nguon === 'pexels') {
+    if (!env.PEXELS_KEY) { const e = new Error('Chưa gắn key Pexels. Tạo key miễn phí ở pexels.com/api rồi thêm secret PEXELS_KEY trong kho GitHub và chạy lại workflow "Dang trang web". Openverse dùng ngay không cần key.'); e.status = 400; throw e; }
+    const r = await fetch('https://api.pexels.com/v1/search?' + new URLSearchParams({ query: q, per_page: '24', page: String(trang), orientation: 'portrait' }),
+      { headers: { authorization: env.PEXELS_KEY } });
+    if (!r.ok) { const e = new Error('Pexels lỗi ' + r.status + (r.status === 401 ? ' (key sai?)' : '')); e.status = 502; throw e; }
+    const d = await r.json();
+    items = (d.photos || []).map(a => ({ id: 'px' + a.id, ten: a.alt || q, anh: a.src.large2x || a.src.large, nho: a.src.medium,
+      nguon: 'pexels', giay_phep: 'Pexels License', tac_gia: a.photographer || '', trang_nguon: a.url,
+      rong: a.width, cao: a.height }));
+  } else {
+    const u = 'https://api.openverse.org/v1/images/?' + new URLSearchParams({ q, license_type: 'commercial,modification',
+      page_size: '24', page: String(trang), filter_dead: 'false',
+      fields: 'id,title,url,thumbnail,license,license_version,creator,foreign_landing_url,width,height,source' });
+    const r = await fetch(u, { headers: { 'user-agent': 'rae-video (xuong video ca nhan)' } });
+    if (r.status === 429) { const e = new Error('Openverse đang giới hạn lượt tìm ẩn danh, chờ khoảng một phút rồi tìm lại. Ảnh đã lưu trong kho vẫn dùng bình thường.'); e.status = 429; throw e; }
+    if (!r.ok) { const e = new Error('Openverse lỗi ' + r.status); e.status = 502; throw e; }
+    const d = await r.json();
+    items = (d.results || []).filter(a => a.url).map(a => ({ id: 'ov' + a.id, ten: a.title || q, anh: a.url, nho: a.thumbnail || a.url,
+      nguon: 'openverse', giay_phep: ('CC ' + String(a.license || '').toUpperCase() + ' ' + (a.license_version || '')).trim(),
+      tac_gia: a.creator || '', trang_nguon: a.foreign_landing_url || '', rong: a.width, cao: a.height }));
+  }
+  const d = { items, trang };
+  anhCache.set(key, { t: Date.now(), d });
+  if (anhCache.size > 60) anhCache.delete(anhCache.keys().next().value);
+  return d;
+}
+
 // ---------- trạng thái một video ----------
 async function status(env, id, loai = 'job', wf = WF) {
   const rel = await ghJson(env, `/releases/tags/${loai}-${id}`);
@@ -431,6 +495,12 @@ export default {
     }
     if (p === '/kho-nhan-vat' || p === '/kho-nhan-vat/') {
       return trang(KHO_NV_PAGE);
+    }
+    if (p === '/kho-giong' || p === '/kho-giong/') {
+      return trang(KHO_GIONG_PAGE);
+    }
+    if (p === '/kho-anh-nen' || p === '/kho-anh-nen/') {
+      return trang(KHO_ANH_PAGE);
     }
     // ---------- biểu tượng ứng dụng (thêm vào màn hình chính) ----------
     if (p === '/apple-touch-icon.png' || p === '/apple-touch-icon-precomposed.png' || p === '/icon-180.png' || p === '/icon-512.png' || p === '/favicon.ico') {
@@ -514,6 +584,67 @@ export default {
         if (cur && cur.sha) await gh(env, `/contents/${KHO_NV}/${nv.file}`, { method: 'DELETE', body: JSON.stringify({ message: 'Kho nhân vật: xóa ảnh ' + nv.ten, sha: cur.sha }) });
         const fresh = await khoNvList(env);
         await khoNvSave(env, fresh.list.filter(x => x.id !== nv.id), fresh.sha, 'Kho nhân vật: xóa ' + nv.ten);
+        return json({ ok: true });
+      }
+
+      // ---------- KHO ẢNH NỀN ----------
+      if (p === '/api/anh-nen' && req.method === 'GET') {
+        const { list } = await khoAnhList(env);
+        return json({ items: list, pexels: !!env.PEXELS_KEY });
+      }
+      if (p === '/api/anh-nen/tim' && req.method === 'GET') {
+        const q = String(url.searchParams.get('q') || '').trim().slice(0, 80);
+        if (!q) return err('Nhập từ khóa tìm ảnh nền đã.');
+        const nguon = url.searchParams.get('nguon') === 'pexels' ? 'pexels' : 'openverse';
+        const trangSo = Math.min(20, Math.max(1, parseInt(url.searchParams.get('trang') || '1', 10) || 1));
+        try { return json(await timAnhNen(env, q, nguon, trangSo), 200, { 'cache-control': 'private, max-age=300' }); }
+        catch (e) { return err(e.message, e.status || 502); }
+      }
+      let kan = p.match(/^\/anh-nen\/anh\/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp))$/i);
+      if (kan) {
+        const r = await rawFile(env, `${KHO_ANH}/${kan[1]}`);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        const ct = /\.png$/i.test(kan[1]) ? 'image/png' : /\.webp$/i.test(kan[1]) ? 'image/webp' : 'image/jpeg';
+        return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=86400' } });
+      }
+      if (p === '/api/anh-nen/luu' && req.method === 'POST') {
+        const d = await req.json();
+        const anhUrl = String(d.anh || '');
+        if (!/^https:\/\//.test(anhUrl) || anhUrl.length > 600) return err('Link ảnh không hợp lệ.');
+        const { list } = await khoAnhList(env);
+        const daCo = list.find(x => x.anh_goc === anhUrl);
+        if (daCo) return json({ ok: true, item: daCo, da_co: true });
+        const r = await fetch(anhUrl, { headers: { 'user-agent': 'rae-video' }, redirect: 'follow' });
+        if (!r.ok) return err('Không tải được ảnh từ nguồn (' + r.status + ').', 502);
+        const ct = r.headers.get('content-type') || '';
+        const ext = /png/.test(ct) ? 'png' : /webp/.test(ct) ? 'webp' : /jpe?g/.test(ct) ? 'jpg' : '';
+        if (!ext) return err('Nguồn không trả về ảnh JPG/PNG/WebP.');
+        const buf = new Uint8Array(await r.arrayBuffer());
+        if (buf.length < 5000 || buf.length > 6_000_000) return err('Ảnh quá nhỏ hoặc quá lớn (tối đa 6 MB).');
+        let bin = '';
+        for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+        const ten = String(d.ten || 'Ảnh nền').split(/\s+/).join(' ').trim().slice(0, 120) || 'Ảnh nền';
+        const id = phSlug(ten).replace(/_/g, '-') + '-' + Date.now().toString(36).slice(-4);
+        const file = id + '.' + ext;
+        const up = await gh(env, `/contents/${KHO_ANH}/${file}`, { method: 'PUT', body: JSON.stringify({ message: 'Kho ảnh nền: thêm ' + ten, content: btoa(bin) }) });
+        if (!up.ok) return err('Không lưu được ảnh: ' + up.status, 500);
+        const entry = { id, ten, file, nguon: d.nguon === 'pexels' ? 'pexels' : 'openverse',
+          giay_phep: String(d.giay_phep || '').slice(0, 60), tac_gia: String(d.tac_gia || '').slice(0, 120),
+          trang_nguon: /^https:\/\//.test(String(d.trang_nguon || '')) ? String(d.trang_nguon).slice(0, 400) : '',
+          anh_goc: anhUrl };
+        const fresh = await khoAnhList(env);
+        await khoAnhSave(env, [...fresh.list, entry], fresh.sha, 'Kho ảnh nền: ghi ' + ten);
+        return json({ ok: true, item: entry });
+      }
+      if (p === '/api/anh-nen/xoa' && req.method === 'POST') {
+        const d = await req.json();
+        const { list } = await khoAnhList(env);
+        const it = list.find(x => x.id === d.id);
+        if (!it) return err('Không thấy ảnh này trong kho.', 404);
+        const cur = await ghJson(env, `/contents/${KHO_ANH}/${it.file}`);
+        if (cur && cur.sha) await gh(env, `/contents/${KHO_ANH}/${it.file}`, { method: 'DELETE', body: JSON.stringify({ message: 'Kho ảnh nền: xóa ảnh ' + it.ten, sha: cur.sha }) });
+        const fresh = await khoAnhList(env);
+        await khoAnhSave(env, fresh.list.filter(x => x.id !== it.id), fresh.sha, 'Kho ảnh nền: xóa ' + it.ten);
         return json({ ok: true });
       }
       // ---------- PHIM HAY ----------
@@ -624,7 +755,7 @@ export default {
         if (script.length > 40000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const may = MAY_WF[d.may] ? d.may : 'codien';
-        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').slice(0, 30), may, kho_nv: khoNvChon(d.kho_nv) });
+        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), may, kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen) });
         const r = await gh(env, `/actions/workflows/${MAY_WF[may] || AM_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });
@@ -689,7 +820,7 @@ export default {
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 45000) return err('Kịch bản quá dài (tối đa khoảng 20 phút). Hãy chia thành nhiều tập.');
         const id = (d.che === 'duhoc' ? 'dh' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, kho_nv: khoNvChon(d.kho_nv) });
+        const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen) });
         const r = await gh(env, `/actions/workflows/${KT_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });
@@ -923,6 +1054,23 @@ export default {
         const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: 'Giọng mẫu: ' + safe, content: b64, sha: old && old.sha }) });
         if (!r.ok) return err('Không lưu được giọng: ' + r.status, 500);
         return json({ ok: true, file: `${safe}.${e}` });
+      }
+      if (p === '/api/giong/xoa' && req.method === 'POST') {
+        const { file } = await req.json().catch(() => ({}));
+        const ten = String(file || '').split('/').pop();
+        if (!/^[a-z0-9_.-]+\.(wav|mp3|m4a|aac|ogg|webm)$/i.test(ten)) return err('File giọng không hợp lệ.');
+        const cur = await ghJson(env, `/contents/engine/assets/giong/${ten}`);
+        if (!cur || !cur.sha) return err('Không thấy giọng này trong kho.', 404);
+        const r = await gh(env, `/contents/engine/assets/giong/${ten}`, { method: 'DELETE', body: JSON.stringify({ message: 'Kho giọng: xóa ' + ten, sha: cur.sha }) });
+        if (!r.ok) return err('Không xóa được: ' + r.status, 500);
+        return json({ ok: true });
+      }
+      let kg = p.match(/^\/kho-giong\/mau\/([a-zA-Z0-9_.-]+\.(?:wav|mp3|m4a|aac|ogg|webm))$/i);
+      if (kg) {
+        const r = await rawFile(env, `engine/assets/giong/${kg[1]}`);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        const ct = { wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', webm: 'audio/webm' }[kg[1].split('.').pop().toLowerCase()] || 'audio/mpeg';
+        return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=3600' } });
       }
       if (p === '/api/claude' && req.method === 'POST') {
         try { return json(await claudeTask(env, await req.json().catch(() => ({})))); }
