@@ -275,9 +275,15 @@ function veNguoi(nv, px, matDat, cao, t, trang) {
   if (trang.cu === 'gatdau') dauY += Math.abs(Math.sin(t * 5.2)) * R * 0.20 * k;
   if (trang.cu === 'ommat' || trang.cu === 'khoc') dauY += R * 0.22 * k;
 
-  // chân: bàn chân cố định trên sàn, gối hai đoạn
-  const dung = ch * 0.105;
-  let chanT = [px - dung, matDat], chanP = [px + dung, matDat];
+  // chân: đứng tự nhiên như mẫu Stick-Films — hai giày sát nhau, một chân
+  // hơi bước, gối cong rất nhẹ gần thẳng hàng hông-cổ chân (không dang thoi)
+  const buoc = (nv.i % 2 ? 1 : -1);            // chân bước luân phiên theo người
+  let rong = 0.052;                            // nửa khoảng cách hai giày / chiều cao
+  if (trang.gian || trang.cu === 'chi' || trang.cu === 'tat') rong = 0.068; // giận/chỉ: trụ vững hơn chút
+  if (trang.cu === 'quaydi') rong = 0.040;     // quay đi: chân khép
+  const dung = ch * rong;
+  let chanT = [px - dung + (buoc < 0 ? -ch * 0.018 : ch * 0.010), matDat];
+  let chanP = [px + dung + (buoc > 0 ? ch * 0.018 : -ch * 0.010), matDat];
   if (trang.cu === 'quy' && k > 0) { // một gối chạm đất
     chanP = [tron(chanP[0], px + ch * 0.03, k), matDat];
     chanT = [tron(chanT[0], px - ch * 0.20, k), matDat];
@@ -288,11 +294,13 @@ function veNguoi(nv, px, matDat, cao, t, trang) {
   };
   // bóng tiếp đất rất nhẹ, phẳng
   x.fillStyle = 'rgba(25,36,57,.16)';
-  x.beginPath(); x.ellipse(px, matDat + 6 * U, ch * 0.17, ch * 0.026, 0, 0, 7); x.fill();
+  x.beginPath(); x.ellipse(px, matDat + 6 * U, ch * 0.115, ch * 0.026, 0, 0, 7); x.fill();
   for (const [chan, ben] of [[chanT, -1], [chanP, 1]]) {
+    const coChan = [chan[0], chan[1] - R * 0.28];
     const goi = trang.cu === 'quy' && ben > 0
       ? [tron(hong[0] + dung, px + ch * 0.13, k), tron((hongY + matDat) / 2, matDat - R * 0.30, k)]
-      : khop(hong, [chan[0], chan[1] - R * 0.28], ch * 0.203, ch * 0.203, -ben);
+      // gối nằm gần đường hông-cổ chân, chỉ nhô ra ngoài một chút cho có khớp
+      : [(hong[0] + coChan[0]) / 2 + ben * ch * 0.014, (hong[1] + coChan[1]) / 2 + ch * 0.006];
     net([hong, goi, [chan[0], chan[1] - R * 0.28]], wNet);
     giay(chan, ben);
   }
