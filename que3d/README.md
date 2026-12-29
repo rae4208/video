@@ -1,4 +1,4 @@
-# Máy dựng "Người que 3D" (que3d/)
+# Máy dựng "Người que" (que3d/)
 
 Canvas 2D thuần giả 3D kiểu video người que viral: đầu tròn to, thân/tay/chân là
 ống bo tròn đổ bóng gradient + viền tối, bóng đổ ellipse, sàn phối cảnh, đạo cụ

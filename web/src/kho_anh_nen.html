@@ -34,7 +34,7 @@ h2{font-size:20px;margin:30px 0 0}
 
 <main id="app" hidden>
 <h1>Kho ảnh nền</h1>
-<p class="sub">Tìm ảnh nền dùng thương mại được, chọn một tấm làm nền phim Chữ động / Người que 3D. Ảnh chọn được lưu vào kho để dùng lại.</p>
+<p class="sub">Tìm ảnh nền dùng thương mại được, chọn một tấm làm nền phim Chữ động / Người que. Ảnh chọn được lưu vào kho để dùng lại.</p>
 <p id="dangChon" hidden></p>
 <div class="bar">
 <input id="q" placeholder="Tìm ảnh: city night, office, rain street, beach sunset…" autocomplete="off">
@@ -72,7 +72,7 @@ $('nguonPx').onclick=()=>datNguon('pexels');
 function chonHienTai(){try{return JSON.parse(localStorage.getItem('nenChon')||'null')}catch{return null}}
 function hienChon(){const c=chonHienTai(),e=$('dangChon');
  if(!c){e.hidden=true;return}
- e.hidden=false;e.textContent='Đang chọn làm nền: '+c.ten+' ('+c.giay_phep+(c.tac_gia?', '+c.tac_gia:'')+'). Sang trang Anime, máy Chữ động hoặc Người que 3D, rồi Dựng phim.'}
+ e.hidden=false;e.textContent='Đang chọn làm nền: '+c.ten+' ('+c.giay_phep+(c.tac_gia?', '+c.tac_gia:'')+'). Sang trang Anime, máy Chữ động hoặc Người que, rồi Dựng phim.'}
 function the(a,daLuu){const c=document.createElement('article');c.className='card';
  const chon=chonHienTai();if(chon&&((daLuu&&chon.id===a.id)||(!daLuu&&chon.anh_goc===a.anh)))c.classList.add('chon');
  c.innerHTML='<img loading="lazy" alt=""><div class="in"><h3></h3><p class="meta"></p><div class="row"></div></div>';
