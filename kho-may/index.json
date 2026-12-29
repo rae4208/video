@@ -1,0 +1,346 @@
+{
+ "nhan_vat": [
+  {
+   "ma": "tong_tai",
+   "ten": "Tổng tài",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "tong_tai.jpg",
+   "goi": "VAI: <tên> = tổng tài"
+  },
+  {
+   "ma": "thieu_gia",
+   "ten": "Thiếu gia ăn chơi",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "thieu_gia.jpg",
+   "goi": "VAI: <tên> = thiếu gia ăn chơi"
+  },
+  {
+   "ma": "chang_re",
+   "ten": "Chàng rể bị khinh",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "chang_re.jpg",
+   "goi": "VAI: <tên> = chàng rể bị khinh"
+  },
+  {
+   "ma": "tro_ly",
+   "ten": "Trợ lý",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "tro_ly.jpg",
+   "goi": "VAI: <tên> = trợ lý"
+  },
+  {
+   "ma": "thu_ky",
+   "ten": "Thư ký",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "thu_ky.jpg",
+   "goi": "VAI: <tên> = thư ký"
+  },
+  {
+   "ma": "ve_si",
+   "ten": "Vệ sĩ",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "ve_si.jpg",
+   "goi": "VAI: <tên> = vệ sĩ"
+  },
+  {
+   "ma": "quan_gia",
+   "ten": "Quản gia",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "quan_gia.jpg",
+   "goi": "VAI: <tên> = quản gia"
+  },
+  {
+   "ma": "lao_gia",
+   "ten": "Lão gia chủ tịch",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "lao_gia.jpg",
+   "goi": "VAI: <tên> = lão gia chủ tịch"
+  },
+  {
+   "ma": "bac_si",
+   "ten": "Bác sĩ",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "bac_si.jpg",
+   "goi": "VAI: <tên> = bác sĩ"
+  },
+  {
+   "ma": "dai_ca",
+   "ten": "Đại ca xã hội",
+   "nhom": "HIỆN ĐẠI · NAM",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "dai_ca.jpg",
+   "goi": "VAI: <tên> = đại ca xã hội"
+  },
+  {
+   "ma": "nu_ngheo",
+   "ten": "Nữ chính nghèo",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "nu_ngheo.jpg",
+   "goi": "VAI: <tên> = nữ chính nghèo"
+  },
+  {
+   "ma": "nu_lot_xac",
+   "ten": "Nữ chính lột xác",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "nu_lot_xac.jpg",
+   "goi": "VAI: <tên> = nữ chính lột xác"
+  },
+  {
+   "ma": "hon_the",
+   "ten": "Hôn thê",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "hon_the.jpg",
+   "goi": "VAI: <tên> = hôn thê"
+  },
+  {
+   "ma": "tra_xanh",
+   "ten": "Nữ phụ trà xanh",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "khoc",
+   "may": "Kịch tính",
+   "file": "tra_xanh.jpg",
+   "goi": "VAI: <tên> = nữ phụ trà xanh"
+  },
+  {
+   "ma": "nu_tong_tai",
+   "ten": "Nữ tổng tài",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "nu_tong_tai.jpg",
+   "goi": "VAI: <tên> = nữ tổng tài"
+  },
+  {
+   "ma": "me_chong",
+   "ten": "Mẹ chồng phu nhân",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "me_chong.jpg",
+   "goi": "VAI: <tên> = mẹ chồng phu nhân"
+  },
+  {
+   "ma": "co_dau",
+   "ten": "Cô dâu",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "co_dau.jpg",
+   "goi": "VAI: <tên> = cô dâu"
+  },
+  {
+   "ma": "bao_mau",
+   "ten": "Bảo mẫu",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "bao_mau.jpg",
+   "goi": "VAI: <tên> = bảo mẫu"
+  },
+  {
+   "ma": "y_ta",
+   "ten": "Y tá",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "ngo",
+   "may": "Kịch tính",
+   "file": "y_ta.jpg",
+   "goi": "VAI: <tên> = y tá"
+  },
+  {
+   "ma": "me_que",
+   "ten": "Mẹ quê",
+   "nhom": "HIỆN ĐẠI · NỮ",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "me_que.jpg",
+   "goi": "VAI: <tên> = mẹ quê"
+  },
+  {
+   "ma": "be_trai",
+   "ten": "Bé trai thiên tài",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "be_trai.jpg",
+   "goi": "VAI: <tên> = bé trai thiên tài"
+  },
+  {
+   "ma": "be_gai",
+   "ten": "Bé gái",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "yeu",
+   "may": "Kịch tính",
+   "file": "be_gai.jpg",
+   "goi": "VAI: <tên> = bé gái"
+  },
+  {
+   "ma": "than_y",
+   "ten": "Thần y xuống núi",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "than_y.jpg",
+   "goi": "VAI: <tên> = thần y xuống núi"
+  },
+  {
+   "ma": "su_phu",
+   "ten": "Sư phụ",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "su_phu.jpg",
+   "goi": "VAI: <tên> = sư phụ"
+  },
+  {
+   "ma": "chien_than",
+   "ten": "Chiến thần",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "chien_than.jpg",
+   "goi": "VAI: <tên> = chiến thần"
+  },
+  {
+   "ma": "sat_thu",
+   "ten": "Sát thủ",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "sat_thu.jpg",
+   "goi": "VAI: <tên> = sát thủ"
+  },
+  {
+   "ma": "bao_ve",
+   "ten": "Bảo vệ",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "ngo",
+   "may": "Kịch tính",
+   "file": "bao_ve.jpg",
+   "goi": "VAI: <tên> = bảo vệ"
+  },
+  {
+   "ma": "co_hang_xom",
+   "ten": "Cô hàng xóm",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "ngo",
+   "may": "Kịch tính",
+   "file": "co_hang_xom.jpg",
+   "goi": "VAI: <tên> = cô hàng xóm"
+  },
+  {
+   "ma": "ong_hang_xom",
+   "ten": "Ông hàng xóm",
+   "nhom": "TRẺ EM · CAO THỦ",
+   "e": "ngo",
+   "may": "Kịch tính",
+   "file": "ong_hang_xom.jpg",
+   "goi": "VAI: <tên> = ông hàng xóm"
+  },
+  {
+   "ma": "hoang_de",
+   "ten": "Hoàng đế",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "hoang_de.jpg",
+   "goi": "VAI: <tên> = hoàng đế"
+  },
+  {
+   "ma": "hoang_hau",
+   "ten": "Hoàng hậu",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "hoang_hau.jpg",
+   "goi": "VAI: <tên> = hoàng hậu"
+  },
+  {
+   "ma": "vuong_gia",
+   "ten": "Vương gia lạnh lùng",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "vuong_gia.jpg",
+   "goi": "VAI: <tên> = vương gia lạnh lùng"
+  },
+  {
+   "ma": "tieu_thu",
+   "ten": "Tiểu thư xuyên không",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "soc",
+   "may": "Kịch tính",
+   "file": "tieu_thu.jpg",
+   "goi": "VAI: <tên> = tiểu thư xuyên không"
+  },
+  {
+   "ma": "quy_phi",
+   "ten": "Quý phi độc ác",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "quy_phi.jpg",
+   "goi": "VAI: <tên> = quý phi độc ác"
+  },
+  {
+   "ma": "cung_nu",
+   "ten": "Cung nữ",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "cung_nu.jpg",
+   "goi": "VAI: <tên> = cung nữ"
+  },
+  {
+   "ma": "thai_giam",
+   "ten": "Thái giám",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "thai_giam.jpg",
+   "goi": "VAI: <tên> = thái giám"
+  },
+  {
+   "ma": "tuong_quan",
+   "ten": "Tướng quân",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "tuong_quan.jpg",
+   "goi": "VAI: <tên> = tướng quân"
+  },
+  {
+   "ma": "thai_tu",
+   "ten": "Thái tử",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "thai_tu.jpg",
+   "goi": "VAI: <tên> = thái tử"
+  }
+ ]
+}

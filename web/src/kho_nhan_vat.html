@@ -8,7 +8,7 @@
 <main id="app" hidden>
 <h1>Kho nhân vật</h1>
 
-<section class="panel"><h2 style="margin:4px 0 6px">Kho xịn</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật gốc của xưởng, mỗi người 6 biểu cảm. Dựng bằng máy <b>Nhân vật tranh</b> ở trang Anime, vai trong kịch bản tự khớp nhân vật.</p><div class="grid" id="gridXin"></div><p class="rong" id="rongXin" hidden>Chưa đọc được kho xịn.</p></section>
+<section class="panel"><h2 style="margin:4px 0 6px">Dàn vai máy Kịch tính</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật thật của máy dựng: viết kịch bản Kịch tính, dòng <b>VAI: tên = tên vai</b> (ví dụ <b>VAI: Minh = tổng tài</b>) là máy vẽ đúng người này diễn, đổi biểu cảm và cử chỉ theo thoại.</p><div id="gridMay"></div><p class="rong" id="rongMay" hidden>Chưa đọc được dàn vai máy.</p></section>
 
 <section class="panel"><h2 style="margin:4px 0 14px">Kho của mày</h2>
 
@@ -35,20 +35,19 @@ async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content
  if(r.status===401){$('app').hidden=true;$('login').hidden=false;throw Error('Cần đăng nhập')}
  if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
 const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.className=loi?'loi':''};
-let DS=[],XIN=[];
-async function tai(){const d=await api('/api/kho-nv');DS=d.items||[];XIN=d.xin||[];veXin();ve()}
-function veXin(){const g=$('gridXin');g.innerHTML='';$('rongXin').hidden=XIN.length>0;
- const tenBc={thuong:'Thường',cuoi:'Cười',nghi:'Nghĩ',gian:'Giận',khoc:'Khóc',soc:'Sốc'};
- for(const nv of XIN){const c=document.createElement('article');c.className='card';
-  c.innerHTML=`<img src="/kho-xin/anh/${nv.bia}" alt="" loading="lazy"><div class="in"><h3></h3><div class="vai"></div><div class="bc" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px"></div></div>`;
-  c.querySelector('h3').textContent=nv.ten;c.querySelector('.vai').textContent=nv.trang_phuc||nv.vai||'';
-  const bc=c.querySelector('.bc');
-  for(const k of Object.keys(nv.bieu_cam||{})){const im=document.createElement('img');
-   im.src='/kho-xin/anh/'+nv.bieu_cam[k];im.title=tenBc[k]||k;im.loading='lazy';
-   im.style.cssText='width:44px;height:64px;object-fit:cover;object-position:top;border-radius:6px;background:#14141e;cursor:pointer';
-   im.onclick=()=>{$('sang').querySelector('img').src=im.src;$('sang').hidden=false};bc.append(im)}
-  c.querySelector('img').onclick=()=>{$('sang').querySelector('img').src='/kho-xin/anh/'+nv.bia;$('sang').hidden=false};
-  g.append(c)}}
+let DS=[],MAY=[];
+async function tai(){const d=await api('/api/kho-nv');DS=d.items||[];MAY=d.may||[];veMay();ve()}
+function veMay(){const g=$('gridMay');g.innerHTML='';$('rongMay').hidden=MAY.length>0;
+ const nhom=[...new Set(MAY.map(nv=>nv.nhom||'Dàn vai'))];
+ for(const n of nhom){const h=document.createElement('h3');h.textContent=n;h.style.cssText='margin:18px 0 10px;font-size:15px;letter-spacing:.04em;opacity:.85';g.append(h);
+  const grid=document.createElement('div');grid.className='grid';g.append(grid);
+  for(const nv of MAY.filter(x=>(x.nhom||'Dàn vai')===n)){const c=document.createElement('article');c.className='card';
+   c.innerHTML=`<img src="/kho-may/anh/${nv.file}" alt="" loading="lazy"><div class="in"><h3></h3><div class="vai"></div><p class="note"></p></div>`;
+   c.querySelector('h3').textContent=nv.ten;
+   c.querySelector('.vai').textContent='Máy '+(nv.may||'Kịch tính');
+   c.querySelector('.note').textContent=nv.goi||'';
+   c.querySelector('img').onclick=()=>{$('sang').querySelector('img').src='/kho-may/anh/'+nv.file;$('sang').hidden=false};
+   grid.append(c)}}}
 function ve(){const g=$('grid');g.innerHTML='';$('rong').hidden=DS.length>0;
  for(const nv of DS){const c=document.createElement('article');c.className='card';
   c.innerHTML=`<img src="/kho-nv/anh/${nv.file||nv.anh}" alt=""><div class="in"><h3></h3><div class="vai"></div><p class="note"></p>
