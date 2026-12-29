@@ -616,7 +616,7 @@ async function aiWrite() {
   $('aiBtn').disabled = true;
   $('copyMsg').innerHTML = '<span class="spin"></span>Claude đang tìm nguồn chính thức và viết (khoảng 1–2 phút)...';
   try {
-    const j = await api('/api/viet', { method: 'POST', body: JSON.stringify({ system, user }) });
+    const j = await api('/api/claude', { method: 'POST', body: JSON.stringify({ task: 'viet-kich-ban', loai: 've-tay', system, user, traCuu: true }) });
     $('script').value = j.script; preview();
     $('copyMsg').innerHTML = '<div class="ok">Đã viết xong và dán vào bước 2. Hãy liếc phần KIỂM TRA ở cuối kịch bản trước khi tạo video.</div>';
     $('script').scrollIntoView({ behavior: 'smooth' });

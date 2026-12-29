@@ -93,23 +93,33 @@ function claudeFetch(env, body) {
   });
 }
 const OFFICIAL = ['roc-taiwan.org', 'studyintaiwan.org', 'edu.tw', 'gov.tw', 'go.kr', 'ac.kr', 'gov.vn', 'mofa.go.kr', 'studyinkorea.go.kr', 'hikorea.go.kr'];
-async function claudeWrite(env, system, user) {
+// Gọi Claude một tác vụ. traCuu=true mới bật web_search (tốn thêm tiền + chậm); mặc định tắt.
+// Trả {text, script, sources, usage, model}; lỗi ném Error với .status để endpoint báo đúng mã.
+async function claudeCall(env, { system, user, maxTokens = 4000, traCuu = false }) {
+  if (!env.CLAUDE_KEY) { const e = new Error('Chưa gắn khoá Claude API (secret CLAUDE_KEY trong kho GitHub). Gắn xong bấm chạy lại workflow "Dang trang web" để web nhận khoá.'); e.status = 400; throw e; }
+  const model = env.CLAUDE_MODEL || 'claude-sonnet-5-5';
   const tool = { type: 'web_search_20250305', name: 'web_search', max_uses: 6 };
-  let domains = true;
-  const blocks = [];
+  let domains = traCuu;
+  const blocks = []; let usage = null;
   const call = async (messages, extra = {}) => {
     for (let k = 0; k < 2; k++) {
-      const r = await claudeFetch(env, { model: 'claude-sonnet-5-5', max_tokens: 12000, system, messages,
-        tools: [domains ? { ...tool, allowed_domains: OFFICIAL } : tool], ...extra });
+      const body = { model, max_tokens: maxTokens, system, messages, ...extra };
+      if (traCuu && !extra.tool_choice) body.tools = [domains ? { ...tool, allowed_domains: OFFICIAL } : tool];
+      const r = await claudeFetch(env, body);
       const d = await r.json().catch(() => ({}));
-      if (r.ok) return d;
+      if (r.ok) { usage = d.usage || usage; return d; }
       const msg = (d.error && d.error.message) || ('Claude lỗi ' + r.status);
       if (r.status === 400 && domains && /domain/i.test(msg)) { domains = false; continue; }
-      if (/credit|balance/i.test(msg)) throw new Error('Tài khoản Claude API đã hết tiền nạp (Claude Console → Billing).');
-      if (/web search/i.test(msg)) throw new Error('Cần bật Web search trong Claude Console → Settings.');
-      throw new Error(msg);
+      const e = new Error(
+        /credit|balance/i.test(msg) ? 'Tài khoản Claude API đã hết tiền nạp (Claude Console → Billing).'
+        : /web search/i.test(msg) ? 'Cần bật Web search trong Claude Console → Settings, hoặc tắt tra cứu.'
+        : r.status === 401 ? 'Khoá Claude API sai hoặc đã bị thu hồi (kiểm tra secret CLAUDE_KEY).'
+        : r.status === 429 ? 'Claude đang giới hạn tốc độ, chờ một phút rồi bấm lại.'
+        : 'Claude lỗi ' + r.status + ': ' + msg.slice(0, 200));
+      e.status = r.status === 401 || r.status === 429 ? r.status : 502;
+      throw e;
     }
-    throw new Error('Claude từ chối danh sách trang chính thức');
+    const e = new Error('Claude từ chối danh sách trang chính thức'); e.status = 502; throw e;
   };
   for (let step = 0; step < 5; step++) {
     const msgs = blocks.length ? [{ role: 'user', content: user }, { role: 'assistant', content: blocks }] : [{ role: 'user', content: user }];
@@ -118,17 +128,74 @@ async function claudeWrite(env, system, user) {
     if (d.stop_reason !== 'pause_turn') break;
   }
   const textOf = () => blocks.filter(b => b.type === 'text').map(b => b.text).join('');
-  if (!/```/.test(textOf())) {
+  if (traCuu && !/```/.test(textOf())) {
     const d = await call([{ role: 'user', content: user }, { role: 'assistant', content: blocks },
-      { role: 'user', content: 'Bạn đã tra đủ. Viết NGAY kịch bản trong một khối ``` theo đúng định dạng, không tìm thêm.' }], { tool_choice: { type: 'none' } });
+      { role: 'user', content: 'Bạn đã tra đủ. Viết NGAY kết quả trong một khối ``` theo đúng định dạng, không tìm thêm.' }], { tool_choice: { type: 'none' } });
     blocks.push(...(d.content || []));
   }
-  const text = textOf();
+  const text = textOf().trim();
   const m = text.match(/```[a-z]*\n?([\s\S]*?)```/);
-  const script = (m ? m[1] : text).trim();
   const sources = [];
   for (const b of blocks) if (b.type === 'text') for (const c of (b.citations || [])) if (c.url && !sources.includes(c.url)) sources.push(c.url);
-  return { script, sources };
+  return { text, script: (m ? m[1] : text).trim(), sources, usage, model };
+}
+// Định dạng kịch bản từng loại phim, tóm tắt để Claude bám khi trang không gửi kèm câu lệnh đầy đủ.
+// Trang Anime/Kịch tính gửi kèm "lenh" (câu lệnh có sẵn danh sách cảnh/vai/cử chỉ thật) nên chính xác hơn.
+const DINH_DANG = {
+  anime: 'Kịch bản phim Anime, mỗi lệnh một dòng: "TÊN: ..." (dưới 8 chữ); "VAI: Tên = kiểu nhân vật; Tên = kiểu nhân vật"; "CẢNH: tên nơi, buổi (sáng/chiều/đêm) | Tên, Tên"; thoại "Tên (nét mặt, cử chỉ): lời thoại"; hành động "[Tên: cử chỉ, nét mặt]"; "KỂ: lời dẫn"; "VÀO: Tên" / "RA: Tên"; cuối "KẾT: câu chốt | dòng nhỏ". Nét mặt chỉ dùng: bình thường, cười, mừng rỡ, buồn, khóc, giận, ngạc nhiên, lạnh, vênh.',
+  'kich-tinh': 'Kịch bản phim Kịch tính, mỗi lệnh một dòng: "TÊN: ..."; "VAI: Tên = kiểu nhân vật; ..."; "CẢNH: tên bối cảnh"; "CÓ: Tên" cho người có mặt chưa nói; thoại "Tên (nét mặt, cử chỉ): lời thoại"; "KỂ (Tên): lời nghĩ trong đầu"; cuối dừng ở chỗ gay cấn nhất. Nhịp 3-7-21: 3 giây đầu có biến cố, 7 giây hiểu ai với ai, 21 giây có cú lật; không mở bằng giới thiệu, không giảng đạo lý.',
+  've-tay': 'Kịch bản Vẽ tay: "TIÊU ĐỀ: ...", "NGUỒN: ..." nếu có; mỗi Ô cách nhau một dòng trống, dòng đầu Ô là "chữ to | chữ nhỏ" (chữ to tối đa khoảng 18 ký tự, có thể kèm @ten_hinh), các dòng sau là lời đọc; đánh số ý bằng "1. " "2. "; Ô cuối thêm @logo; phần KIỂM TRA ở cuối liệt kê nguồn, không đưa vào video.',
+  'ke-chuyen': 'Kịch bản Kể chuyện một người kể xưng "tôi": "TÊN: ..."; "KIỂU: một người kể"; "VAI: Tên = kiểu nhân vật; ..."; "NGƯỜI KỂ: Tôi"; "CẢNH: tên nơi, buổi | Tên"; "KỂ: câu kể | Tên (nét mặt, cử chỉ)" tối đa 3 người; cuối "KẾT: câu chốt | dòng nhỏ".',
+};
+const TAC_VU = {
+  'viet-kich-ban': { maxTokens: 12000 },
+  'hook': { maxTokens: 2500 },
+  'sua-kich-ban': { maxTokens: 12000 },
+  'y-tuong': { maxTokens: 3000 },
+};
+async function claudeTask(env, d) {
+  const task = String(d.task || 'viet-kich-ban');
+  const loai = DINH_DANG[d.loai] ? d.loai : 'anime';
+  if (!TAC_VU[task]) { const e = new Error('Tác vụ Claude không hợp lệ: ' + task); e.status = 400; throw e; }
+  const chuDe = String(d.chuDe || '').slice(0, 2000), ghiChu = String(d.ghiChu || '').slice(0, 2000);
+  const kichBan = String(d.kichBan || ''), lenh = String(d.lenh || '');
+  if (kichBan.length > 45000 || lenh.length > 60000) { const e = new Error('Nội dung gửi cho Claude quá dài.'); e.status = 400; throw e; }
+  // Chỉ tra cứu khi được yêu cầu rõ, hoặc Vẽ tay/du học/tin tức (cần nguồn chính thức). Còn lại tắt cho rẻ và nhanh.
+  const traCuu = d.traCuu === true || (d.traCuu !== false && (loai === 've-tay' || /du học|visa|học bổng|tin tức|luật|quy định|học phí/i.test(chuDe + ' ' + ghiChu)));
+  const chung = 'Bạn là biên kịch phim ngắn dọc (TikTok/Facebook/YouTube Shorts) cho xưởng video của Rae. Viết tiếng Việt tự nhiên, giọng miền Bắc, câu ngắn. '
+    + 'Định dạng bắt buộc của loại phim này: ' + DINH_DANG[loai] + ' '
+    + 'Chỉ dùng cảnh, kiểu nhân vật, nét mặt, cử chỉ có trong câu lệnh/danh sách được gửi kèm; không bịa tên mới. '
+    + 'Trả kết quả trong MỘT khối ``` duy nhất, không giải thích ngoài khối.';
+  let system = chung, user = '';
+  if (task === 'viet-kich-ban' && d.system && d.user) { // trang Vẽ tay gửi sẵn system/user riêng
+    system = String(d.system).slice(0, 20000); user = String(d.user).slice(0, 20000);
+    const kho = await khoData(env);
+    const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
+    system += `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
+      '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
+  } else if (task === 'viet-kich-ban') {
+    user = (lenh || `Viết kịch bản phim ${loai}${d.doDai ? ', độ dài khoảng ' + String(d.doDai).slice(0, 30) : ''}.`)
+      + (chuDe ? `\n\nCHỦ ĐỀ: ${chuDe}` : '') + (ghiChu ? `\nGHI CHÚ: ${ghiChu}` : '');
+    if (loai === 've-tay') { // giữ luồng cũ: kèm kho hình để chọn @ten_hinh
+      const kho = await khoData(env);
+      const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
+      system += `\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list;
+    }
+  } else if (task === 'hook') {
+    if (kichBan.trim().length < 20) { const e = new Error('Chưa có kịch bản để sửa hook.'); e.status = 400; throw e; }
+    system += ' Nhiệm vụ: viết lại 3 giây đầu cho hút người xem.';
+    user = 'Viết lại phần mở đầu (2-3 câu đầu) của kịch bản dưới đây cho thật hút: giây đầu đã có biến cố/mâu thuẫn đang xảy ra, không chào hỏi, không giới thiệu, gây tò mò phải xem tiếp. Giữ nguyên định dạng các dòng lệnh, giữ nguyên phần còn lại của kịch bản, trả về TOÀN BỘ kịch bản đã sửa trong một khối ```.\n\nKỊCH BẢN:\n' + kichBan;
+  } else if (task === 'sua-kich-ban') {
+    if (kichBan.trim().length < 20) { const e = new Error('Chưa có kịch bản để sửa.'); e.status = 400; throw e; }
+    system += ' Nhiệm vụ: sửa kịch bản thô/lỗi thành đúng định dạng.';
+    user = (lenh ? lenh + '\n\n' : '') + 'Sửa kịch bản dưới đây thành đúng định dạng của loại phim này: bổ sung dòng lệnh còn thiếu, đổi nét mặt/cử chỉ/cảnh không có trong danh sách thành cái gần nhất có sẵn, giữ nguyên cốt truyện và lời thoại hay, cắt câu thừa. Trả về TOÀN BỘ kịch bản đã sửa trong một khối ```, không giải thích.\n\nKỊCH BẢN GỐC:\n' + kichBan + (ghiChu ? '\n\nGHI CHÚ: ' + ghiChu : '');
+  } else { // y-tuong
+    system += ' Nhiệm vụ: gợi ý ý tưởng phim.';
+    user = (lenh || `Gợi ý 5 ý tưởng phim ${loai} khác hẳn nhau${chuDe ? ' theo chủ đề: ' + chuDe : ''}.`)
+      + '\n\nTrả về đúng 5 ý tưởng, mỗi ý 3 dòng: tên phim; chuyện gì xảy ra (câu mồi 3 giây đầu); câu chốt bỏ lửng. Chưa viết kịch bản. Đặt trong một khối ```.';
+  }
+  const r = await claudeCall(env, { system, user, maxTokens: TAC_VU[task].maxTokens, traCuu });
+  return { ok: true, task, loai, ...r };
 }
 
 // ---------- danh sách video: chỉ hiện video làm trong 2 ngày gần đây, video cũ tự ẩn (không xoá). Thêm ?het=1 để xem hết. ----------
@@ -749,15 +816,20 @@ export default {
         if (!r.ok) return err('Không lưu được giọng: ' + r.status, 500);
         return json({ ok: true, file: `${safe}.${e}` });
       }
-      if (p === '/api/viet' && req.method === 'POST') {
-        if (!env.CLAUDE_KEY) return err('Chưa có khoá Claude API (CLAUDE_KEY). Tạm thời anh nhắn chủ đề cho Claude trong khung chat, hoặc dùng nút "Chép câu lệnh" với ChatGPT/Gemini.', 400);
-        const { system, user } = await req.json();
+      if (p === '/api/claude' && req.method === 'POST') {
+        try { return json(await claudeTask(env, await req.json().catch(() => ({})))); }
+        catch (e) { return err(e.message || String(e), e.status || 502); }
+      }
+      if (p === '/api/viet' && req.method === 'POST') {   // tương thích trang Vẽ tay cũ
+        const { system, user } = await req.json().catch(() => ({}));
         if (!system || !user) return err('Thiếu nội dung.');
-        const kho = await khoData(env);
-        const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
-        const sys = system + `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
-          '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
-        return json(await claudeWrite(env, sys, user));
+        try {
+          const kho = await khoData(env);
+          const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
+          const sys = String(system).slice(0, 20000) + `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
+            '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
+          return json(await claudeCall(env, { system: sys, user: String(user).slice(0, 20000), maxTokens: 12000, traCuu: true }));
+        } catch (e) { return err(e.message || String(e), e.status || 502); }
       }
       if (p === '/api/nghethu' && req.method === 'GET') {
         const rel = await ghJson(env, '/releases/tags/giong-mau');
