@@ -62,7 +62,7 @@ def chen_kho_nv(phim, bia, kho):
     anh = []
     for nv in kho or []:
         f = os.path.basename(str(nv.get('file') or nv.get('anh') or ''))
-        duong = os.path.join(O, '..', 'kho-mau' if nv.get('nguon') == 'mau' else 'kho-nhan-vat', f)
+        duong = os.path.join(O, '..', {'mau': 'kho-mau', 'xin': 'kho-xin'}.get(nv.get('nguon'), 'kho-nhan-vat'), f)
         if f and os.path.exists(duong): anh.append(duong)
     if not anh: return
     tam_mp4 = phim + '.kho.mp4'

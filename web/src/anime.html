@@ -193,12 +193,12 @@ async function dsphim(){try{if(!window.dsUrl)await new Promise(r=>addEventListen
 </script><script>
 (()=>{const ds=document.getElementById('khoNvDs');if(!ds)return;const chon=new Map();
 window.khoNvChon=()=>[...chon.values()];
-fetch('/api/kho-nv').then(r=>r.ok?r.json():{items:[],mau:[]}).then(d=>{
- const tat=[...(d.mau||[]).map(nv=>({...nv,nguon:'mau'})),...(d.items||[])];
+fetch('/api/kho-nv').then(r=>r.ok?r.json():{items:[],xin:[]}).then(d=>{
+ const tat=[...(d.xin||[]).map(nv=>({...nv,file:nv.bia,nguon:'xin'})),...(d.items||[])];
  for(const nv of tat){const b=document.createElement('button');b.type='button';
   b.style.cssText='padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;background:none;cursor:pointer;text-align:left;color:inherit';
-  b.innerHTML='<img loading="lazy" src="'+(nv.nguon==='mau'?'/kho-mau/anh/':'/kho-nv/anh/')+(nv.file||nv.anh)+'" alt="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><span style="display:block;padding:6px 8px;font-weight:700;font-size:13px"></span>';
-  b.querySelector('span').textContent=nv.ten+(nv.nguon==='mau'?' · mẫu '+(nv.may||''):(nv.vai?' · '+nv.vai:''));
+  b.innerHTML='<img loading="lazy" src="'+(nv.nguon==='xin'?'/kho-xin/anh/':'/kho-nv/anh/')+(nv.file||nv.anh)+'" alt="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block"><span style="display:block;padding:6px 8px;font-weight:700;font-size:13px"></span>';
+  b.querySelector('span').textContent=nv.ten+(nv.nguon==='xin'?' · kho xịn':(nv.vai?' · '+nv.vai:''));
   b.onclick=()=>{if(chon.has(nv.id)){chon.delete(nv.id);b.style.borderColor='transparent'}
    else{if(chon.size>=8){alert('Chọn tối đa 8 nhân vật thôi.');return}
     const vai=prompt('Vai của '+nv.ten+' trong phim này',nv.vai||nv.ten);if(vai===null)return;

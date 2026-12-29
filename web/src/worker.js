@@ -346,28 +346,17 @@ async function khoNvSave(env, list, sha, message) {
   const r = await gh(env, `/contents/${KHO_NV}/index.json`, { method: 'PUT', body: JSON.stringify({ message, content: b64utf8(JSON.stringify(sach, null, 2) + '\n'), sha: sha || undefined }) });
   if (!r.ok) throw new Error('Không lưu được kho nhân vật: ' + r.status);
 }
-function khoNvChon(d) { // lựa chọn nhân vật gửi kèm lệnh dựng phim (kho mẫu của máy + kho của Rae)
+function khoNvChon(d) { // lựa chọn nhân vật gửi kèm lệnh dựng phim (kho xịn + kho của Rae)
   if (!Array.isArray(d)) return [];
   return d.slice(0, 8).map(x => ({
     id: String(x && x.id || '').replace(/[^a-z0-9-]/g, '').slice(0, 60),
     ten: String(x && x.ten || '').slice(0, 60),
     vai: String(x && x.vai || '').slice(0, 60),
     file: String(x && (x.file || x.anh) || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 80),
-    nguon: x && x.nguon === 'mau' ? 'mau' : 'cua-minh',
+    nguon: x && (x.nguon === 'xin' || x.nguon === 'mau') ? x.nguon : 'cua-minh',
     vai_id: String(x && x.vai_id || '').replace(/[^a-z0-9_]/g, '').slice(0, 40),
   })).filter(x => x.id && /\.(jpe?g|png|webp)$/i.test(x.file));
 }
-async function khoMauList(env) { // kho mẫu có sẵn của máy gốc: kho-mau/index.json trong repo
-  const r = await gh(env, '/contents/kho-mau/index.json');
-  if (!r.ok) return [];
-  try {
-    const j = await r.json();
-    const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
-    const list = JSON.parse(txt);
-    return (Array.isArray(list) ? list : []).map(nv => ({ ...nv, nguon: 'mau' }));
-  } catch (e) { return []; }
-}
-
 async function khoXinList(env) { // kho xịn: nhân vật gốc của xưởng, kho-xin/index.json
   const r = await gh(env, '/contents/kho-xin/index.json');
   if (!r.ok) return [];
@@ -537,14 +526,15 @@ export default {
     try {
       // ---------- KHO NHÂN VẬT ----------
       if (p === '/api/kho-nv' && req.method === 'GET') {
-        const [{ list }, mau, xin] = await Promise.all([khoNvList(env), khoMauList(env), khoXinList(env)]);
-        return json({ items: list, mau, xin });
+        const [{ list }, xin] = await Promise.all([khoNvList(env), khoXinList(env)]);
+        return json({ items: list, xin });
       }
-      let km = p.match(/^\/kho-mau\/anh\/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp))$/i);
-      if (km) {
-        const r = await rawFile(env, `kho-mau/${km[1]}`);
+      let kx = p.match(/^\/kho-xin\/anh\/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp))$/i);
+      if (kx) {
+        const r = await rawFile(env, `kho-xin/${kx[1]}`);
         if (!r.ok) return new Response('Không có', { status: 404 });
-        return new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' } });
+        const ct = /\.png$/i.test(kx[1]) ? 'image/png' : /\.webp$/i.test(kx[1]) ? 'image/webp' : 'image/jpeg';
+        return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=86400' } });
       }
       let knv = p.match(/^\/kho-nv\/anh\/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp))$/i);
       if (knv) {

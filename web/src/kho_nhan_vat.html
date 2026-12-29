@@ -10,9 +10,7 @@
 
 <section class="panel"><h2 style="margin:4px 0 6px">Kho xịn</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật gốc của xưởng, mỗi người 6 biểu cảm. Dựng bằng máy <b>Nhân vật tranh</b> ở trang Anime, vai trong kịch bản tự khớp nhân vật.</p><div class="grid" id="gridXin"></div><p class="rong" id="rongXin" hidden>Chưa đọc được kho xịn.</p></section>
 
-<section class="panel"><h2 style="margin:4px 0 14px">Nhân vật có sẵn</h2><div class="grid" id="gridMau"></div><p class="rong" id="rongMau" hidden>Chưa đọc được kho mẫu.</p></section>
-
-<section class="panel"><h2 style="margin:4px 0 14px">Ảnh tự tải lên</h2>
+<section class="panel"><h2 style="margin:4px 0 14px">Kho của mày</h2>
 
 <section class="panel">
 <div class="drop" id="drop"><b>Kéo ảnh vào đây hoặc bấm để chọn</b><p>Chọn nhiều ảnh cùng lúc được. JPG, PNG, WebP.</p></div>
@@ -37,8 +35,8 @@ async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content
  if(r.status===401){$('app').hidden=true;$('login').hidden=false;throw Error('Cần đăng nhập')}
  if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
 const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.className=loi?'loi':''};
-let DS=[],MAU=[],XIN=[];
-async function tai(){const d=await api('/api/kho-nv');DS=d.items||[];MAU=d.mau||[];XIN=d.xin||[];veXin();veMau();ve()}
+let DS=[],XIN=[];
+async function tai(){const d=await api('/api/kho-nv');DS=d.items||[];XIN=d.xin||[];veXin();ve()}
 function veXin(){const g=$('gridXin');g.innerHTML='';$('rongXin').hidden=XIN.length>0;
  const tenBc={thuong:'Thường',cuoi:'Cười',nghi:'Nghĩ',gian:'Giận',khoc:'Khóc',soc:'Sốc'};
  for(const nv of XIN){const c=document.createElement('article');c.className='card';
@@ -50,13 +48,6 @@ function veXin(){const g=$('gridXin');g.innerHTML='';$('rongXin').hidden=XIN.len
    im.style.cssText='width:44px;height:64px;object-fit:cover;object-position:top;border-radius:6px;background:#14141e;cursor:pointer';
    im.onclick=()=>{$('sang').querySelector('img').src=im.src;$('sang').hidden=false};bc.append(im)}
   c.querySelector('img').onclick=()=>{$('sang').querySelector('img').src='/kho-xin/anh/'+nv.bia;$('sang').hidden=false};
-  g.append(c)}}
-function veMau(){const g=$('gridMau');g.innerHTML='';$('rongMau').hidden=MAU.length>0;
- for(const nv of MAU){const c=document.createElement('article');c.className='card';
-  c.innerHTML=`<img src="/kho-mau/anh/${nv.file}" alt="" loading="lazy"><div class="in"><h3></h3><div class="vai"></div><p class="note"></p></div>`;
-  c.querySelector('h3').textContent=nv.ten;c.querySelector('.vai').textContent='Máy '+(nv.may||'');
-  c.querySelector('.note').textContent=nv.mo_ta||'';
-  c.querySelector('img').onclick=()=>{$('sang').querySelector('img').src='/kho-mau/anh/'+nv.file;$('sang').hidden=false};
   g.append(c)}}
 function ve(){const g=$('grid');g.innerHTML='';$('rong').hidden=DS.length>0;
  for(const nv of DS){const c=document.createElement('article');c.className='card';
