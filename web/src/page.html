@@ -36,13 +36,13 @@
   <section id="tab-lam">
     <div class="card">
       <h2><span>1</span>Viết kịch bản bằng AI</h2>
-      <p class="muted">Nhập chủ đề bất kỳ: kể chuyện, kiến thức, giới thiệu, review, drama chữ... Dán thêm nội dung gốc nếu có, chọn độ dài, chép câu lệnh rồi dán vào ChatGPT hoặc Gemini.</p>
+      <p class="muted">Nhập chủ đề bất kỳ: kể chuyện, kiến thức, giới thiệu, review, drama chữ... Dán thêm nội dung gốc nếu có, chọn độ dài, bấm Claude viết luôn.</p>
       <details id="hotBox" style="margin-bottom:6px">
         <summary><b>Học từ video hot của kênh khác</b> (chép lời rồi viết lại của mình)</summary>
         <p class="muted">Dán link TikTok/Facebook/YouTube để lấy lời, hoặc tự dán lời vào ô. Chỉ học ý tưởng: AI sẽ viết mới hoàn toàn, kiểm tra lại số liệu, bỏ lời quảng cáo của bên kia.</p>
         <div class="row"><input type="text" id="hotUrl" placeholder="https://www.tiktok.com/@.../video/..." style="flex:1"><button class="btn ghost" id="hotGet" onclick="hotFetch()">Lấy lời</button></div>
         <textarea id="hotText" placeholder="Lời của video gốc..." style="margin-top:8px;min-height:100px" oninput="localStorage.setItem('hdvt_hot', this.value); preview()"></textarea>
-        <p class="row"><button class="btn or" onclick="copyRemix()">Chép câu lệnh viết lại</button></p>
+        <p class="row"><button class="btn or" onclick="copyRemix()">Claude viết lại của mình</button></p>
         <div id="hotMsg" class="muted"></div>
       </details>
       <label>Loại video</label>
@@ -69,21 +69,12 @@
       <label>Thông tin / nội dung gốc (nếu có)</label>
       <textarea id="facts" placeholder="Dán cốt truyện, thông tin, link nguồn... nếu có"></textarea>
       <p class="row">
-        <button class="btn" id="aiBtn" onclick="aiWrite()">Claude viết kịch bản <small style="opacity:.75;font-weight:400">(cần khoá API)</small></button>
-        <button class="btn or" onclick="copyPrompt()">Chép câu lệnh</button>
-        <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a>
-        <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini</a>
+        <button class="btn" id="aiBtn" onclick="aiWrite()">Claude viết luôn</button>
       </p>
       <div id="copyMsg" class="muted"></div>
       <details style="margin-top:10px">
-        <summary><b>Cách nhanh hơn: tạo trợ lý riêng trong ChatGPT hoặc Gemini (làm một lần)</b></summary>
-        <ol class="muted" style="padding-left:18px">
-          <li>Bấm <b>Chép hướng dẫn trợ lý</b> bên dưới.</li>
-          <li><b>ChatGPT</b> (trên máy tính hoặc chatgpt.com): GPTs → <b>Tạo</b> → tab <b>Cấu hình</b> → dán vào ô <b>Hướng dẫn</b>, đặt tên "Kịch bản vẽ tay của Rae", bật <b>Tìm kiếm web</b> → <b>Tạo</b> (chọn "Chỉ mình tôi").</li>
-          <li><b>Gemini</b>: Gems → <b>Gem mới</b> → dán vào ô <b>Hướng dẫn</b> → Lưu.</li>
-          <li>Từ nay chỉ cần gõ: <i>"Chủ đề: tổng tài phản bội. Độ dài: 1 phút"</i>, trợ lý trả kịch bản đúng định dạng để dán vào bước 2.</li>
-        </ol>
-        <button class="btn ghost" onclick="copyGpt()">Chép hướng dẫn trợ lý</button>
+        <summary style="font-size:13px;opacity:.75">Phụ: chép câu lệnh tự dán nơi khác</summary>
+        <p class="row" style="margin-top:8px"><button class="btn ghost" onclick="copyPrompt()">Chép câu lệnh</button></p>
       </details>
     </div>
 
@@ -157,14 +148,14 @@
   <section id="tab-kho" class="hide">
     <div class="card">
       <h2>Hình còn thiếu</h2>
-      <p class="muted">Ô nào trong kịch bản chưa có hình hợp sẽ được ghi vào đây (số đỏ = số lần gặp). Bấm <b>Chép câu lệnh vẽ</b>, dán vào ChatGPT/Gemini để vẽ, tải ảnh về rồi thêm vào kho ở dưới. Ý nào không cần hình thì bấm ✕.</p>
+      <p class="muted">Ô nào trong kịch bản chưa có hình hợp sẽ được ghi vào đây (số đỏ = số lần gặp). Bấm <b>Phụ: chép lệnh vẽ</b> để dán sang AI tạo ảnh, tải ảnh về rồi thêm vào kho ở dưới. Ý nào không cần hình thì bấm ✕.</p>
       <div class="row"><input type="text" id="missNew" placeholder="Tự thêm ý cần vẽ (VD: lễ cưới, văn phòng)" style="flex:1"><button class="btn ghost" onclick="missAddManual()">Thêm</button></div>
       <div class="mchips" id="missList" style="margin-top:8px"></div>
       <p class="row" style="margin-top:10px">
-        <button class="btn or" onclick="copyDraw(true)">Chép câu lệnh vẽ (lưới 4 hình / ảnh)</button>
-        <button class="btn ghost" onclick="copyDraw(false)">Chép câu lệnh vẽ từng hình</button>
+        <button class="btn or" onclick="copyDraw(true)">Phụ: chép lệnh vẽ (lưới 4 hình / ảnh)</button>
+        <button class="btn ghost" onclick="copyDraw(false)">Phụ: chép lệnh vẽ từng hình</button>
       </p>
-      <p class="muted">Lưới 4 hình nhanh hơn: 1 lần vẽ ra 4 hình, phần mềm tự cắt. Nếu ChatGPT vẽ các hình dính vào nhau, nhắn thêm: "Redraw with much wider white gaps between the 4 pictures."</p>
+      <p class="muted">Lưới 4 hình nhanh hơn: 1 lần vẽ ra 4 hình, phần mềm tự cắt. Nếu AI vẽ các hình dính vào nhau, nhắn thêm: "Redraw with much wider white gaps between the 4 pictures."</p>
     </div>
     <div class="card">
       <h2>Thêm ảnh vào kho</h2>
@@ -319,10 +310,6 @@ ${facts || '(chưa có — tự sáng tác theo chủ đề; có số liệu th�
 }
 async function aiWrite() {
   if (!$('topic').value.trim()) return alert('Gõ chủ đề video trước.');
-  if (KHO && !KHO.ai) {
-    alert('Nút này cần khoá Claude API (tốn phí theo lượt) nên chưa dùng được.\n\nTạm thời: nhắn chủ đề + độ dài cho Claude trong khung chat, hoặc bấm "Chép câu lệnh" để dùng ChatGPT/Gemini.');
-    return;
-  }
   const sec = lenSeconds();
   const cells = Math.max(3, Math.round((sec - 4) / 5.6));
   const words = Math.round((sec - 4 - cells * 0.35) * 4.2 / 10) * 10;
@@ -333,7 +320,7 @@ async function aiWrite() {
   try {
     const j = await api('/api/claude', { method: 'POST', body: JSON.stringify({ task: 'viet-kich-ban', loai: 've-tay', system, user, traCuu: true }) });
     $('script').value = j.script; preview();
-    $('copyMsg').innerHTML = '<div class="ok">Đã viết xong và dán vào bước 2. Hãy liếc phần KIỂM TRA ở cuối kịch bản trước khi tạo video.</div>';
+    $('copyMsg').innerHTML = '<div class="ok">Claude viết xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + ', đã điền vào bước 2. Hãy liếc phần KIỂM TRA ở cuối kịch bản trước khi tạo video.</div>';
     $('script').scrollIntoView({ behavior: 'smooth' });
   } catch (e) { $('copyMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
   $('aiBtn').disabled = false;
@@ -344,7 +331,7 @@ async function copyGpt() {
 ĐỘ DÀI: giọng đọc khoảng 4 tiếng mỗi giây. 30 giây ≈ 5 Ô, 1 phút ≈ 10 Ô, 2 phút ≈ 20 Ô, 3 phút ≈ 31 Ô (đã gồm Ô kết). Mỗi Ô có lời đọc khoảng 18–24 tiếng.
 
 ${RULES}`;
-  try { await navigator.clipboard.writeText(t); alert('Đã chép hướng dẫn. Dán vào ô "Hướng dẫn" khi tạo GPT (ChatGPT) hoặc Gem (Gemini).'); }
+  try { await navigator.clipboard.writeText(t); alert('Đã chép câu lệnh phụ.'); }
   catch (e) { prompt('Chép hướng dẫn này:', t); }
 }
 async function copyFix(now, target) {
@@ -357,12 +344,13 @@ Cuối cùng giữ phần KIỂM TRA (liệt kê con số, ngày tháng kèm lin
 
 KỊCH BẢN HIỆN TẠI:
 ${$('script').value}`;
-  try { await navigator.clipboard.writeText(t); alert('Đã chép câu lệnh. Dán vào ChatGPT/Gemini (cùng cuộc trò chuyện), rồi dán kịch bản mới vào đây.'); }
-  catch (e) { prompt('Chép câu lệnh này:', t); }
+  try { const j = await api('/api/claude', { method: 'POST', body: JSON.stringify({ task: 'lenh', loai: 've-tay', chuDe: $('topic').value.trim(), lenh: t }) });
+    $('script').value = j.script; preview(); $('copyMsg').innerHTML = '<div class="ok">Claude sửa xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + '.</div>'; }
+  catch (e) { $('copyMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
 }
 async function copyPrompt() {
   const t = promptText();
-  try { await navigator.clipboard.writeText(t); $('copyMsg').textContent = 'Đã chép câu lệnh. Mở ChatGPT/Gemini, dán vào, rồi chép kịch bản trả về dán vào bước 2.'; }
+  try { await navigator.clipboard.writeText(t); $('copyMsg').textContent = 'Đã chép câu lệnh phụ.'; }
   catch (e) { prompt('Chép câu lệnh này:', t); }
 }
 
@@ -509,7 +497,7 @@ function preview() {
   if (blocks.length >= 2 && Math.abs(sec - target) > Math.max(10, target * 0.2)) {
     const fmt = x => x < 60 ? x + ' giây' : Math.floor(x / 60) + ' phút ' + (x % 60 ? (x % 60) + ' giây' : '');
     lenWarn = `<div class="warn">Kịch bản này khoảng <b>${fmt(sec)}</b>, còn mục tiêu ở bước 1 là <b>${fmt(target)}</b>. Video sẽ dài đúng theo kịch bản (vẫn khớp lời và hình). Nếu muốn đúng mục tiêu:
-      <p class="row" style="margin:6px 0 0"><button class="chip" onclick="copyFix(${sec}, ${target})">Chép câu lệnh ${sec < target ? 'viết thêm' : 'rút gọn'}</button></p></div>`;
+      <p class="row" style="margin:6px 0 0"><button class="chip" onclick="copyFix(${sec}, ${target})">Claude ${sec < target ? 'viết thêm' : 'rút gọn'} cho đúng độ dài</button></p></div>`;
   }
   let copyWarn = '';
   const hot = ($('hotText') && $('hotText').value.trim()) || '';
@@ -832,7 +820,7 @@ function missAddManual() { const v = $('missNew').value.trim(); if (!v) return; 
 function missFromCell(i) {
   const d = parse($('script').value), b = d.blocks.filter(x => x.say || x.big)[i];
   missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
-  copyTxt(drawOne(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140)), 'Đã chép câu lệnh vẽ hình này. Dán vào ChatGPT/Gemini. Vẽ xong vào tab Kho ảnh để thêm ảnh (tên: ' + b.big + ').');
+  copyTxt(drawOne(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140)), 'Đã chép lệnh vẽ phụ. Vẽ xong vào tab Kho ảnh để thêm ảnh (tên: ' + b.big + ').');
 }
 function drawOne(t, y) {
   return STYLE_DRAW + `\n\nDraw ONE horizontal 4:3 illustration for this idea:\n"${t}"${y ? ` (ngữ cảnh: ${y})` : ''}\n\nTên ảnh để lưu vào phần mềm: ${t}`;
@@ -852,7 +840,7 @@ function copyDraw(grid) {
       + L.map((g, k) => `LÔ ${k + 1}\n` + g.map((m, j) => `- ${pos[j]}: "${m.t}"${m.y ? ` (ngữ cảnh: ${m.y})` : ''}`).join('\n') + (g.length < 4 ? `\n- the remaining quarter(s): leave empty white` : '')).join('\n\n')
       + '\n\nStart with LÔ 1 now. Then wait for me to say "LÔ 2".';
     localStorage.setItem('hdvt_lots', JSON.stringify(L.map(g => g.map(m => m.t))));
-    copyTxt(t, `Đã chép câu lệnh ${L.length} lô (mỗi lô 4 hình). Dán vào ChatGPT, vẽ xong lô nào thì tải ảnh về, chọn "Ảnh lưới 4 hình" và chọn lô đó ở dưới.`);
+    copyTxt(t, `Đã chép lệnh vẽ phụ ${L.length} lô (mỗi lô 4 hình). Vẽ xong lô nào thì tải ảnh về, chọn "Ảnh lưới 4 hình" và chọn lô đó ở dưới.`);
   } else {
     t = STYLE_DRAW + '\n\nDraw each idea below as a SEPARATE horizontal 4:3 image, one image per reply, in this order. Start with number 1, then wait for me to say "tiếp".\n\n'
       + a.slice(0, 20).map((m, i) => `${i + 1}. "${m.t}"${m.y ? ` (ngữ cảnh: ${m.y})` : ''}`).join('\n');
@@ -949,7 +937,7 @@ async function hotFetch() {
     $('hotMsg').textContent = 'Đang lấy lời. Video dài có thể mất vài phút, hãy giữ trang này mở.';
     const loi = await window.layLoiVideo(url, s => { b.textContent = `Đang chép ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; });
     $('hotText').value = loi; localStorage.setItem('hdvt_hot', loi);
-    $('hotMsg').textContent = `Đã lấy ${loi.split(/\s+/).length} chữ. Bấm "Chép câu lệnh viết lại".`;
+    $('hotMsg').textContent = `Đã lấy ${loi.split(/\s+/).length} chữ. Bấm "Claude viết lại của mình".`;
   } catch (e) { $('hotMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
   b.disabled = false; b.textContent = 'Lấy lời';
 }
@@ -967,8 +955,11 @@ ${RULES}
 
 LỜI VIDEO GỐC:
 ${src}`;
-  try { await navigator.clipboard.writeText(t); $('hotMsg').textContent = 'Đã chép câu lệnh. Dán vào ChatGPT/Gemini, rồi dán kịch bản trả về vào bước 2. Trang sẽ báo nếu kịch bản còn giống bài gốc.'; }
-  catch (e) { prompt('Chép câu lệnh này:', t); }
+  $('hotMsg').textContent = 'Claude đang viết lại…';
+  try { const j = await api('/api/claude', { method: 'POST', body: JSON.stringify({ task: 'lenh', loai: 've-tay', chuDe: $('topic').value.trim(), lenh: t }) });
+    $('script').value = j.script; preview();
+    $('hotMsg').textContent = 'Claude viết xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + ', đã điền vào bước 2. Trang sẽ báo nếu kịch bản còn giống bài gốc.'; }
+  catch (e) { $('hotMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
 }
 function wordsOf(t) { return String(t || '').toLowerCase().normalize('NFC').split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
 function copyScore(src, said) {

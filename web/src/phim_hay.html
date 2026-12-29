@@ -59,13 +59,14 @@ body.pg-phimhay #login>div{box-shadow:0 24px 60px rgba(0,0,0,.55)}
 <header><div class=ttl>▶　Phim Hay <em>web</em></div><small style="color:#bbd9cf">Dựng trên máy chủ GitHub · giọng VieNeu</small>
 <div class=chips><span>Dọc 9:16 · Ngang 16:9</span><span>Phụ đề tự động</span><span>Nhạc nền</span></div></header>
 <main><section>
-<details id=gptBox><summary>✍ Viết kịch bản bằng ChatGPT</summary>
+<details id=gptBox open><summary>✍ Claude viết kịch bản</summary>
 <label>Chủ đề hoặc cốt truyện<textarea id=topic style="height:110px;font-size:15px" placeholder="Ví dụ: Ngày cưới, cô dâu phát hiện chú rể đã có vợ con. Cô vẫn cười, ký giấy, rồi quay lại trả thù..."></textarea></label>
 <nav><label>Độ dài<select id=len><option value=1>Khoảng 1 phút</option><option value=3 selected>Khoảng 3 phút</option><option value=6>Khoảng 6 phút</option></select></label><label>Giọng văn<select id=tone><option>ấm áp, cảm động</option><option>hài hước, đời thường</option><option>căng thẳng, kịch tính</option><option>bí ẩn</option></select></label></nav>
-<button class=green id=copyGpt style="width:100%">Chép câu lệnh cho ChatGPT</button>
-<p>Dán vào ChatGPT hoặc Gemini, rồi chép kịch bản trả về vào ô Kịch bản bên dưới. Câu lệnh tự cập nhật theo nhân vật, bối cảnh có trong phần mềm.</p></details>
+<button class=green id=claudeViet style="width:100%">Claude viết luôn</button>
+<p id=claudeBao role=status></p>
+<details style="margin-top:8px"><summary style="font-size:13px;opacity:.75">Phụ: chép câu lệnh tự dán nơi khác</summary><button class=soft id=copyGpt style="width:100%;margin-top:8px">Chép câu lệnh</button></details></details>
 <article><div class=row><h2>Kịch bản</h2><div><button class=soft id=sample>Nạp mẫu</button><button id=clear>Xóa</button></div></div>
-<textarea id=script placeholder="Dán kịch bản từ ChatGPT vào đây…" spellcheck=false></textarea>
+<textarea id=script placeholder="Kịch bản sẽ hiện ở đây…" spellcheck=false></textarea>
 <div class=row><small id=count></small><small>Tự lưu trên thiết bị</small></div>
 <nav><label>Khung phim<select id=khung><option value=doc>Dọc · 9:16</option><option value=ngang>Ngang · 16:9</option><option value=ca_hai>Cả hai</option></select></label><label>Độ phân giải<select id=quality><option>1080p</option><option>720p</option></select></label></nav>
 <p>Mỗi câu thoại một dòng, ví dụ “Mẹ (cười): Con ăn cơm chưa?”. “CẢNH: Sân bay” để chuyển cảnh. Nam đọc phần “KỂ:”. Phần mềm tự chọn góc máy; muốn ép thì viết “Mẹ (cận cảnh, lo lắng): …”.</p><div id=choCanh></div></article>
@@ -73,7 +74,7 @@ body.pg-phimhay #login>div{box-shadow:0 24px 60px rgba(0,0,0,.55)}
 <nav><label>Biểu cảm<select id=pose></select></label><label>Chuyển động<select id=motion></select></label><label>Góc máy<select id=shot><option value="">Tự động</option><option value="toàn cảnh">Toàn cảnh</option><option value="trung cảnh">Trung cảnh</option><option value="cận cảnh">Cận cảnh</option></select></label></nav>
 <div class=row><button id=add class=green>Chèn lời thoại</button><button id=walk>Kéo vali</button></div></article>
 <details id=addBox><summary>+ Thêm nhân vật mới</summary>
-<p>Nhờ ChatGPT hoặc Gemini vẽ <b>một ảnh vuông, lưới 3 × 3</b>, cùng một người, nền trắng trơn, thứ tự: bình thường, vẫy tay, chỉ tay / tức giận, lo lắng, ngạc nhiên / cười, cầm điện thoại, suy nghĩ. <button class=soft id=copyPrompt>Chép lời nhắn</button></p>
+<p>Nhờ AI tạo ảnh vẽ <b>một ảnh vuông, lưới 3 × 3</b>, cùng một người, nền trắng trơn, thứ tự: bình thường, vẫy tay, chỉ tay / tức giận, lo lắng, ngạc nhiên / cười, cầm điện thoại, suy nghĩ. <button class=soft id=copyPrompt>Chép lời nhắn</button></p>
 <nav><label>Tên vai<input class=w id=nvName maxlength=20 placeholder="Bà"></label><label>Giọng<select id=nvVoice></select></label></nav>
 <label>Ảnh bảng tư thế<input class=w id=nvFile type=file accept="image/png,image/jpeg,image/webp"></label>
 <div id=step></div><canvas id=sheet width=1254 height=1254 hidden></canvas>
@@ -248,10 +249,17 @@ Trả về DUY NHẤT kịch bản trong một khối \`\`\` để dễ chép.`
 }
 $('copyGpt').onclick=async()=>{
  const t=gptPrompt()
- try{await navigator.clipboard.writeText(t);$('copyGpt').textContent='Đã chép · dán vào ChatGPT'}
+ try{await navigator.clipboard.writeText(t);$('copyGpt').textContent='Đã chép câu lệnh phụ'}
  catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();$('copyGpt').textContent='Đã chép'}
- setTimeout(()=>$('copyGpt').textContent='Chép câu lệnh cho ChatGPT',3000)
+ setTimeout(()=>$('copyGpt').textContent='Chép câu lệnh',3000)
 }
+$('claudeViet').onclick=async()=>{const b=$('claudeViet'),cu=b.textContent;if(!catalog){$('claudeBao').textContent='Đang tải danh sách nhân vật, chờ một chút rồi bấm lại.';return}
+ b.disabled=true;b.textContent='Claude đang viết…';$('claudeBao').textContent='Claude đang viết, chờ một chút…';
+ try{const d=await api('/api/claude',{task:'viet-kich-ban',loai:'phim-hay',chuDe:$('topic').value.trim(),ghiChu:$('tone').value,doDai:$('len').value+' phút',lenh:gptPrompt()});
+  scriptBox.value=d.script;refresh();scriptBox.scrollIntoView({behavior:'smooth'});
+  $('claudeBao').textContent='Claude viết xong'+(d.usage?` (${d.usage.input_tokens||0} token vào, ${d.usage.output_tokens||0} token ra)`:'')+', kịch bản ở ô bên dưới.'}
+ catch(e){$('claudeBao').textContent=e.message}
+ b.disabled=false;b.textContent=cu}
 // ---------- thêm nhân vật ----------
 const cv=$('sheet'),g=cv.getContext('2d'),poseNames=['bình thường','vẫy tay','chỉ tay','tức giận','lo lắng','ngạc nhiên','cười','điện thoại','suy nghĩ']
 let img=null,pts=[]

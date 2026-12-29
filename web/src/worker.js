@@ -117,12 +117,12 @@ async function claudeCall(env, { system, user, maxTokens = 4000, traCuu = false 
       const msg = (d.error && d.error.message) || ('Claude lỗi ' + r.status);
       if (r.status === 400 && domains && /domain/i.test(msg)) { domains = false; continue; }
       const e = new Error(
-        /credit|balance/i.test(msg) ? 'Tài khoản Claude API đã hết tiền nạp (Claude Console → Billing).'
+        /credit|balance|quota|insufficient|token/i.test(msg) || r.status === 402 ? 'Key Claude đã hết token/tiền nạp. Nạp thêm cho key rồi bấm lại.'
         : /web search/i.test(msg) ? 'Cần bật Web search trong Claude Console → Settings, hoặc tắt tra cứu.'
-        : r.status === 401 ? 'Khoá Claude API sai hoặc đã bị thu hồi (kiểm tra secret CLAUDE_KEY).'
+        : r.status === 401 || r.status === 403 ? 'Key Claude sai, hết hạn hoặc bị thu hồi (kiểm tra secret CLAUDE_KEY).'
         : r.status === 429 ? 'Claude đang giới hạn tốc độ, chờ một phút rồi bấm lại.'
         : 'Claude lỗi ' + r.status + ': ' + msg.slice(0, 200));
-      e.status = r.status === 401 || r.status === 429 ? r.status : 502;
+      e.status = [401,402,403,429].includes(r.status) ? r.status : 502;
       throw e;
     }
     const e = new Error('Claude từ chối danh sách trang chính thức'); e.status = 502; throw e;
@@ -151,6 +151,7 @@ const DINH_DANG = {
   anime: 'Kịch bản phim Anime, mỗi lệnh một dòng: "TÊN: ..." (dưới 8 chữ); "VAI: Tên = kiểu nhân vật; Tên = kiểu nhân vật"; "CẢNH: tên nơi, buổi (sáng/chiều/đêm) | Tên, Tên"; thoại "Tên (nét mặt, cử chỉ): lời thoại"; hành động "[Tên: cử chỉ, nét mặt]"; "KỂ: lời dẫn"; "VÀO: Tên" / "RA: Tên"; cuối "KẾT: câu chốt | dòng nhỏ". Nét mặt chỉ dùng: bình thường, cười, mừng rỡ, buồn, khóc, giận, ngạc nhiên, lạnh, vênh.',
   'kich-tinh': 'Kịch bản phim Kịch tính, mỗi lệnh một dòng: "TÊN: ..."; "VAI: Tên = kiểu nhân vật; ..."; "CẢNH: tên bối cảnh"; "CÓ: Tên" cho người có mặt chưa nói; thoại "Tên (nét mặt, cử chỉ): lời thoại"; "KỂ (Tên): lời nghĩ trong đầu"; cuối dừng ở chỗ gay cấn nhất. Nhịp 3-7-21: 3 giây đầu có biến cố, 7 giây hiểu ai với ai, 21 giây có cú lật; không mở bằng giới thiệu, không giảng đạo lý.',
   've-tay': 'Kịch bản Vẽ tay: "TIÊU ĐỀ: ...", "NGUỒN: ..." nếu có; mỗi Ô cách nhau một dòng trống, dòng đầu Ô là "chữ to | chữ nhỏ" (chữ to tối đa khoảng 18 ký tự, có thể kèm @ten_hinh), các dòng sau là lời đọc; đánh số ý bằng "1. " "2. "; Ô cuối thêm @logo; phần KIỂM TRA ở cuối liệt kê nguồn, không đưa vào video.',
+  'phim-hay': 'Kịch bản Phim hay: "TÊN: ..."; "CẢNH: tên bối cảnh có sẵn"; thoại "Tên vai (biểu cảm, chuyển động): lời thoại" chỉ dùng vai/bối cảnh/biểu cảm/chuyển động trong danh sách gửi kèm; "KỂ: lời kể" dùng ít; mỗi dòng một câu ngắn dưới 22 chữ.',
   'ke-chuyen': 'Kịch bản Kể chuyện một người kể xưng "tôi": "TÊN: ..."; "KIỂU: một người kể"; "VAI: Tên = kiểu nhân vật; ..."; "NGƯỜI KỂ: Tôi"; "CẢNH: tên nơi, buổi | Tên"; "KỂ: câu kể | Tên (nét mặt, cử chỉ)" tối đa 3 người; cuối "KẾT: câu chốt | dòng nhỏ".',
 };
 const TAC_VU = {
@@ -158,6 +159,8 @@ const TAC_VU = {
   'hook': { maxTokens: 2500 },
   'sua-kich-ban': { maxTokens: 12000 },
   'y-tuong': { maxTokens: 3000 },
+  'lenh': { maxTokens: 12000 },
+  'bai-dang': { maxTokens: 2500 },
 };
 async function claudeTask(env, d) {
   const task = String(d.task || 'viet-kich-ban');
@@ -196,6 +199,10 @@ async function claudeTask(env, d) {
     if (kichBan.trim().length < 20) { const e = new Error('Chưa có kịch bản để sửa.'); e.status = 400; throw e; }
     system += ' Nhiệm vụ: sửa kịch bản thô/lỗi thành đúng định dạng.';
     user = (lenh ? lenh + '\n\n' : '') + 'Sửa kịch bản dưới đây thành đúng định dạng của loại phim này: bổ sung dòng lệnh còn thiếu, đổi nét mặt/cử chỉ/cảnh không có trong danh sách thành cái gần nhất có sẵn, giữ nguyên cốt truyện và lời thoại hay, cắt câu thừa. Trả về TOÀN BỘ kịch bản đã sửa trong một khối ```, không giải thích.\n\nKỊCH BẢN GỐC:\n' + kichBan + (ghiChu ? '\n\nGHI CHÚ: ' + ghiChu : '');
+  } else if (task === 'lenh' || task === 'bai-dang') {
+    if (!lenh.trim() && !kichBan.trim()) { const e = new Error('Chưa có nội dung gửi Claude.'); e.status = 400; throw e; }
+    system += task === 'bai-dang' ? ' Nhiệm vụ: viết bài đăng cho phim.' : ' Nhiệm vụ: làm đúng câu lệnh được gửi, trả kết quả trong một khối ```.';
+    user = lenh + (kichBan ? '\n\nKỊCH BẢN:\n' + kichBan : '') + (ghiChu ? '\n\nGHI CHÚ: ' + ghiChu : '');
   } else { // y-tuong
     system += ' Nhiệm vụ: gợi ý ý tưởng phim.';
     user = (lenh || `Gợi ý 5 ý tưởng phim ${loai} khác hẳn nhau${chuDe ? ' theo chủ đề: ' + chuDe : ''}.`)
