@@ -50,7 +50,7 @@ def phan(tam, k):
     d = json.load(open(f'{tam}/du_lieu.json', encoding='utf-8')); a, c = d['moc'][k], d['moc'][k + 1]; ra = f'{tam}/hinh_{k:03d}.mp4'; t0 = time.time()
     with sync_playwright() as p:
         b, pg, loi = mo(p); pg.evaluate(DOC, [d['job']['script'], tuy(d['job'])]); pg.evaluate('([d,e])=>{dungKB(kb,d);ENV_=e}', [d['dai'], d['env']])
-        f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', ra + '.t.mp4'], stdin=subprocess.PIPE)
+        f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'eq=contrast=1.06:saturation=1.16:brightness=0.008,colorbalance=rh=0.04:bh=-0.04,vignette=PI/6,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', ra + '.t.mp4'], stdin=subprocess.PIPE)
         for i in range(a, c):
             f.stdin.write(base64.b64decode(pg.evaluate("t=>veKB(t).toDataURL('image/jpeg',.93)", i / FPS).split(',')[1])); nhip[:] = [time.time(), 45]
             if (i - a) % 24 == 0: log(f'khúc {k}: {i - a}/{c - a} ({time.time() - t0:.0f}s)')

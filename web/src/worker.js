@@ -1,4 +1,4 @@
-// HD Vẽ Tay – Du Học Hải Dương.
+// Xưởng video của Rae.
 // Trang web chỉ nhận kịch bản và chuyển lệnh; video được dựng trên GitHub Actions và lưu ở mục Releases.
 import PAGE from './page.html';
 import KC_PAGE from './ke_chuyen.html';
@@ -325,7 +325,7 @@ export default {
     }
     if (p === '/manifest.webmanifest') {
       return new Response(JSON.stringify({
-        name: 'HD Vẽ Tay – Du Học Hải Dương', short_name: 'Vẽ Tay', start_url: '/', scope: '/', display: 'standalone',
+        name: 'Xưởng video của Rae', short_name: 'Xưởng video', start_url: '/', scope: '/', display: 'standalone',
         background_color: '#f7f3e9', theme_color: '#2046aa', lang: 'vi',
         icons: [{ src: '/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
       }), { headers: { 'content-type': 'application/manifest+json', 'cache-control': 'public, max-age=3600' } });

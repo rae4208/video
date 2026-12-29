@@ -89,7 +89,7 @@ def parse(text):
         if not big:                                            # "@logo | chữ" -> lấy chữ nhỏ làm chữ to
             big, small = small, ''
         if not big and imgs and imgs[0].lower() == 'logo':
-            big = 'Inbox ngay nhé!'
+            big = 'Comment cho mình biết nhé!'
         items = [ITEM_RX.sub('', l).strip() for l in g[1:] if ITEM_RX.match(l)]
         says = [l for l in g[1:] if not ITEM_RX.match(l)]
         kind = KIND.get((imgs[0] if imgs else '').lower())

@@ -22,7 +22,7 @@ def main():
             I = [Image.open(io.BytesIO(anh(float(t)))).resize((540, 960), Image.LANCZOS) for t in sys.argv[4:]]; S = Image.new('RGB', (540 * len(I), 960))
             for i, m in enumerate(I): S.paste(m, (540 * i, 0))
             S.save(f'{out}/xem.jpg', quality=90); print(loi); return
-        f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', f'{out}/hinh.mp4'], stdin=subprocess.PIPE); t0 = time.time(); n = int(T * FPS)
+        f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'eq=contrast=1.06:saturation=1.16:brightness=0.008,colorbalance=rh=0.04:bh=-0.04,vignette=PI/6,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', f'{out}/hinh.mp4'], stdin=subprocess.PIPE); t0 = time.time(); n = int(T * FPS)
         for i in range(n):
             f.stdin.write(anh(i / FPS))
             if i % 48 == 0: print(i, n, round(time.time() - t0), flush=True)

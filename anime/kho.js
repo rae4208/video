@@ -1,8 +1,8 @@
 // KHO CẢNH: mỗi cảnh = {ten, kenh, buoi:[...], dung(L) xếp đồ vật, anh(g) vẽ chữ/biển lên tấm 2048, den, cam, ...}
 const KHO={};
 const BUOI={ // nắng, nền sáng, màu trời, sương; người: MS chỗ sáng, MB chỗ tối, RIM viền
- sang:{nang:[.62,.55,.40],amb:[.50,.56,.72],mauTroi:[.62,.80,.96],mauSuong:[.80,.90,.98],suong:.5,huong:[-.55,.72,-.42],loc:'sang',MS:[1,1,.97],MB:[.92,.92,1.05],RIM:[1,.95,.80]},
- chieu:{nang:[.60,.42,.27],amb:[.52,.49,.62],mauTroi:[1,.72,.62],mauSuong:[1,.78,.70],suong:.6,huong:[-.74,.46,-.49],loc:'chieu',MS:[1,.95,.88],MB:[.92,.85,1],RIM:[1,.72,.52]},
+ sang:{nang:[.62,.55,.40],amb:[.50,.56,.72],mauTroi:[.62,.80,.96],mauSuong:[.80,.90,.98],suong:.5,huong:[-.55,.72,-.42],loc:'sang',MS:[1,1,.97],MB:[.98,.90,1.0],RIM:[1,.95,.80]},
+ chieu:{nang:[.60,.42,.27],amb:[.52,.49,.62],mauTroi:[1,.72,.62],mauSuong:[1,.78,.70],suong:.6,huong:[-.74,.46,-.49],loc:'chieu',MS:[1,.95,.88],MB:[1.0,.84,.92],RIM:[1,.72,.52]},
  dem:{nang:[.10,.16,.34],amb:[.20,.23,.46],mauTroi:[.20,.30,.62],mauSuong:[.14,.18,.42],suong:.6,huong:[.5,.75,-.43],loc:'dem',MS:[.86,.84,.95],MB:[.55,.55,.95],RIM:[.55,.75,1]},
  nha:{nang:[0,0,0],amb:[1,1,1],MS:[1,.93,.84],MB:[.74,.68,.95],RIM:[1,.72,.5]},
  nhaSang:{trung:.92,huong:[-.38,.74,-.55],nang:[.26,.20,.10],amb:[1.0,.96,.93],MS:[1,.98,.95],MB:[.86,.86,1.02],RIM:[.9,.95,1]}};
@@ -22,7 +22,7 @@ function veCanh(S,g,cam,nguoi,t,o={}){const B={...BUOI[S.b],...(S.chinh||{}),...
  const bong=nguoi.flatMap(n=>cauNguoi(n.d)).slice(0,40);q.drawImage(S.P.ve(cam,bong,{neo:0,cw:S.cw||[0,1.8,4],cs:hs(S.cs,S.b)??0,den:(hs(S.sang,S.b)??(S.den&&S.b!=='sang'&&S.b!=='chieu'?1:0))*(B.trung?0:1),vien:o.vienNen||2,t,ngoai:S.ngoaiTroi||B.trung||0,huong:B.huong,nang:B.nang,amb:B.amb,mauSuong:B.mauSuong,mauTroi:B.mauTroi,suong:S.ngoaiTroi?B.suong:(S.suong||0)}),0,0);
  if(o.mo){const m=S.am_||(S.am_=cvs(W/2,H/2)),y=m.getContext('2d');y.filter=`blur(${o.mo/2}px)`;y.drawImage(S.a,-7,-7,W/2+14,H/2+14);y.filter='none';}}
  g.drawImage(o.mo?S.am_:S.a,0,0,W,H);const N=KN.N;
- [...nguoi].sort((a,b)=>b.d.vt[2]-a.d.vt[2]).forEach(n=>{N.anh(N.tS,n.ao||aoCua(n.vai));if(S.bongDat)bongDat(g,cam,n.d.vt[0],n.d.vt[2],.32*n.d.sc);g.drawImage(N.ve(cam,n.d,n.mat(),{vien:o.vien||5,khongBaLo:n.balo?0:1,vai:S.ngoaiTroi||!(VAI[n.vai]||{}).non?VAI[n.vai]||VAI.nam:{...VAI[n.vai],non:0},phong:S.P.tN,L:B.huong?[B.huong[0],B.huong[1]*.8,-.62]:[-.35,.72,-.60],MS:B.MS,MB:B.MB,RIM:B.RIM,RD:[.75,.5,.45],tat:n.tat,non:n.non}),0,0);if((VAI[n.vai]||{}).mu)veMu(S,g,cam,n,B,o);if(n.do&&!n.d.hc)veCam(S,g,cam,n,B,o);});
+ [...nguoi].sort((a,b)=>b.d.vt[2]-a.d.vt[2]).forEach(n=>{N.anh(N.tS,n.ao||aoCua(n.vai));if(S.bongDat)bongDat(g,cam,n.d.vt[0],n.d.vt[2],.32*n.d.sc);g.drawImage(N.ve(cam,n.d,n.mat(),{vien:o.vien||4,khongBaLo:n.balo?0:1,vai:S.ngoaiTroi||!(VAI[n.vai]||{}).non?VAI[n.vai]||VAI.nam:{...VAI[n.vai],non:0},phong:S.P.tN,L:B.huong?[B.huong[0],B.huong[1]*.8,-.62]:[-.35,.72,-.60],MS:B.MS,MB:B.MB,RIM:B.RIM,RD:[.75,.5,.45],tat:n.tat,non:n.non}),0,0);if((VAI[n.vai]||{}).mu)veMu(S,g,cam,n,B,o);if(n.do&&!n.d.hc)veCam(S,g,cam,n,B,o);});
  for(const h of S.hoi||[])hoi(g,cam,h,t,h[3]);
  g.save();g.globalCompositeOperation='screen';for(const[x,y,z,r,m,k=.5]of hs(S.quang,S.b)||[]){const l=pj(cam,[x,y,z]);if(z<cam.z+.2)continue;const R=r*l[2],G=g.createRadialGradient(l[0],l[1],2,l[0],l[1],R);G.addColorStop(0,`rgba(${m},${k})`);G.addColorStop(.2,`rgba(${m},${k*.4})`);G.addColorStop(1,`rgba(${m},0)`);g.fillStyle=G;g.fillRect(0,0,W,H);}g.restore();
  for(const h of hs(S.hat,S.b)||[])HAT[h](g,cam,t);if(S.phu)S.phu(g,cam,t,S);}

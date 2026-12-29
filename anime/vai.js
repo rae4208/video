@@ -1,7 +1,7 @@
 // DÀN NHÂN VẬT. Mỗi vai một dòng: tóc, quần áo, màu, giọng đọc. Thêm vai mới chỉ cần thêm một dòng.
 // toc: 0 tóc xù, 1 búi sau, 2 khăn đầu bếp, 3 tóc dài, 4 búi tó, 5 tóc chải, 6 hói, tóc hai bên
-{const da=['#fac299','#b87075'],daNau=['#e6ab7c','#9c5a60'],daGia=['#efb890','#a8686c'],den=['#281d24','#110d18'],bac=['#d8d8e0','#8a88a8'],nau=['#5a3828','#2c1a1c'];
-const m=(a,b)=>[a,b||mix(a,'#2a1a5a',.42)];
+{const da=['#ffd0a4','#c07a68'],daNau=['#edb183','#a8665c'],daGia=['#f2bd94','#b06e62'],den=['#281d24','#110d18'],bac=['#d8d8e0','#8a88a8'],nau=['#5a3828','#2c1a1c'];
+const m=(a,b)=>[a,b||mix(mix(a,'#4a2438',.30),'#1c1838',.16)];
 const V=(id,ten,goi,o)=>VAI[id]={...(VAI[id]||{}),id,ten,goi,da,toc_:den,co:m('#d8dcdc'),giay:m('#4a4458'),quan:m('#3a3f5a'),...o};
 Object.assign(VAI.nam,{id:'nam',ten:'Nam du học sinh',goi:['nam','du học sinh nam','du học sinh','sinh viên','tôi','con trai','cậu','em trai','chàng trai'],aoK:'nam',giong:'Hải Đăng'});
 Object.assign(VAI.me,{id:'me',ten:'Mẹ quê',goi:['mẹ','mẹ quê','bà mẹ','má'],aoK:'me',giong:'Đoan Trang',sc:.95,mat:{kieu:'me',nu:1},nu:1});
