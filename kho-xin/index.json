@@ -1,0 +1,96 @@
+{
+ "nguon": "Ảnh AI gốc sinh riêng cho xưởng video của Rae, dùng tự do trong phim của xưởng.",
+ "chuan": "Mỗi nhân vật 6 biểu cảm, sprite trong suốt cùng khung 512x1024, tên file nhan-vat_bieu-cam.",
+ "nhan_vat": [
+  {
+   "id": "tong-tai",
+   "ten": "Tổng tài",
+   "vai": "Tổng tài",
+   "trang_phuc": "Vest đen, sơ mi trắng",
+   "bia": "tong-tai_bia.jpg",
+   "bieu_cam": {
+    "thuong": "tong-tai_thuong.webp",
+    "cuoi": "tong-tai_cuoi.webp",
+    "nghi": "tong-tai_nghi.webp",
+    "gian": "tong-tai_gian.webp",
+    "khoc": "tong-tai_khoc.webp",
+    "soc": "tong-tai_soc.webp"
+   }
+  },
+  {
+   "id": "thu-ky",
+   "ten": "Thư ký",
+   "vai": "Thư ký",
+   "trang_phuc": "Blazer navy, sơ mi trắng",
+   "bia": "thu-ky_bia.jpg",
+   "bieu_cam": {
+    "thuong": "thu-ky_thuong.webp",
+    "cuoi": "thu-ky_cuoi.webp",
+    "nghi": "thu-ky_nghi.webp",
+    "gian": "thu-ky_gian.webp",
+    "khoc": "thu-ky_khoc.webp",
+    "soc": "thu-ky_soc.webp"
+   }
+  },
+  {
+   "id": "hon-the",
+   "ten": "Hôn thê",
+   "vai": "Hôn thê",
+   "trang_phuc": "Đầm đỏ, khuyên ngọc trai",
+   "bia": "hon-the_bia.jpg",
+   "bieu_cam": {
+    "thuong": "hon-the_thuong.webp",
+    "cuoi": "hon-the_cuoi.webp",
+    "nghi": "hon-the_nghi.webp",
+    "gian": "hon-the_gian.webp",
+    "khoc": "hon-the_khoc.webp",
+    "soc": "hon-the_soc.webp"
+   }
+  },
+  {
+   "id": "me-chong",
+   "ten": "Mẹ chồng",
+   "vai": "Mẹ chồng",
+   "trang_phuc": "Áo xanh cổ tàu viền vàng",
+   "bia": "me-chong_bia.jpg",
+   "bieu_cam": {
+    "thuong": "me-chong_thuong.webp",
+    "cuoi": "me-chong_cuoi.webp",
+    "nghi": "me-chong_nghi.webp",
+    "gian": "me-chong_gian.webp",
+    "khoc": "me-chong_khoc.webp",
+    "soc": "me-chong_soc.webp"
+   }
+  },
+  {
+   "id": "tra-xanh",
+   "ten": "Trà xanh",
+   "vai": "Trà xanh",
+   "trang_phuc": "Cardigan hồng, nơ tóc",
+   "bia": "tra-xanh_bia.jpg",
+   "bieu_cam": {
+    "thuong": "tra-xanh_thuong.webp",
+    "cuoi": "tra-xanh_cuoi.webp",
+    "nghi": "tra-xanh_nghi.webp",
+    "gian": "tra-xanh_gian.webp",
+    "khoc": "tra-xanh_khoc.webp",
+    "soc": "tra-xanh_soc.webp"
+   }
+  },
+  {
+   "id": "ve-si",
+   "ten": "Vệ sĩ",
+   "vai": "Vệ sĩ",
+   "trang_phuc": "Sơ mi đen, tai nghe",
+   "bia": "ve-si_bia.jpg",
+   "bieu_cam": {
+    "thuong": "ve-si_thuong.webp",
+    "cuoi": "ve-si_cuoi.webp",
+    "nghi": "ve-si_nghi.webp",
+    "gian": "ve-si_gian.webp",
+    "khoc": "ve-si_khoc.webp",
+    "soc": "ve-si_soc.webp"
+   }
+  }
+ ]
+}

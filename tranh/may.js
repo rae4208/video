@@ -1,0 +1,155 @@
+'use strict';
+/* Máy Nhân Vật Tranh — sprite kho-xin đổi biểu cảm theo thoại, canvas 2D thuần.
+   Giao diện lam_phim.py: window.san(), window.datKB(d), window.ve(t), window.nenSan().
+   d.cau[] có nv (id kho xịn) + bc (biểu cảm); d.anh[nv][bc] là dataURL sprite. */
+const Q = new URLSearchParams(location.search);
+const W = Math.max(240, parseInt(Q.get('w') || '1080', 10) || 1080);
+const H = Math.max(240, parseInt(Q.get('h') || '1920', 10) || 1920);
+const S = W / 1080;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const x = cv.getContext('2d');
+const CHU = '"Tranh Chu","Montserrat","Noto Sans",sans-serif';
+const THAN = '"Tranh Than","Noto Serif",serif';
+let KB = null, sanSang = false, NEN_XONG = true, NEN_ANH = null;
+const ANH = {}; // nv -> bc -> Image
+const kep = (v, a, b) => Math.min(b, Math.max(a, v));
+const muot = v => { v = kep(v, 0, 1); return v * v * (3 - 2 * v); };
+
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sanSang = true; });
+else sanSang = true;
+setTimeout(() => { sanSang = true; }, 2500);
+
+window.nenSan = () => NEN_XONG;
+window.san = () => sanSang;
+window.datKB = function (d) {
+  KB = d; NEN_XONG = false; NEN_ANH = null;
+  const jobs = [];
+  for (const nv of Object.keys(d.anh || {})) {
+    ANH[nv] = {};
+    for (const bc of Object.keys(d.anh[nv])) {
+      const im = new Image(); ANH[nv][bc] = im;
+      jobs.push(new Promise(r => { im.onload = r; im.onerror = r; im.src = d.anh[nv][bc]; }));
+    }
+  }
+  if (d.nen) {
+    const im = new Image(); NEN_ANH = im;
+    jobs.push(new Promise(r => { im.onload = r; im.onerror = r; im.src = d.nen; }));
+  }
+  Promise.all(jobs).then(() => { NEN_XONG = true; });
+  if (!jobs.length) NEN_XONG = true;
+};
+
+function nen(t, canh) {
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#241426'); g.addColorStop(.55, '#120a18'); g.addColorStop(1, '#07050c');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (NEN_ANH && NEN_ANH.complete && NEN_ANH.naturalWidth) {
+    const zoom = 1.06 + .03 * Math.sin(t * .12);
+    const sc = Math.max(W / NEN_ANH.naturalWidth, H / NEN_ANH.naturalHeight) * zoom;
+    const w = NEN_ANH.naturalWidth * sc, h = NEN_ANH.naturalHeight * sc;
+    x.save(); x.globalAlpha = .5; x.filter = 'blur(2px) brightness(.75)';
+    x.drawImage(NEN_ANH, (W - w) / 2, (H - h) / 2, w, h); x.restore();
+    const g2 = x.createLinearGradient(0, H * .45, 0, H);
+    g2.addColorStop(0, 'rgba(7,5,12,0)'); g2.addColorStop(1, 'rgba(7,5,12,.92)');
+    x.fillStyle = g2; x.fillRect(0, 0, W, H);
+  }
+  // quầng sáng sau nhân vật + hạt sáng nhẹ
+  const rg = x.createRadialGradient(W / 2, H * .42, 60 * S, W / 2, H * .42, W * .75);
+  rg.addColorStop(0, 'rgba(255,183,120,.20)'); rg.addColorStop(1, 'rgba(255,183,120,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,230,190,.5)';
+  for (let i = 0; i < 70; i++) {
+    const px = ((i * 173.3) % W), py = ((i * 311.7 + t * (8 + i % 5 * 4) * S) % H);
+    x.globalAlpha = .12 + .3 * Math.abs(Math.sin(t * .7 + i));
+    x.beginPath(); x.arc(px, py, (1 + i % 3) * S, 0, 7); x.fill();
+  }
+  x.globalAlpha = 1;
+  if (canh) {
+    x.font = `600 ${30 * S}px ${CHU}`; x.textAlign = 'center';
+    x.fillStyle = 'rgba(247,236,215,.55)';
+    x.fillText(canh.toUpperCase(), W / 2, 86 * S);
+  }
+}
+
+function bocChu(txt, maxW, font) {
+  x.font = font; const tu = txt.split(/\s+/); const dong = []; let cur = '';
+  for (const w of tu) {
+    const thu = cur ? cur + ' ' + w : w;
+    if (x.measureText(thu).width > maxW && cur) { dong.push(cur); cur = w; } else cur = thu;
+  }
+  if (cur) dong.push(cur);
+  return dong;
+}
+
+function veNhanVat(nv, bc, cx, dayY, cao, alpha, t, pha, noi) {
+  const im = ANH[nv] && (ANH[nv][bc] || ANH[nv].thuong);
+  if (!im || !im.complete || !im.naturalWidth) return;
+  const rong = cao * im.naturalWidth / im.naturalHeight;
+  const bob = Math.sin(t * 1.7 + pha) * 7 * S + (noi ? Math.sin(t * 9 + pha) * 2.2 * S : 0);
+  x.save(); x.globalAlpha = alpha;
+  // bóng chân
+  x.fillStyle = 'rgba(0,0,0,.45)';
+  x.beginPath(); x.ellipse(cx, dayY + 14 * S, rong * .36, 26 * S, 0, 0, 7); x.fill();
+  if (noi) { x.shadowColor = 'rgba(255,183,120,.55)'; x.shadowBlur = 46 * S; }
+  x.drawImage(im, cx - rong / 2, dayY - cao + bob, rong, cao);
+  x.restore();
+}
+
+window.ve = function (t) {
+  if (!KB) { x.fillStyle = '#07050c'; x.fillRect(0, 0, W, H); return cv.toDataURL('image/jpeg', .9); }
+  const cau = KB.cau || [];
+  let idx = cau.findIndex(c => t >= c.t0 && t < c.t1);
+  if (idx < 0) idx = t < (cau[0] ? cau[0].t0 : 0) ? 0 : cau.length - 1;
+  const c = cau[idx] || { ten: 'KỂ', loi: '', canh: '' };
+  nen(t, c.canh);
+  // dàn nhân vật: người nói hiện tại + tối đa 2 người nói gần nhất khác
+  const ds = [];
+  if (c.nv) ds.push({ nv: c.nv, ten: c.ten, bc: c.bc || 'thuong', noi: true });
+  for (let i = idx - 1; i >= 0 && ds.length < 3; i--) {
+    const p = cau[i];
+    if (p.nv && !ds.some(d => d.nv === p.nv)) ds.push({ nv: p.nv, ten: p.ten, bc: 'thuong', noi: false });
+  }
+  const vao = muot((t - c.t0) / .45);
+  const dayY = H * .86;
+  if (ds.length === 1) {
+    veNhanVat(ds[0].nv, ds[0].bc, W / 2, dayY, H * .68, vao, t, 0, true);
+  } else if (ds.length >= 2) {
+    // người nói trước, người còn lại hai bên sau
+    const phu = ds.slice(1);
+    phu.forEach((d, i) => {
+      const cx = phu.length === 1 ? W * .24 : (i === 0 ? W * .18 : W * .82);
+      veNhanVat(d.nv, d.bc, cx, dayY, H * .52, .82, t, i * 2.1, false);
+    });
+    veNhanVat(ds[0].nv, ds[0].bc, W * (ds.length === 2 ? .66 : .5), dayY, H * .68, vao, t, 1.3, true);
+  }
+  // phụ đề
+  if (c.ket) {
+    x.textAlign = 'center';
+    x.font = `700 ${64 * S}px ${THAN}`; x.fillStyle = '#ffd76a';
+    x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 18 * S;
+    bocChu(c.ket.join(' '), W * .84, x.font).forEach((d, i, a) =>
+      x.fillText(d, W / 2, H * .9 - (a.length - 1 - i) * 78 * S));
+    x.shadowBlur = 0;
+  } else if (c.loi) {
+    const font = `700 ${52 * S}px ${CHU}`;
+    const dong = bocChu(c.loi, W * .86, font);
+    const caoHop = dong.length * 66 * S + 92 * S;
+    const y0 = H - caoHop - 46 * S;
+    x.fillStyle = 'rgba(5,4,10,.72)';
+    x.beginPath(); x.roundRect(W * .05, y0, W * .9, caoHop, 28 * S); x.fill();
+    if (c.ten && c.ten !== 'KỂ') {
+      x.font = `800 ${34 * S}px ${CHU}`; x.textAlign = 'left'; x.fillStyle = '#ff8a75';
+      x.fillText(c.ten, W * .09, y0 + 52 * S);
+    }
+    x.font = font; x.textAlign = 'center'; x.fillStyle = '#fff7e8';
+    dong.forEach((d, i) => x.fillText(d, W / 2, y0 + 118 * S + i * 66 * S));
+  }
+  // tên phim mờ trên cùng khi mở đầu
+  if (t < 2.2 && KB.ten) {
+    x.globalAlpha = kep(1 - t / 2.2, 0, 1) * .9;
+    x.font = `800 ${58 * S}px ${THAN}`; x.textAlign = 'center'; x.fillStyle = '#f7ecd7';
+    bocChu(KB.ten, W * .86, x.font).forEach((d, i) => x.fillText(d, W / 2, 170 * S + i * 70 * S));
+    x.globalAlpha = 1;
+  }
+  return cv.toDataURL('image/jpeg', .9);
+};

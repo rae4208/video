@@ -16,7 +16,7 @@ const KC_WF = 'ke-chuyen.yml';        // phim người que (kênh Chuyện du h�
 const PH_WF = 'phim-hay.yml';         // phim hoạt hình 2D, máy dựng ở kho kenhgt247/Phim-hay
 const AM_WF = 'anime.yml';            // phim anime vẽ bằng code, máy dựng ở anime/
 const THREE_WF = 'three.yml';         // phim 3D Three.js, máy dựng ở three/ (cùng định dạng kịch bản, cùng release am-)
-const MAY_WF = { three: THREE_WF, motion: 'motion.yml', que3d: 'que3d.yml' }; // máy vẽ thêm: chữ động, người que 3D
+const MAY_WF = { three: THREE_WF, motion: 'motion.yml', que3d: 'que3d.yml', tranh: 'tranh.yml' }; // máy vẽ thêm: chữ động, người que 3D
 const KT_WF = 'kich-tinh.yml';        // phim kịch tính (tổng tài, thần y, xuyên không), máy dựng ở tong_tai/
 const enc = new TextEncoder();
 
@@ -368,6 +368,16 @@ async function khoMauList(env) { // kho mẫu có sẵn của máy gốc: kho-ma
   } catch (e) { return []; }
 }
 
+async function khoXinList(env) { // kho xịn: nhân vật gốc của xưởng, kho-xin/index.json
+  const r = await gh(env, '/contents/kho-xin/index.json');
+  if (!r.ok) return [];
+  try {
+    const j = await r.json();
+    const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    return JSON.parse(txt).nhan_vat || [];
+  } catch (e) { return []; }
+}
+
 // ---------- KHO ẢNH NỀN: Openverse (không cần key) + Pexels (secret PEXELS_KEY) ----------
 // Ảnh đã chọn lưu vào kho-anh-nen/ trong repo như kho nhân vật, máy dựng đọc thẳng từ checkout.
 const KHO_ANH = 'kho-anh-nen';
@@ -527,8 +537,8 @@ export default {
     try {
       // ---------- KHO NHÂN VẬT ----------
       if (p === '/api/kho-nv' && req.method === 'GET') {
-        const [{ list }, mau] = await Promise.all([khoNvList(env), khoMauList(env)]);
-        return json({ items: list, mau });
+        const [{ list }, mau, xin] = await Promise.all([khoNvList(env), khoMauList(env), khoXinList(env)]);
+        return json({ items: list, mau, xin });
       }
       let km = p.match(/^\/kho-mau\/anh\/([a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp))$/i);
       if (km) {
@@ -587,7 +597,17 @@ export default {
         return json({ ok: true });
       }
 
-      // ---------- KHO ẢNH NỀN ----------
+      async function khoXinList(env) { // kho xịn: nhân vật gốc của xưởng, kho-xin/index.json
+  const r = await gh(env, '/contents/kho-xin/index.json');
+  if (!r.ok) return [];
+  try {
+    const j = await r.json();
+    const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    return JSON.parse(txt).nhan_vat || [];
+  } catch (e) { return []; }
+}
+
+// ---------- KHO ẢNH NỀN ----------
       if (p === '/api/anh-nen' && req.method === 'GET') {
         const { list } = await khoAnhList(env);
         return json({ items: list, pexels: !!env.PEXELS_KEY });
