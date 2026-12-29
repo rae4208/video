@@ -15,6 +15,24 @@
     "gian": "tong-tai_gian.webp",
     "khoc": "tong-tai_khoc.webp",
     "soc": "tong-tai_soc.webp"
+   },
+   "toa_do": {
+    "mieng": [
+     0.5,
+     0.522
+    ],
+    "mat": [
+     [
+      0.365,
+      0.375
+     ],
+     [
+      0.63,
+      0.374
+     ]
+    ],
+    "da": "#e8bfa5",
+    "moi": "#a85a52"
    }
   },
   {
@@ -30,6 +48,24 @@
     "gian": "thu-ky_gian.webp",
     "khoc": "thu-ky_khoc.webp",
     "soc": "thu-ky_soc.webp"
+   },
+   "toa_do": {
+    "mieng": [
+     0.488,
+     0.502
+    ],
+    "mat": [
+     [
+      0.338,
+      0.36
+     ],
+     [
+      0.62,
+      0.358
+     ]
+    ],
+    "da": "#f2cdb4",
+    "moi": "#b45a5e"
    }
   },
   {
@@ -45,6 +81,24 @@
     "gian": "hon-the_gian.webp",
     "khoc": "hon-the_khoc.webp",
     "soc": "hon-the_soc.webp"
+   },
+   "toa_do": {
+    "mieng": [
+     0.51,
+     0.453
+    ],
+    "mat": [
+     [
+      0.4,
+      0.344
+     ],
+     [
+      0.611,
+      0.341
+     ]
+    ],
+    "da": "#f0c8ae",
+    "moi": "#b84a52"
    }
   },
   {
@@ -60,6 +114,24 @@
     "gian": "me-chong_gian.webp",
     "khoc": "me-chong_khoc.webp",
     "soc": "me-chong_soc.webp"
+   },
+   "toa_do": {
+    "mieng": [
+     0.494,
+     0.496
+    ],
+    "mat": [
+     [
+      0.38,
+      0.364
+     ],
+     [
+      0.611,
+      0.364
+     ]
+    ],
+    "da": "#e6bda0",
+    "moi": "#9e5a54"
    }
   },
   {
@@ -75,6 +147,24 @@
     "gian": "tra-xanh_gian.webp",
     "khoc": "tra-xanh_khoc.webp",
     "soc": "tra-xanh_soc.webp"
+   },
+   "toa_do": {
+    "mieng": [
+     0.528,
+     0.486
+    ],
+    "mat": [
+     [
+      0.392,
+      0.363
+     ],
+     [
+      0.677,
+      0.363
+     ]
+    ],
+    "da": "#f4d2ba",
+    "moi": "#c05a66"
    }
   },
   {
@@ -90,6 +180,24 @@
     "gian": "ve-si_gian.webp",
     "khoc": "ve-si_khoc.webp",
     "soc": "ve-si_soc.webp"
+   },
+   "toa_do": {
+    "mieng": [
+     0.514,
+     0.492
+    ],
+    "mat": [
+     [
+      0.38,
+      0.35
+     ],
+     [
+      0.637,
+      0.348
+     ]
+    ],
+    "da": "#eabfa4",
+    "moi": "#a85a52"
    }
   }
  ]

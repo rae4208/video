@@ -39,6 +39,29 @@ window.datKB = function (d) {
   if (!jobs.length) NEN_XONG = true;
 };
 
+
+/* Tọa độ miệng/mắt chuẩn hóa 0..1 theo sprite 512x1024 (đo trên ảnh kho-xin,
+   đồng bộ kho-xin/index.json toa_do). da/moi: màu vá miệng và mí mắt. */
+const TOA_DO = {
+  'tong-tai': { mieng: [.500, .522], mat: [[.365, .375], [.630, .374]], da: '#e8bfa5', moi: '#a85a52' },
+  'thu-ky':   { mieng: [.488, .502], mat: [[.338, .360], [.620, .358]], da: '#f2cdb4', moi: '#b45a5e' },
+  'hon-the':  { mieng: [.510, .453], mat: [[.400, .344], [.611, .341]], da: '#f0c8ae', moi: '#b84a52' },
+  'me-chong': { mieng: [.494, .496], mat: [[.380, .364], [.611, .364]], da: '#e6bda0', moi: '#9e5a54' },
+  'tra-xanh': { mieng: [.528, .486], mat: [[.392, .363], [.677, .363]], da: '#f4d2ba', moi: '#c05a66' },
+  've-si':    { mieng: [.514, .492], mat: [[.380, .350], [.637, .348]], da: '#eabfa4', moi: '#a85a52' },
+};
+/* Biên độ tiếng thật 60 khung/giây từ lam_phim (env), thiếu thì ước lượng nhịp từ. */
+function bienDo(t, c) {
+  if (KB && KB.env && KB.env.length) {
+    const i = Math.floor(t * 60);
+    const a = KB.env[i] || 0, b = KB.env[i + 1] || a;
+    return kep(a * .6 + b * .4, 0, 1);
+  }
+  if (!c || !c.loi || t < c.t0 || t > c.t1) return 0;
+  const nhip = Math.abs(Math.sin(t * 11)) * Math.abs(Math.sin(t * 3.7 + 1));
+  return kep(nhip * 1.2, 0, 1);
+}
+
 function nen(t, canh) {
   const g = x.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#241426'); g.addColorStop(.55, '#120a18'); g.addColorStop(1, '#07050c');
@@ -81,17 +104,55 @@ function bocChu(txt, maxW, font) {
   return dong;
 }
 
-function veNhanVat(nv, bc, cx, dayY, cao, alpha, t, pha, noi) {
+function veNhanVat(nv, bc, cx, dayY, cao, alpha, t, pha, noi, c) {
   const im = ANH[nv] && (ANH[nv][bc] || ANH[nv].thuong);
   if (!im || !im.complete || !im.naturalWidth) return;
   const rong = cao * im.naturalWidth / im.naturalHeight;
-  const bob = Math.sin(t * 1.7 + pha) * 7 * S + (noi ? Math.sin(t * 9 + pha) * 2.2 * S : 0);
+  const amp = noi ? bienDo(t, c) : 0;
+  // thở + cử chỉ theo biểu cảm: giận rung tiến, khóc cúi sway, sốc lùi, cười nảy
+  let bob = Math.sin(t * 1.7 + pha) * 6 * S, nghieng = Math.sin(t * .9 + pha) * .008, tien = 0;
+  if (noi) {
+    bob += Math.sin(t * 9 + pha) * 1.6 * S;
+    if (bc === 'gian') { tien = Math.sin(Math.min(1, (t - (c ? c.t0 : t)) / .5) * Math.PI) * 26 * S; nghieng += Math.sin(t * 22) * .006; }
+    if (bc === 'khoc') { bob += 14 * S + Math.sin(t * 2.6 + pha) * 5 * S; nghieng += .03; }
+    if (bc === 'soc') { tien = -Math.sin(Math.min(1, (t - (c ? c.t0 : t)) / .35) * Math.PI) * 30 * S; bob -= 10 * S; }
+    if (bc === 'cuoi') bob += Math.abs(Math.sin(t * 5 + pha)) * -8 * S;
+  } else if (c && (c.bc === 'gian' || c.bc === 'soc')) {
+    bob += Math.sin(t * 3 + pha) * 3 * S; // người nghe giật mình nhẹ
+  }
+  const x0 = cx - rong / 2, y0 = dayY - cao + bob;
   x.save(); x.globalAlpha = alpha;
-  // bóng chân
   x.fillStyle = 'rgba(0,0,0,.45)';
   x.beginPath(); x.ellipse(cx, dayY + 14 * S, rong * .36, 26 * S, 0, 0, 7); x.fill();
+  x.translate(cx, dayY); x.rotate(nghieng); x.translate(-cx, -dayY);
   if (noi) { x.shadowColor = 'rgba(255,183,120,.55)'; x.shadowBlur = 46 * S; }
-  x.drawImage(im, cx - rong / 2, dayY - cao + bob, rong, cao);
+  x.drawImage(im, x0, y0, rong, cao);
+  x.shadowBlur = 0;
+  const td = TOA_DO[nv];
+  if (td) {
+    // chớp mắt: 0,12s mỗi ~3,4s, lệch pha từng người; khóc/sốc thì không chớp đè
+    const chuKy = ((t + pha * 1.37) % 3.4);
+    const chop = bc !== 'khoc' && bc !== 'soc' ? kep(1 - Math.abs(chuKy - .06) / .06, 0, 1) : 0;
+    if (chop > .05) for (const [mx, my] of td.mat) {
+      const ex = x0 + mx * rong, ey = y0 + my * cao, ew = rong * .085, eh = cao * .016 * chop;
+      x.fillStyle = td.da;
+      x.beginPath(); x.ellipse(ex, ey, ew, Math.max(eh, 1), 0, 0, 7); x.fill();
+      x.strokeStyle = 'rgba(60,35,30,.75)'; x.lineWidth = Math.max(1.4 * S, cao * .0016);
+      x.beginPath(); x.ellipse(ex, ey, ew, Math.max(eh, 1), 0, Math.PI * .08, Math.PI * .92); x.stroke();
+    }
+    // miệng cử động theo tiếng: vá da che miệng tĩnh rồi vẽ môi mở theo biên độ
+    if (noi && bc !== 'cuoi') {
+      const mx = x0 + td.mieng[0] * rong, my = y0 + td.mieng[1] * cao;
+      const mw = rong * .052, mo = kep(amp, 0, 1);
+      x.fillStyle = td.da;
+      x.globalAlpha = alpha * .92; x.beginPath(); x.ellipse(mx, my, mw * 1.35, cao * .011, 0, 0, 7); x.fill(); x.globalAlpha = alpha;
+      const oh = cao * (.0015 + .009 * mo), ow = mw * (1 - .3 * mo);
+      x.fillStyle = '#5e2626';
+      x.beginPath(); x.ellipse(mx, my + oh * .35, ow, oh, 0, 0, 7); x.fill();
+      x.strokeStyle = td.moi; x.lineWidth = Math.max(1.6 * S, cao * .0024); x.lineCap = 'round';
+      x.beginPath(); x.moveTo(mx - ow, my + oh * .1); x.quadraticCurveTo(mx, my + oh * 1.5, mx + ow, my + oh * .1); x.stroke();
+    }
+  }
   x.restore();
 }
 
@@ -110,18 +171,25 @@ window.ve = function (t) {
     if (p.nv && !ds.some(d => d.nv === p.nv)) ds.push({ nv: p.nv, ten: p.ten, bc: 'thuong', noi: false });
   }
   const vao = muot((t - c.t0) / .45);
+  // máy quay: đầu câu lia từ vị trí người nói trước, trong câu zoom chậm vào người nói
+  const tienDo = c.t1 > c.t0 ? kep((t - c.t0) / (c.t1 - c.t0), 0, 1) : 0;
+  const zoom = 1.02 + .07 * tienDo;
+  const tamX = ds.length === 2 ? W * .58 : W / 2;
+  x.save();
+  x.translate(tamX, H * .52); x.scale(zoom, zoom); x.translate(-tamX + (1 - vao) * W * .03, -H * .52);
   const dayY = H * .86;
   if (ds.length === 1) {
-    veNhanVat(ds[0].nv, ds[0].bc, W / 2, dayY, H * .68, vao, t, 0, true);
+    veNhanVat(ds[0].nv, ds[0].bc, W / 2, dayY, H * .68, vao, t, 0, true, c);
   } else if (ds.length >= 2) {
     // người nói trước, người còn lại hai bên sau
     const phu = ds.slice(1);
     phu.forEach((d, i) => {
       const cx = phu.length === 1 ? W * .24 : (i === 0 ? W * .18 : W * .82);
-      veNhanVat(d.nv, d.bc, cx, dayY, H * .52, .82, t, i * 2.1, false);
+      veNhanVat(d.nv, d.bc, cx, dayY, H * .52, .82, t, i * 2.1, false, c);
     });
-    veNhanVat(ds[0].nv, ds[0].bc, W * (ds.length === 2 ? .66 : .5), dayY, H * .68, vao, t, 1.3, true);
+    veNhanVat(ds[0].nv, ds[0].bc, W * (ds.length === 2 ? .66 : .5), dayY, H * .68, vao, t, 1.3, true, c);
   }
+  x.restore();
   // phụ đề
   if (c.ket) {
     x.textAlign = 'center';
