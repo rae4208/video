@@ -1,0 +1,714 @@
+[
+ {
+  "id": "anime-nam",
+  "ten": "Nam du học sinh",
+  "may": "Anime",
+  "vai_id": "nam",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nam, du học sinh nam, du học sinh, sinh viên. Giọng Hải Đăng",
+  "file": "anime-nam.jpg"
+ },
+ {
+  "id": "anime-me",
+  "ten": "Mẹ quê",
+  "may": "Anime",
+  "vai_id": "me",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: mẹ, mẹ quê, bà mẹ, má. Giọng Đoan Trang",
+  "file": "anime-me.jpg"
+ },
+ {
+  "id": "anime-chu_quan",
+  "ten": "Chủ quán",
+  "may": "Anime",
+  "vai_id": "chu_quan",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: chủ quán, ông chủ, chú chủ quán, chủ quán đài loan. Giọng Phạm Tuyên",
+  "file": "anime-chu_quan.jpg"
+ },
+ {
+  "id": "anime-nam_lam",
+  "ten": "Nam đi làm thêm",
+  "may": "Anime",
+  "vai_id": "nam_lam",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nam đi làm, nam làm thêm, nhân viên, phục vụ. Giọng Hải Đăng",
+  "file": "anime-nam_lam.jpg"
+ },
+ {
+  "id": "anime-ban_nam",
+  "ten": "Bạn nam",
+  "may": "Anime",
+  "vai_id": "ban_nam",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bạn cùng phòng, bạn nam, bạn thân, tuấn. Giọng Quốc Tuấn",
+  "file": "anime-ban_nam.jpg"
+ },
+ {
+  "id": "anime-ban_nam2",
+  "ten": "Bạn nam tóc vàng",
+  "may": "Anime",
+  "vai_id": "ban_nam2",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bạn nam tóc vàng, thiếu gia ăn chơi, thiếu gia, anh lạ. Giọng Thiện Minh",
+  "file": "anime-ban_nam2.jpg"
+ },
+ {
+  "id": "anime-ban_nu2",
+  "ten": "Bạn nữ tóc ngắn",
+  "may": "Anime",
+  "vai_id": "ban_nu2",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bạn nữ tóc ngắn, chị khóa trên, đàn chị. Giọng Ngọc Linh",
+  "file": "anime-ban_nu2.jpg"
+ },
+ {
+  "id": "anime-nu",
+  "ten": "Nữ du học sinh",
+  "may": "Anime",
+  "vai_id": "nu",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nữ, du học sinh nữ, cô gái, em gái. Giọng Trúc Ly",
+  "file": "anime-nu.jpg"
+ },
+ {
+  "id": "anime-ban_nu",
+  "ten": "Bạn nữ",
+  "may": "Anime",
+  "vai_id": "ban_nu",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bạn nữ, nữ phụ, nữ phụ trà xanh, trà xanh. Giọng Ngọc Huyền",
+  "file": "anime-ban_nu.jpg"
+ },
+ {
+  "id": "anime-bo",
+  "ten": "Bố quê",
+  "may": "Anime",
+  "vai_id": "bo",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bố, ba, bố quê, ông bố. Giọng Thanh Bình",
+  "file": "anime-bo.jpg"
+ },
+ {
+  "id": "anime-ba",
+  "ten": "Bà",
+  "may": "Anime",
+  "vai_id": "ba",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bà, bà nội, bà ngoại, bà cụ. Giọng Đoan Trang",
+  "file": "anime-ba.jpg"
+ },
+ {
+  "id": "anime-ong",
+  "ten": "Ông",
+  "may": "Anime",
+  "vai_id": "ong",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: ông, ông nội, ông ngoại, ông cụ. Giọng Thanh Bình",
+  "file": "anime-ong.jpg"
+ },
+ {
+  "id": "anime-co_hang_xom",
+  "ten": "Cô hàng xóm",
+  "may": "Anime",
+  "vai_id": "co_hang_xom",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: cô hàng xóm, cô tám, cô tư, hàng xóm. Giọng Mai Anh",
+  "file": "anime-co_hang_xom.jpg"
+ },
+ {
+  "id": "anime-chu_hang_xom",
+  "ten": "Chú hàng xóm",
+  "may": "Anime",
+  "vai_id": "chu_hang_xom",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: chú hàng xóm, ông hàng xóm, chú ba, chú. Giọng Xuân Vĩnh",
+  "file": "anime-chu_hang_xom.jpg"
+ },
+ {
+  "id": "anime-ba_chu",
+  "ten": "Bà chủ nhà",
+  "may": "Anime",
+  "vai_id": "ba_chu",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bà chủ, chủ nhà, bà chủ nhà, bà chủ quán. Giọng Đoan Trang",
+  "file": "anime-ba_chu.jpg"
+ },
+ {
+  "id": "anime-tu_van",
+  "ten": "Anh tư vấn",
+  "may": "Anime",
+  "vai_id": "tu_van",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: anh tư vấn, tư vấn viên, tư vấn, anh bắc. Giọng Minh Đức",
+  "file": "anime-tu_van.jpg"
+ },
+ {
+  "id": "anime-co_giao",
+  "ten": "Cô giáo",
+  "may": "Anime",
+  "vai_id": "co_giao",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: cô giáo, giáo viên, nữ tổng tài, cô nhân viên. Giọng Mai Anh",
+  "file": "anime-co_giao.jpg"
+ },
+ {
+  "id": "anime-thay_giao",
+  "ten": "Thầy giáo",
+  "may": "Anime",
+  "vai_id": "thay_giao",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: thầy giáo, thầy, giáo sư, hiệu trưởng. Giọng Xuân Vĩnh",
+  "file": "anime-thay_giao.jpg"
+ },
+ {
+  "id": "anime-tong_tai",
+  "ten": "Tổng tài",
+  "may": "Anime",
+  "vai_id": "tong_tai",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: tổng tài, giám đốc, sếp, chủ tịch. Giọng Thiện Minh",
+  "file": "anime-tong_tai.jpg"
+ },
+ {
+  "id": "anime-nu_tong_tai",
+  "ten": "Quý cô",
+  "may": "Anime",
+  "vai_id": "nu_tong_tai",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: quý cô, tiểu thư, cô dâu, cô chủ. Giọng Ngọc Huyền",
+  "file": "anime-nu_tong_tai.jpg"
+ },
+ {
+  "id": "anime-bac_si",
+  "ten": "Bác sĩ",
+  "may": "Anime",
+  "vai_id": "bac_si",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bác sĩ, thần y, thần y xuống núi. Giọng Minh Đức",
+  "file": "anime-bac_si.jpg"
+ },
+ {
+  "id": "anime-y_ta",
+  "ten": "Y tá",
+  "may": "Anime",
+  "vai_id": "y_ta",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: y tá, bảo mẫu. Giọng Quỳnh Anh",
+  "file": "anime-y_ta.jpg"
+ },
+ {
+  "id": "anime-bao_ve",
+  "ten": "Bảo vệ",
+  "may": "Anime",
+  "vai_id": "bao_ve",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bảo vệ, công an, cảnh sát, vệ sĩ. Giọng Phạm Tuyên",
+  "file": "anime-bao_ve.jpg"
+ },
+ {
+  "id": "anime-be_trai",
+  "ten": "Bé trai",
+  "may": "Anime",
+  "vai_id": "be_trai",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bé trai, cậu bé, em bé, thằng bé. Giọng Quỳnh Anh",
+  "file": "anime-be_trai.jpg"
+ },
+ {
+  "id": "anime-be_gai",
+  "ten": "Bé gái",
+  "may": "Anime",
+  "vai_id": "be_gai",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bé gái, cô bé con, cháu gái, con bé. Giọng Quỳnh Anh",
+  "file": "anime-be_gai.jpg"
+ },
+ {
+  "id": "anime-trai_ngheo",
+  "ten": "Chàng trai nghèo",
+  "may": "Anime",
+  "vai_id": "trai_ngheo",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: chàng trai nghèo, thạch sanh, tiều phu, chàng tiều phu. Giọng Hải Đăng",
+  "file": "anime-trai_ngheo.jpg"
+ },
+ {
+  "id": "anime-co_tam",
+  "ten": "Cô Tấm",
+  "may": "Anime",
+  "vai_id": "co_tam",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: tấm, cô tấm, cô gái nghèo, thiếu nữ. Giọng Trúc Ly",
+  "file": "anime-co_tam.jpg"
+ },
+ {
+  "id": "anime-co_cam",
+  "ten": "Cô Cám",
+  "may": "Anime",
+  "vai_id": "co_cam",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: cám, cô cám, người chị, cô em. Giọng Ngọc Linh",
+  "file": "anime-co_cam.jpg"
+ },
+ {
+  "id": "anime-di_ghe",
+  "ten": "Dì ghẻ",
+  "may": "Anime",
+  "vai_id": "di_ghe",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: dì ghẻ, mụ dì ghẻ, mẹ ghẻ, mụ phù thủy. Giọng Đoan Trang",
+  "file": "anime-di_ghe.jpg"
+ },
+ {
+  "id": "anime-but",
+  "ten": "Ông Bụt",
+  "may": "Anime",
+  "vai_id": "but",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: bụt, ông bụt, ông tiên, thần. Giọng Thanh Bình",
+  "file": "anime-but.jpg"
+ },
+ {
+  "id": "anime-vua",
+  "ten": "Nhà vua",
+  "may": "Anime",
+  "vai_id": "vua",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: vua, nhà vua, hoàng đế, đức vua. Giọng Phạm Tuyên",
+  "file": "anime-vua.jpg"
+ },
+ {
+  "id": "anime-hoang_hau",
+  "ten": "Hoàng hậu",
+  "may": "Anime",
+  "vai_id": "hoang_hau",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: hoàng hậu, quý phi, quý phi độc ác, công nương. Giọng Mai Anh",
+  "file": "anime-hoang_hau.jpg"
+ },
+ {
+  "id": "anime-hoang_tu",
+  "ten": "Hoàng tử",
+  "may": "Anime",
+  "vai_id": "hoang_tu",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: hoàng tử, thái tử, vương gia, vương gia lạnh lùng. Giọng Thiện Minh",
+  "file": "anime-hoang_tu.jpg"
+ },
+ {
+  "id": "anime-cong_chua",
+  "ten": "Công chúa",
+  "may": "Anime",
+  "vai_id": "cong_chua",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: công chúa, tiên nữ, nàng tiên, cô tiên. Giọng Ngọc Huyền",
+  "file": "anime-cong_chua.jpg"
+ },
+ {
+  "id": "anime-linh",
+  "ten": "Lính hầu",
+  "may": "Anime",
+  "vai_id": "linh",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: lính, lính hầu, quan, quan lại. Giọng Xuân Vĩnh",
+  "file": "anime-linh.jpg"
+ },
+ {
+  "id": "anime-phu_ong",
+  "ten": "Phú ông",
+  "may": "Anime",
+  "vai_id": "phu_ong",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: phú ông, địa chủ, lý thông, bá hộ. Giọng Adam bựa",
+  "file": "anime-phu_ong.jpg"
+ },
+ {
+  "id": "anime-me_ngheo",
+  "ten": "Mẹ nghèo",
+  "may": "Anime",
+  "vai_id": "me_ngheo",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: mẹ nghèo, bà mẹ nghèo, bà lão nghèo, người mẹ. Giọng Đoan Trang",
+  "file": "anime-me_ngheo.jpg"
+ },
+ {
+  "id": "anime-yeu_quai",
+  "ten": "Yêu quái",
+  "may": "Anime",
+  "vai_id": "yeu_quai",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: yêu quái, chằn tinh, quỷ, đại bàng. Giọng Adam bựa",
+  "file": "anime-yeu_quai.jpg"
+ },
+ {
+  "id": "kt-tong_tai",
+  "ten": "Tổng tài",
+  "may": "Kịch tính",
+  "vai_id": "tong_tai",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-tong_tai.jpg"
+ },
+ {
+  "id": "kt-thieu_gia",
+  "ten": "Thiếu gia ăn chơi",
+  "may": "Kịch tính",
+  "vai_id": "thieu_gia",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-thieu_gia.jpg"
+ },
+ {
+  "id": "kt-chang_re",
+  "ten": "Chàng rể bị khinh",
+  "may": "Kịch tính",
+  "vai_id": "chang_re",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-chang_re.jpg"
+ },
+ {
+  "id": "kt-tro_ly",
+  "ten": "Trợ lý",
+  "may": "Kịch tính",
+  "vai_id": "tro_ly",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-tro_ly.jpg"
+ },
+ {
+  "id": "kt-ve_si",
+  "ten": "Vệ sĩ",
+  "may": "Kịch tính",
+  "vai_id": "ve_si",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-ve_si.jpg"
+ },
+ {
+  "id": "kt-quan_gia",
+  "ten": "Quản gia",
+  "may": "Kịch tính",
+  "vai_id": "quan_gia",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-quan_gia.jpg"
+ },
+ {
+  "id": "kt-lao_gia",
+  "ten": "Lão gia chủ tịch",
+  "may": "Kịch tính",
+  "vai_id": "lao_gia",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-lao_gia.jpg"
+ },
+ {
+  "id": "kt-bac_si",
+  "ten": "Bác sĩ",
+  "may": "Kịch tính",
+  "vai_id": "bac_si",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-bac_si.jpg"
+ },
+ {
+  "id": "kt-dai_ca",
+  "ten": "Đại ca xã hội",
+  "may": "Kịch tính",
+  "vai_id": "dai_ca",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nam. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-dai_ca.jpg"
+ },
+ {
+  "id": "kt-dhs_nam",
+  "ten": "Du học sinh nam",
+  "may": "Kịch tính",
+  "vai_id": "dhs_nam",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-dhs_nam.jpg"
+ },
+ {
+  "id": "kt-dhs_nu",
+  "ten": "Du học sinh nữ",
+  "may": "Kịch tính",
+  "vai_id": "dhs_nu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-dhs_nu.jpg"
+ },
+ {
+  "id": "kt-dhs_nam_nha",
+  "ten": "Du học sinh nam ở phòng",
+  "may": "Kịch tính",
+  "vai_id": "dhs_nam_nha",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-dhs_nam_nha.jpg"
+ },
+ {
+  "id": "kt-dhs_nu_nha",
+  "ten": "Du học sinh nữ ở phòng",
+  "may": "Kịch tính",
+  "vai_id": "dhs_nu_nha",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-dhs_nu_nha.jpg"
+ },
+ {
+  "id": "kt-ban_cung_phong",
+  "ten": "Bạn cùng phòng",
+  "may": "Kịch tính",
+  "vai_id": "ban_cung_phong",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-ban_cung_phong.jpg"
+ },
+ {
+  "id": "kt-tu_van_vien",
+  "ten": "Anh tư vấn",
+  "may": "Kịch tính",
+  "vai_id": "tu_van_vien",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-tu_van_vien.jpg"
+ },
+ {
+  "id": "kt-chu_quan",
+  "ten": "Chủ quán Đài Loan",
+  "may": "Kịch tính",
+  "vai_id": "chu_quan",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-chu_quan.jpg"
+ },
+ {
+  "id": "kt-bo_que",
+  "ten": "Bố quê",
+  "may": "Kịch tính",
+  "vai_id": "bo_que",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-bo_que.jpg"
+ },
+ {
+  "id": "kt-nu_ngheo",
+  "ten": "Nữ chính nghèo",
+  "may": "Kịch tính",
+  "vai_id": "nu_ngheo",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-nu_ngheo.jpg"
+ },
+ {
+  "id": "kt-nu_lot_xac",
+  "ten": "Nữ chính lột xác",
+  "may": "Kịch tính",
+  "vai_id": "nu_lot_xac",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-nu_lot_xac.jpg"
+ },
+ {
+  "id": "kt-tra_xanh",
+  "ten": "Nữ phụ trà xanh",
+  "may": "Kịch tính",
+  "vai_id": "tra_xanh",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-tra_xanh.jpg"
+ },
+ {
+  "id": "kt-nu_tong_tai",
+  "ten": "Nữ tổng tài",
+  "may": "Kịch tính",
+  "vai_id": "nu_tong_tai",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-nu_tong_tai.jpg"
+ },
+ {
+  "id": "kt-me_chong",
+  "ten": "Mẹ chồng phu nhân",
+  "may": "Kịch tính",
+  "vai_id": "me_chong",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-me_chong.jpg"
+ },
+ {
+  "id": "kt-co_dau",
+  "ten": "Cô dâu",
+  "may": "Kịch tính",
+  "vai_id": "co_dau",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-co_dau.jpg"
+ },
+ {
+  "id": "kt-bao_mau",
+  "ten": "Bảo mẫu",
+  "may": "Kịch tính",
+  "vai_id": "bao_mau",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-bao_mau.jpg"
+ },
+ {
+  "id": "kt-y_ta",
+  "ten": "Y tá",
+  "may": "Kịch tính",
+  "vai_id": "y_ta",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-y_ta.jpg"
+ },
+ {
+  "id": "kt-me_que",
+  "ten": "Mẹ quê",
+  "may": "Kịch tính",
+  "vai_id": "me_que",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Hiện Đại · Nữ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-me_que.jpg"
+ },
+ {
+  "id": "kt-be_trai",
+  "ten": "Bé trai thiên tài",
+  "may": "Kịch tính",
+  "vai_id": "be_trai",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-be_trai.jpg"
+ },
+ {
+  "id": "kt-be_gai",
+  "ten": "Bé gái",
+  "may": "Kịch tính",
+  "vai_id": "be_gai",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-be_gai.jpg"
+ },
+ {
+  "id": "kt-than_y",
+  "ten": "Thần y xuống núi",
+  "may": "Kịch tính",
+  "vai_id": "than_y",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-than_y.jpg"
+ },
+ {
+  "id": "kt-su_phu",
+  "ten": "Sư phụ",
+  "may": "Kịch tính",
+  "vai_id": "su_phu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-su_phu.jpg"
+ },
+ {
+  "id": "kt-chien_than",
+  "ten": "Chiến thần",
+  "may": "Kịch tính",
+  "vai_id": "chien_than",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-chien_than.jpg"
+ },
+ {
+  "id": "kt-sat_thu",
+  "ten": "Sát thủ",
+  "may": "Kịch tính",
+  "vai_id": "sat_thu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-sat_thu.jpg"
+ },
+ {
+  "id": "kt-bao_ve",
+  "ten": "Bảo vệ",
+  "may": "Kịch tính",
+  "vai_id": "bao_ve",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-bao_ve.jpg"
+ },
+ {
+  "id": "kt-co_hang_xom",
+  "ten": "Cô hàng xóm",
+  "may": "Kịch tính",
+  "vai_id": "co_hang_xom",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-co_hang_xom.jpg"
+ },
+ {
+  "id": "kt-ong_hang_xom",
+  "ten": "Ông hàng xóm",
+  "may": "Kịch tính",
+  "vai_id": "ong_hang_xom",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Trẻ Em · Cao Thủ. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-ong_hang_xom.jpg"
+ },
+ {
+  "id": "kt-hoang_de",
+  "ten": "Hoàng đế",
+  "may": "Kịch tính",
+  "vai_id": "hoang_de",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-hoang_de.jpg"
+ },
+ {
+  "id": "kt-hoang_hau",
+  "ten": "Hoàng hậu",
+  "may": "Kịch tính",
+  "vai_id": "hoang_hau",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-hoang_hau.jpg"
+ },
+ {
+  "id": "kt-vuong_gia",
+  "ten": "Vương gia lạnh lùng",
+  "may": "Kịch tính",
+  "vai_id": "vuong_gia",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-vuong_gia.jpg"
+ },
+ {
+  "id": "kt-tieu_thu",
+  "ten": "Tiểu thư xuyên không",
+  "may": "Kịch tính",
+  "vai_id": "tieu_thu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-tieu_thu.jpg"
+ },
+ {
+  "id": "kt-quy_phi",
+  "ten": "Quý phi độc ác",
+  "may": "Kịch tính",
+  "vai_id": "quy_phi",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-quy_phi.jpg"
+ },
+ {
+  "id": "kt-cung_nu",
+  "ten": "Cung nữ",
+  "may": "Kịch tính",
+  "vai_id": "cung_nu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-cung_nu.jpg"
+ },
+ {
+  "id": "kt-thai_giam",
+  "ten": "Thái giám",
+  "may": "Kịch tính",
+  "vai_id": "thai_giam",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-thai_giam.jpg"
+ },
+ {
+  "id": "kt-tuong_quan",
+  "ten": "Tướng quân",
+  "may": "Kịch tính",
+  "vai_id": "tuong_quan",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-tuong_quan.jpg"
+ },
+ {
+  "id": "kt-thai_tu",
+  "ten": "Thái tử",
+  "may": "Kịch tính",
+  "vai_id": "thai_tu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Cổ Trang · Xuyên Không. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-thai_tu.jpg"
+ },
+ {
+  "id": "kt-chutich",
+  "ten": "Chủ tịch",
+  "may": "Kịch tính",
+  "vai_id": "chutich",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-chutich.jpg"
+ },
+ {
+  "id": "kt-bach",
+  "ten": "Anh Bách",
+  "may": "Kịch tính",
+  "vai_id": "bach",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-bach.jpg"
+ },
+ {
+  "id": "kt-troly",
+  "ten": "Trợ lý",
+  "may": "Kịch tính",
+  "vai_id": "troly",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-troly.jpg"
+ },
+ {
+  "id": "kt-me",
+  "ten": "Mẹ",
+  "may": "Kịch tính",
+  "vai_id": "me",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-me.jpg"
+ },
+ {
+  "id": "kt-ongtu",
+  "ten": "Ông Tư",
+  "may": "Kịch tính",
+  "vai_id": "ongtu",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-ongtu.jpg"
+ },
+ {
+  "id": "kt-colanh",
+  "ten": "Cô Lanh",
+  "may": "Kịch tính",
+  "vai_id": "colanh",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-colanh.jpg"
+ },
+ {
+  "id": "kt-chuno",
+  "ten": "Chú Nô",
+  "may": "Kịch tính",
+  "vai_id": "chuno",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Gốc. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "file": "kt-chuno.jpg"
+ }
+]
