@@ -62,8 +62,9 @@ jobs:
       - name: Doc loi
         env:
           JOB: ${{ inputs.job }}
-          SO_LUOT: "2"
+          SO_LUOT: "1"
           BO_VE: egl
+          GIAY_KHUC: "4"
         run: |
           printf '%s' "$JOB" > job.json
           ~/venv/bin/python -u anime/lam_phim.py --giong job.json tam
