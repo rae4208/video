@@ -22,7 +22,7 @@ void main(){vec3 n=normalize(N),V=normalize(CAM-P);if(dot(n,V)<0.)n=-n;vec3 al=K
  else if(M>10.5&&M<11.5){float k=vn(vec2(U_.x*26.,U_.y*3.));al*=.72+.5*k;al*=1.-.35*smoothstep(.86,.98,fract(U_.y*2.2+.12*vn(vec2(U_.x*5.,1.))));}
  else if(M>11.5&&M<12.5){vec2 c=q/vec2(.46,.27);float i=floor(c.y);c.x+=h2(vec2(i,2.))*.8;vec2 f=abs(fract(c)-.5);al*=.80+.32*h2(floor(c));al*=.93+.14*br;al*=1.-.42*max(smoothstep(.46,.485,f.x),smoothstep(.44,.475,f.y));}
  else if(M>12.5&&M<13.5){al*=.80+.34*floor((vn(q*2.1)*.6+vn(q*7.)*.4)*5.)/4.;}
- else if(M>8.5&&M<9.5){vec3 v=normalize(P-CAM);float fr=pow(1.-abs(v.y),1.6);float w=vn(vec2(P.x*1.3+T*.18,P.z*5.-T*.35))*.6+vn(vec2(P.x*3.4-T*.25,P.z*14.+T*.2))*.4;vec3 c=mix(K,TROI,fr*.52);c=mix(c,c*1.22+.03,step(.56,w)*.7);c=mix(c,mix(TROI,vec3(1.),.65),step(.76,w)*.8);c*=1.-.20*step(w,.24);vec3 l=normalize(LP-P);float dl=distance(LP,P);c+=vec3(.9,.5,.2)*LS*NG*step(.5,w)*.5/(1.+dl*dl);c=mix(c,FOG,clamp((distance(CAM,P)-7.)/30.,0.,1.)*FK);oC=vec4(c,1.);oN=vec4(.5,1.,.5,distance(CAM,P));return;}
+ else if(M>8.5&&M<9.5){vec3 v=normalize(P-CAM);float fr=pow(1.-abs(v.y),1.35);float w=vn(vec2(P.x*.9+T*.10,P.z*3.2-T*.20))*.55+vn(vec2(P.x*2.2-T*.14,P.z*8.+T*.12))*.30+vn(vec2(P.x*5.+T*.2,P.z*20.-T*.3))*.15;vec3 c=mix(K*.94,TROI,fr*.46+.10*w);c=mix(c,c*1.10+.015,smoothstep(.52,.78,w)*.55);float gon=smoothstep(.86,.985,sin(P.z*17.+vn(P.xz*vec2(1.4,2.6))*7.-T*1.1)*.5+.5);c=mix(c,mix(TROI,vec3(1.),.55),gon*(.10+.30*fr));c=mix(c,mix(TROI,vec3(1.),.72),smoothstep(.80,.95,w)*.38);c*=1.-.10*smoothstep(.30,.12,w);vec3 l=normalize(LP-P);float dl=distance(LP,P);c+=vec3(.9,.5,.2)*LS*NG*smoothstep(.62,.9,w)*.32/(1.+dl*dl);c=mix(c,FOG,clamp((distance(CAM,P)-7.)/30.,0.,1.)*FK);oC=vec4(c,1.);oN=vec4(.5,1.,.5,distance(CAM,P));return;}
  else if(M>6.5&&M<7.5){vec4 t=texture(AT,U_);oC=vec4(t.rgb*K,1.);oN=vec4(n*.5+.5,distance(CAM,P));return;}
  else if(M>5.5&&M<6.5){oC=vec4(K,1.);oN=vec4(n*.5+.5,distance(CAM,P));return;}
  vec3 l=LP-P;float d=length(l);l/=d;float nl=dot(n,l),sh=nl>.01?che(P+n*.012,l,d-.10):0.;float e=max(nl,0.)*1.55/(.45+d*d*.55)*sh*LS+ (br-.5)*.035;
@@ -39,7 +39,7 @@ const PE=`#version 300 es
 precision highp float;uniform sampler2D C,N,ND,NP;uniform vec2 R;uniform float W,OC;out vec4 o;
 void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec4 c=texelFetch(C,p,0),n=texelFetch(N,p,0);if(OC>.5&&(c.a<.01||mod(texelFetch(ND,p,0).w,20.)<n.w-.012||texelFetch(NP,p,0).w<n.w-.05))discard;float e=0.;vec3 b=n.xyz*2.-1.;bool mem_=dot(b,b)<.05;vec4 s=c;float k=1.;
  for(int i=0;i<8;i++){float a=float(i)*.7854+.3;vec2 q=gl_FragCoord.xy+vec2(cos(a),sin(a))*W;vec4 m=texture(N,q/R),cc=texture(C,q/R);vec3 mb=m.xyz*2.-1.;if(mem_)e+=step(.5+n.w*.09,m.w-n.w)*.7;else e+=max(step(.05+n.w*.012,m.w-n.w)*.9,dot(mb,mb)<.05?0.:step(dot(mb,b),.6)*.6);if(i%2==0){s+=texture(C,(gl_FragCoord.xy+vec2(cos(a),sin(a))*.6)/R);k+=1.;}}
- s/=k;e=smoothstep(.8,3.2,e);vec3 col=mix(s.rgb/max(s.a,.001),vec3(.07,.045,.13),e*.72);o=vec4(col*s.a,s.a);}`;
+ s/=k;e=smoothstep(.8,3.2,e);vec3 col=mix(s.rgb/max(s.a,.001),vec3(.09,.06,.14),e*.62);o=vec4(col*s.a,s.a);}`;
 class Luoi{constructor(){this.v=[];this.b=[];this.s=[];}
  d(p,n,c,u,m){this.v.push(...p,...n,...c,...u,m);}
  tu(p,n,c,m,u=[[0,1],[1,1],[1,0],[0,0]]){for(const i of[0,1,2,0,2,3])this.d(p[i],n,c,u[i],m);}

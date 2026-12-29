@@ -24,8 +24,8 @@ const MU_KT = {
   y_ta: (g, m) => { duong(g, 'M-66 -116L-54 -170Q0 -184 54 -170L66 -116Q0 -134 -66 -116Z', m, 6); if (m === '#ffffff' || m === '#f8f8f6') { g.fillStyle = '#d3222f'; g.fillRect(-6, -164, 12, 34); g.fillRect(-17, -153, 34, 12); } },
   tai_meo: (g, m) => { [-1, 1].forEach(s => { duong(g, `M${s * 112} -84L${s * 100} -190L${s * 34} -132Z`, m, 7); duong(g, `M${s * 98} -110L${s * 92} -164L${s * 56} -132Z`, '#fff0f4', 3); }); },
 };
-if (CO_HP) { const _s = tocSau; tocSau = function (g, k, c = {}) { if (k === 'bui' && c.ghep && c.mau) return elip(g, -20, -140, 46, 40, c.mau, 7); _s(g, k, c); };
-  const cu = tocTruoc; tocTruoc = function (g, k, c = {}) { cu(g, k, c); if (k === 'bui' && c.ghep && c.mau) { duong(g, 'M-128 0C-146 -104 -80 -146 0 -142C82 -144 146 -100 128 2C112 -30 60 -78 4 -92C-56 -78 -108 -36 -128 0Z', c.mau, 6); co(g, 4, -92, 40, -112, 84, -106, 5, 'rgba(120,110,105,.6)'); co(g, 0, -92, -40, -114, -80, -100, 5, 'rgba(120,110,105,.6)'); } const m = c.mu && MU_KT[c.mu.id]; if (m) m(g, c.mu.mau); };
+if (CO_HP) { const _s = tocSau; tocSau = function (g, k, c = {}) { if (k === 'bui' && c.ghep && c.mau) return elip(g, -14, -142, 44, 38, c.mau, 7); _s(g, k, c); };
+  const cu = tocTruoc; tocTruoc = function (g, k, c = {}) { cu(g, k, c); if (k === 'bui' && c.ghep && c.mau) { duong(g, 'M-120 0C-136 -102 -74 -144 2 -140C78 -142 136 -98 120 2C106 -34 58 -80 4 -94C-52 -80 -100 -38 -120 0Z', grad(g, -120, -144, 120, 0, c.mau, .13, .3), 6); co(g, 4, -94, 40, -114, 80, -106, 5, 'rgba(255,255,255,.2)'); co(g, 0, -94, -38, -116, -76, -100, 5, 'rgba(255,255,255,.2)'); } const m = c.mu && MU_KT[c.mu.id]; if (m) m(g, c.mu.mau); };
   const _ao = aoThem; aoThem = function (g, c, bung) { if (c.do !== 'ghep') return _ao(g, c, bung); const v = c.veAo; if (v) v(g, c); if (c.td) _ao(g, { ...c, do: 'tapde' }, bung); }; }
 // ---------- áo: vẽ trong thân đã cắt sẵn, thân từ x -72 đến 72, y -210 đến -80 ----------
 const sangKT = c => { const p = i => parseInt(c.slice(i, i + 2), 16); return (p(1) * .3 + p(3) * .59 + p(5) * .11) / 255; };
