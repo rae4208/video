@@ -11,96 +11,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vẽ Tay">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#2046aa">
-<style>
-  :root { --blue:#2046aa; --red:#ce282c; --or:#ec7c16; --ink:#262422; --paper:#f7f3e9; --line:#e2dccf; }
-  * { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
-  main, .card { overflow-wrap: anywhere; }
-  select, input, textarea, audio, video, img, button, a.btn { max-width: 100%; }
-  input[type=checkbox] { width:26px !important; height:26px; min-width:26px; flex:none; margin:2px 0 0; accent-color: var(--blue); }
-  .row > * { min-width: 0; }
-  .cell select { width: 100%; }
-  header nav { flex-wrap: wrap; justify-content: flex-end; }
-  @media (max-width: 420px) { header b { font-size: 16px; } nav button { padding: 6px 8px; font-size: 13px; } .btn { font-size: 15px; padding: 11px 13px; } }
-  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--paper); color: var(--ink); }
-  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:5; }
-  header b { color: var(--blue); font-size:18px; }
-  nav { display:flex; gap:6px; margin-left:auto; }
-  nav button { border:0; background:none; padding:8px 10px; border-radius:8px; font-size:14px; color:#555; }
-  nav button.on { background: var(--blue); color:#fff; }
-  main { max-width: 760px; margin: 0 auto; padding: 14px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
-  h2 { font-size:17px; margin:0 0 10px; }
-  h2 span { display:inline-block; width:26px; height:26px; border-radius:50%; background:var(--or); color:#fff; text-align:center; line-height:26px; font-size:14px; margin-right:6px; }
-  label { font-size:13px; color:#666; display:block; margin:10px 0 4px; }
-  input[type=text], input[type=password], textarea, select { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fffdf8; font-family: inherit; }
-  textarea { min-height: 120px; resize: vertical; }
-  #script { min-height: 300px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; }
-  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:14px; }
-  .chip.on { border-color:var(--blue); background:#e8eeff; color:var(--blue); font-weight:600; }
-  .btn { border:0; border-radius:10px; padding:12px 16px; font-size:16px; font-weight:600; background:var(--blue); color:#fff; }
-  a.btn { text-decoration: none; display: inline-block; }
-  .btn.or { background: var(--or); } .btn.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
-  .btn:disabled { opacity:.5; }
-  .muted { color:#777; font-size:13px; }
-  .warn { background:#fff4e5; border:1px solid #f5c98f; color:#8a4b00; border-radius:10px; padding:8px 10px; font-size:13px; margin-top:8px; }
-  .ok { background:#eaf6ea; border:1px solid #a8d5a8; color:#20602a; border-radius:10px; padding:8px 10px; font-size:13px; margin-top:8px; }
-  .cells { display:grid; grid-template-columns: 1fr; gap:8px; margin-top:10px; }
-  .cell { display:flex; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px; background:#fffdf8; }
-  .cell img { width:92px; height:70px; object-fit:contain; background:#fff; border-radius:8px; flex:none; }
-  .mayo { border:1.5px solid #f0c9a0; background:#fff6ea; border-radius:12px; padding:12px 14px; margin:10px 0; } .mayo p { margin:4px 0 8px; } .mayo .btn { margin:0; }
-  .cell .n { font-size:12px; color:#999; }
-  .cell .big { color: var(--red); font-weight:700; font-size:16px; }
-  .cell .small { font-size:14px; }
-  .cell .say { font-size:13px; color:#555; margin-top:3px; }
-  .cell select { font-size:12px; padding:4px; margin-top:4px; width:auto; max-width:100%; }
-  .stat { font-size:15px; margin-top:8px; }
-  .stat b { color: var(--blue); }
-  video { width:100%; max-height:70vh; border-radius:12px; background:#000; margin-top:10px; }
-  .list .item { display:flex; gap:10px; align-items:center; border-bottom:1px solid var(--line); padding:10px 0; }
-  .list .item img { width:54px; height:96px; object-fit:cover; border-radius:6px; background:#ddd; }
-  .list .item .t { flex:1; font-size:14px; }
-  .list .item a, .list .item button { font-size:13px; }
-  .pa { display:flex; gap:6px; align-items:center; border-bottom:1px solid var(--line); padding:6px 0; font-size:14px; }
-  .pa .k { flex:1; font-weight:600; } .pa .v { flex:1; color:#555; }
-  .pa button { border:0; background:none; color:var(--red); font-size:18px; }
-  .missing { display:inline-block; background:#fde8e8; color:var(--red); border-radius:8px; padding:4px 8px; margin:3px; font-size:13px; }
-  .hide { display:none !important; }
-  .mchips span { display:inline-flex; align-items:center; gap:6px; background:#fde8e8; color:var(--red); border-radius:10px; padding:6px 10px; margin:3px; font-size:14px; }
-  .mchips b { background:var(--red); color:#fff; border-radius:8px; padding:0 6px; font-size:12px; }
-  .mchips i { font-style:normal; color:#999; cursor:pointer; padding:0 2px; }
-  .mchips a { color:var(--blue); font-size:13px; }
-  .kgrid { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:10px; }
-  .kgrid div { border:1px solid var(--line); border-radius:10px; padding:4px; background:#fff; position:relative; font-size:11px; text-align:center; overflow:hidden; }
-  .kgrid img { width:100%; height:80px; object-fit:contain; }
-  .kgrid button { position:absolute; top:2px; right:2px; border:0; background:#fff; color:var(--red); border-radius:50%; width:24px; height:24px; font-size:14px; }
-  .cell .thieu { display:inline-block; margin-top:4px; background:#fde8e8; color:var(--red); border-radius:8px; padding:3px 8px; font-size:12px; }
-  .cell .thieu a { color:var(--blue); }
-  #khoPrev { max-width:100%; max-height:220px; border-radius:10px; margin-top:8px; background:#fff; border:1px solid var(--line); }
-  .posts textarea { min-height: 160px; font-size: 14px; }
-  .tabs3 { display:flex; gap:6px; margin:8px 0; } .tabs3 .chip { flex:1; text-align:center; }
-  #login { max-width:380px; margin:12vh auto; }
-  .spin { display:inline-block; width:16px; height:16px; border:3px solid #cfd8f3; border-top-color: var(--blue); border-radius:50%; animation: s 1s linear infinite; vertical-align: -3px; margin-right:6px; }
-  button { color: inherit; -webkit-tap-highlight-color: transparent; }
-  @media (max-width:760px) {
-    #script, .posts textarea { font-size:16px; }   /* dưới 16px thì iPhone tự phóng to trang khi chạm vào ô */
-    header { display:block; padding:calc(env(safe-area-inset-top) + 10px) 14px 10px; } header b { display:block; font-size:21px; margin-bottom:10px; }
-    header nav { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:4px; margin:0; background:#eef1fa; border-radius:12px; padding:4px; } header nav a { display:none; }
-    header nav button { padding:10px 2px; font-size:14px; font-weight:600; border-radius:9px; white-space:nowrap; min-height:42px; color:#4a5168; } nav button.on { background:#fff; color:var(--blue); box-shadow:0 1px 4px rgba(20,40,110,.18); }
-    main { padding:12px; } .card { padding:16px; border-radius:18px; } .btn { min-height:50px; font-size:16px; } .chip { min-height:44px; font-size:15px; } label { font-size:14px; } .muted { font-size:14px; line-height:1.5; } .btn:not(.ghost) { width:100%; }
-    .list .item { flex-wrap:wrap; } .list .item a, .list .item button { min-height:40px; font-size:14px; }
-  }
-  /* máy tính: ba bước nằm cạnh nhau */
-  @media (min-width:761px) { main { max-width:1500px; padding:20px; } header { padding:12px 20px; } button, summary, .chip { cursor:pointer; } .chip:hover, .btn:hover:not(:disabled) { filter:brightness(.95); } .kgrid { grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); }
-    #tab-ds, #tab-kho, #tab-tudien { max-width:1040px; margin:0 auto; } }
-  @media (min-width:1280px) { #tab-lam:not(.hide) { display:grid; grid-template-columns:minmax(330px,1.05fr) minmax(360px,1.25fr) minmax(300px,.9fr); gap:16px; align-items:start; } #tab-lam > .card { margin:0; padding:18px; }
-    #script { height:max(320px,calc(100vh - 330px)); } #tab-lam > .card:last-child { position:sticky; top:76px; max-height:calc(100vh - 92px); overflow:auto; } #go { width:100%; min-height:52px; } #tab-lam > .card:first-child textarea { min-height:84px; height:84px; } }
-  @keyframes s { to { transform: rotate(360deg); } }
-</style>
+<meta name="theme-color" content="#0c0c0e">
 </head>
-<body>
+<body class="pg-vetay">
 <div id="login" class="card hide">
   <h2>Xưởng video của Rae</h2>
   <label>Mật khẩu</label>

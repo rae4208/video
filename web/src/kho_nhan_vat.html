@@ -1,45 +1,18 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kho nhân vật — Xưởng video của Rae</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f1e3;color:#232038;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:34px 20px 90px}
-.kicker{font-size:11px;font-weight:900;letter-spacing:.24em;color:#c99312;text-transform:uppercase}
-h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:42px;margin:4px 0 6px;color:#17142a}
-.sub{color:#6d687c;margin:0 0 24px;max-width:640px}
-.panel{background:#fffdf7;border:1px solid #e0d5bd;border-radius:24px;padding:20px;box-shadow:0 18px 40px rgba(23,20,42,.08);margin-bottom:22px}
-.drop{border:2px dashed #cfc0a0;border-radius:18px;padding:28px;text-align:center;background:#fff8e8;cursor:pointer}
-.drop.on{border-color:#c99312;background:#fdf0d2}
-.drop b{font-size:18px;color:#17142a}.drop p{margin:4px 0 0;color:#6d687c}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:#fffdf7;border:1px solid #e0d5bd;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px rgba(23,20,42,.08)}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:zoom-in;background:#ece3d0}
-.card .in{padding:12px 14px 14px}.card h3{margin:0;font-size:17px;color:#17142a}
-.vai{color:#c99312;font-weight:800;font-size:13px}.note{color:#6d687c;font-size:14px;margin:2px 0 10px;min-height:20px}
-.row{display:flex;gap:8px}.row button{flex:1;min-height:40px;border-radius:999px;border:1px solid #cfc0a0;background:#fff;font-weight:700;cursor:pointer;color:#232038}
-.row .del{color:#a33;border-color:#e3b8b8}
-button.chinh{background:#17142a;color:#f7ead0;border:1px solid #17142a;border-radius:999px;min-height:48px;padding:0 22px;font-weight:800;cursor:pointer}
-input,textarea{width:100%;padding:11px 13px;border:1px solid #cfc0a0;border-radius:12px;font:inherit;background:#fff}
-label{display:block;font-weight:700;margin:10px 0 4px}
-#trangThai{font-weight:700;margin:12px 0 0}#trangThai.loi{color:#a33}
-.rong{text-align:center;color:#6d687c;padding:40px 10px}
-#login{max-width:420px;margin:12vh auto;padding:0 20px}#login .panel{padding:28px}
-#sang{position:fixed;inset:0;background:rgba(16,14,32,.92);display:flex;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
-#sang img{max-width:94vw;max-height:92vh;border-radius:16px}
-[hidden]{display:none!important}
-@media(max-width:760px){h1{font-size:32px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-</style></head><body>
+</head><body class="pg-kho">
 <div id="login" hidden><div class="panel"><h1 style="font-size:30px">Kho nhân vật</h1>
 <form id="lf"><label>Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
-<p><button class="chinh" style="width:100%">Vào kho</button></p><p id="pwE" style="color:#a33;font-weight:700"></p></form></div></div>
+<p><button class="chinh" style="width:100%">Vào kho</button></p><p id="pwE" style="color:#ff8a8a;font-weight:700"></p></form></div></div>
 
 <main id="app" hidden>
 <h1>Kho nhân vật</h1>
 
-<section class="panel"><h2 style="font-family:Georgia,serif;margin:4px 0 6px;color:#17142a">Kho xịn</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật gốc của xưởng, mỗi người 6 biểu cảm. Dựng bằng máy <b>Nhân vật tranh</b> ở trang Anime, vai trong kịch bản tự khớp nhân vật.</p><div class="grid" id="gridXin"></div><p class="rong" id="rongXin" hidden>Chưa đọc được kho xịn.</p></section>
+<section class="panel"><h2 style="margin:4px 0 6px">Kho xịn</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật gốc của xưởng, mỗi người 6 biểu cảm. Dựng bằng máy <b>Nhân vật tranh</b> ở trang Anime, vai trong kịch bản tự khớp nhân vật.</p><div class="grid" id="gridXin"></div><p class="rong" id="rongXin" hidden>Chưa đọc được kho xịn.</p></section>
 
-<section class="panel"><h2 style="font-family:Georgia,serif;margin:4px 0 14px;color:#17142a">Nhân vật có sẵn</h2><div class="grid" id="gridMau"></div><p class="rong" id="rongMau" hidden>Chưa đọc được kho mẫu.</p></section>
+<section class="panel"><h2 style="margin:4px 0 14px">Nhân vật có sẵn</h2><div class="grid" id="gridMau"></div><p class="rong" id="rongMau" hidden>Chưa đọc được kho mẫu.</p></section>
 
-<section class="panel"><h2 style="font-family:Georgia,serif;margin:4px 0 14px;color:#17142a">Ảnh tự tải lên</h2>
+<section class="panel"><h2 style="margin:4px 0 14px">Ảnh tự tải lên</h2>
 
 <section class="panel">
 <div class="drop" id="drop"><b>Kéo ảnh vào đây hoặc bấm để chọn</b><p>Chọn nhiều ảnh cùng lúc được. JPG, PNG, WebP.</p></div>

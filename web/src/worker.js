@@ -480,7 +480,7 @@ async function videoProxy(req, env, id, dl, loai = 'job') {
   return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
 }
 
-const trang = h => new Response(h.replace(/(<\/body>\s*)?<\/html>\s*$/, () => CHUNG + SUA_CANH + '</body></html>'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+const trang = h => { const goc = h.replace(/\s*(<\/body>\s*)?<\/html>\s*$/, ''); return new Response(goc + CHUNG + SUA_CANH + '</body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }); };
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -498,7 +498,7 @@ export default {
       return trang(KT_PAGE);
     }
     if (p === '/ke-chuyen/mot-nguoi' || p === '/ke-chuyen/mot-nguoi/') {   // chuyện du học, một người kể: dùng máy của Kịch tính, câu lệnh riêng
-      return trang(KT_PAGE.replace('<style>', '<script>window.DH=1</script><style>'));
+      return trang(KT_PAGE.replace(/(<body[^>]*>)/, '$1<script>window.DH=1</script>'));
     }
     if (p === '/ke-chuyen' || p === '/ke-chuyen/') {
       return trang(KC_PAGE);
