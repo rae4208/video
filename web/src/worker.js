@@ -12,7 +12,7 @@ import KHO_ANH_PAGE from './kho_anh_nen.html'; // kho ảnh nền Openverse/Pexe
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
 
 const WF = 'render.yml';
-const KC_WF = 'ke-chuyen.yml';        // phim người que (kênh Chuyện du học)
+const KC_WF = 'ke-chuyen.yml';        // phim người que
 const PH_WF = 'phim-hay.yml';         // phim hoạt hình 2D, máy dựng ở kho kenhgt247/Phim-hay
 const AM_WF = 'anime.yml';            // phim anime vẽ bằng code, máy dựng ở anime/
 const THREE_WF = 'three.yml';         // phim 3D Three.js, máy dựng ở three/ (cùng định dạng kịch bản, cùng release am-)
@@ -166,10 +166,10 @@ async function claudeTask(env, d) {
   const chuDe = String(d.chuDe || d.theLoai || '').slice(0, 2000), ghiChu = String(d.ghiChu || '').slice(0, 2000);
   const kichBan = String(d.kichBan || ''), lenh = String(d.lenh || '');
   if (kichBan.length > 45000 || lenh.length > 60000) { const e = new Error('Nội dung gửi cho Claude quá dài.'); e.status = 400; throw e; }
-  // Chỉ tra cứu khi được yêu cầu rõ, hoặc chủ đề cần số liệu thật (luật/visa/học phí/tin tức). Còn lại tắt cho rẻ và nhanh.
-  const traCuu = d.traCuu === true || (d.traCuu !== false && /visa|học bổng|tin tức|luật|quy định|học phí|số liệu thật/i.test(chuDe + ' ' + ghiChu));
+  // Chỉ tra cứu khi được yêu cầu rõ, hoặc chủ đề cần số liệu thật (luật/quy định/tin tức). Còn lại tắt cho rẻ và nhanh.
+  const traCuu = d.traCuu === true || (d.traCuu !== false && /tin tức|luật|quy định|số liệu thật|giá hiện tại/i.test(chuDe + ' ' + ghiChu));
   const chung = 'Bạn là biên kịch phim ngắn dọc (TikTok/Facebook/YouTube Shorts) cho xưởng video của Rae. Viết tiếng Việt tự nhiên, giọng miền Bắc, câu ngắn. '
-    + (chuDe ? 'CHỦ ĐỀ / THỂ LOẠI BẮT BUỘC: ' + chuDe + '. Theo đúng chủ đề này, thắng mọi preset/gợi ý khác trong câu lệnh kèm theo; không tự đổi sang du học hay chủ đề nào khác. ' : 'Chủ đề tự do, không mặc định du học. ')
+    + (chuDe ? 'CHỦ ĐỀ / THỂ LOẠI BẮT BUỘC: ' + chuDe + '. Theo đúng chủ đề này, thắng mọi preset/gợi ý khác trong câu lệnh kèm theo; không tự đổi sang chủ đề nào khác. ' : 'Chủ đề tự do theo nội dung được gửi. ')
     + 'Định dạng bắt buộc của loại phim này: ' + DINH_DANG[loai] + ' '
     + 'Chỉ dùng cảnh, kiểu nhân vật, nét mặt, cử chỉ có trong câu lệnh/danh sách được gửi kèm; không bịa tên mới. '
     + 'Trả kết quả trong MỘT khối ``` duy nhất, không giải thích ngoài khối.';
@@ -291,9 +291,9 @@ async function phatAm(env) {
 const PH_POSES = ['bình thường', 'vẫy tay', 'chỉ tay', 'tức giận', 'lo lắng', 'ngạc nhiên', 'cười', 'điện thoại', 'suy nghĩ'];
 const PH_MOTIONS = ['nhẹ nhàng', 'gật đầu', 'lắc đầu', 'nghiêng đầu', 'giật mình', 'nhún vai', 'cúi đầu', 'nhấn mạnh'];
 const PH_SCENES = ['Sân bay B7', 'Sân nhà', 'Phòng khách', 'Bếp nhà', 'Phòng ngủ', 'Băng chuyền hành lý', 'Máy bay', 'Đại học', 'Lớp học',
-  'Thư viện', 'Ký túc xá', 'Văn phòng du học', 'Căng tin', 'Chợ đêm', 'Nhà hàng', 'Bếp nhà hàng', 'Cửa hàng tiện lợi', 'Tàu điện',
+  'Thư viện', 'Phòng ngủ', 'Văn phòng', 'Căng tin', 'Chợ đêm', 'Nhà hàng', 'Bếp nhà hàng', 'Cửa hàng tiện lợi', 'Tàu điện',
   'Đường phố', 'Bệnh viện', 'Ngân hàng', 'Công viên', 'Đón taxi', 'Lễ tốt nghiệp', 'Chợ Tết'];
-const PH_BRAND = 'BÙI VĂN BẮC / CHUYỆN DU HỌC';
+const PH_BRAND = 'Rae';
 const PH_USER = 'phim_hay/nhan_vat';
 function phRaw(env, path) {
   return fetch(`https://raw.githubusercontent.com/kenhgt247/Phim-hay/${env.PH_REF || 'main'}/phim3/${path}`, { cf: { cacheTtl: 300 } });
@@ -486,7 +486,7 @@ export default {
     if (p === '/kich-tinh' || p === '/kich-tinh/') {
       return trang(KT_PAGE);
     }
-    if (p === '/ke-chuyen/mot-nguoi' || p === '/ke-chuyen/mot-nguoi/') {   // chuyện du học, một người kể: dùng máy của Kịch tính, câu lệnh riêng
+    if (p === '/ke-chuyen/mot-nguoi' || p === '/ke-chuyen/mot-nguoi/') {   // một người kể: dùng máy của Kịch tính, câu lệnh riêng
       return trang(KT_PAGE.replace(/(<body[^>]*>)/, '$1<script>window.DH=1</script>'));
     }
     if (p === '/ke-chuyen' || p === '/ke-chuyen/') {
@@ -929,10 +929,10 @@ export default {
         const { school, name, b64 } = await req.json();
         const sid = String(school || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
         const nm = String(name || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
-        if (!sid || !nm || !b64) return err('Thiếu trường, tên ảnh hoặc ảnh.');
+        if (!sid || !nm || !b64) return err('Thiếu mã, tên ảnh hoặc ảnh.');
         const path = `engine/assets/truong/${sid}/${nm}.jpg`;
         const old = await ghJson(env, `/contents/${path}`);
-        const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Ảnh trường ${sid}: ${nm}`, content: b64, sha: old && old.sha }) });
+        const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Ảnh ${sid}: ${nm}`, content: b64, sha: old && old.sha }) });
         if (!r.ok) return err('Không lưu được ảnh: ' + r.status, 500);
         KHO_MEMO = null;
         return json({ ok: true, file: `${nm}.jpg` });
@@ -977,7 +977,7 @@ export default {
         const names = (Array.isArray(b.names) ? b.names : []).map(x => String(x || '').trim().slice(0, 60));
         if (!b.b64) return err('Chưa có ảnh.');
         if (b.b64.length > 14e6) return err('Ảnh quá lớn (tối đa khoảng 10 MB).');
-        if (!names.some(x => x && x !== '-')) return err('Hãy đặt tên cho hình (VD: phỏng vấn visa).');
+        if (!names.some(x => x && x !== '-')) return err('Hãy đặt tên cho hình (VD: quán cà phê).');
         const tu_khoa = (Array.isArray(b.tu_khoa) ? b.tu_khoa : []).map(a => (Array.isArray(a) ? a : String(a || '').split(',')).map(x => String(x).trim()).filter(Boolean).slice(0, 8));
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const meta = { names, grid: !!b.grid, tu_khoa };

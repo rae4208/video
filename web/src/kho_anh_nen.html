@@ -35,7 +35,7 @@ const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.className=loi?'loi'
 let nguon='openverse',trang=1,pexels=false;
 const GOI=[['Thành phố đêm','city night'],['Văn phòng','modern office'],['Phố mưa','rain street night'],['Biển hoàng hôn','beach sunset'],
 ['Rừng','forest fog'],['Quán cà phê','coffee shop interior'],['Phòng khách sang','luxury living room'],['Bệnh viện','hospital corridor'],
-['Trường học','school classroom'],['Núi tuyết','snow mountain'],['Đám cưới','wedding hall'],['Sân thượng','rooftop city view']];
+['Văn phòng','modern office interior'],['Núi tuyết','snow mountain'],['Đám cưới','wedding hall'],['Sân thượng','rooftop city view']];
 for(const [nhan,q] of GOI){const b=document.createElement('button');b.className='chip';b.textContent=nhan;
  b.onclick=()=>{$('q').value=q;tim(1)};$('chips').append(b)}
 function datNguon(n){nguon=n;$('nguonOv').setAttribute('aria-pressed',n==='openverse');$('nguonPx').setAttribute('aria-pressed',n==='pexels');
