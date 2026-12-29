@@ -75,7 +75,7 @@ export class AiProxy {
   constructor(state, env) { this.env = env; }
   async fetch(req) {
     const { body } = await req.json();
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await fetch((this.env.CLAUDE_BASE_URL || 'https://api.nghimmo.com') + '/v1/messages', {
       method: 'POST', body,
       headers: { 'content-type': 'application/json', 'x-api-key': this.env.CLAUDE_KEY, 'anthropic-version': '2023-06-01' },
     });
@@ -87,7 +87,7 @@ function claudeFetch(env, body) {
     const stub = env.AIPROXY.get(env.AIPROXY.idFromName('ai-wnam'), { locationHint: 'wnam' });
     return stub.fetch('https://proxy/', { method: 'POST', body: JSON.stringify({ body: JSON.stringify(body) }) });
   }
-  return fetch('https://api.anthropic.com/v1/messages', {
+  return fetch((env.CLAUDE_BASE_URL || 'https://api.nghimmo.com') + '/v1/messages', {
     method: 'POST', body: JSON.stringify(body),
     headers: { 'content-type': 'application/json', 'x-api-key': env.CLAUDE_KEY, 'anthropic-version': '2023-06-01' },
   });
@@ -97,7 +97,9 @@ const OFFICIAL = ['roc-taiwan.org', 'studyintaiwan.org', 'edu.tw', 'gov.tw', 'go
 // Trả {text, script, sources, usage, model}; lỗi ném Error với .status để endpoint báo đúng mã.
 async function claudeCall(env, { system, user, maxTokens = 4000, traCuu = false }) {
   if (!env.CLAUDE_KEY) { const e = new Error('Chưa gắn khoá Claude API (secret CLAUDE_KEY trong kho GitHub). Gắn xong bấm chạy lại workflow "Dang trang web" để web nhận khoá.'); e.status = 400; throw e; }
-  const model = env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+  const model = env.CLAUDE_MODEL || 'nghi/claude-sonnet-5';
+  const chinhHang = (env.CLAUDE_BASE_URL || '').includes('anthropic.com');
+  if (!chinhHang) traCuu = false; // qua trung gian khong co web_search chinh hang
   const tool = { type: 'web_search_20250305', name: 'web_search', max_uses: 6 };
   let domains = traCuu;
   const blocks = []; let usage = null;
