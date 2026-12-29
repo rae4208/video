@@ -1,9 +1,9 @@
-// Máy vẽ "Người que": học chuẩn Stick-Films — đầu tròn trắng viền đen, mắt đen
-// nhỏ nhìn theo đối tượng, miệng một nét, thân/tay/chân nét đen đơn đầu tròn,
-// khuỷu/gối nối liền, tay chấm tròn, giày màu, phụ kiện nhận diện vai.
-// Không quần áo kín thân, không da người, không đổ khối 3D. Nền phẳng.
-// Giao diện giống các máy khác: window.san(), datKB(du_lieu), ve(t) -> dataURL.
-// Mọi chuyển động là hàm của t nên vẽ lại khung nào cũng khớp.
+// Máy vẽ "Người que": port trung thực bộ vẽ Stick-Films (studio/actors.py)
+// sang Canvas JS — tỉ lệ đầu/thân/tay/chân, nét, mắt, miệng, khuỷu IK, giày,
+// phụ kiện, lean/dip/gaze/blink giữ nguyên số đo gốc. Dàn vai + nền của xưởng.
+// Nguồn: Stick-Films, Copyright (c) 2026 IM.DAI.
+// Giấy phép MIT: được dùng, sao chép, sửa, phát hành kèm thông báo bản quyền
+// này; phần mềm cung cấp "nguyên trạng", không bảo đảm.
 'use strict';
 
 const q = new URLSearchParams(location.search);
@@ -197,203 +197,185 @@ function cuChi(cu) {
   return '';
 }
 
-// ---------- phụ kiện nhận diện vai (tự thiết kế) ----------
-function vePhuKien(nv, dauX, dauY, R, vai, hong, dir) {
-  const pk = nv.pk;
-  if (pk === 'tongtai') { // cà vạt đỏ + kính gọng
-    x.fillStyle = '#d63a5c'; x.strokeStyle = MUC; x.lineWidth = 4 * U;
-    x.beginPath(); x.moveTo(vai[0] - R * 0.21, vai[1] + R * 0.02); x.lineTo(vai[0] + R * 0.21, vai[1] + R * 0.02);
-    x.lineTo(vai[0] + R * 0.15, vai[1] + R * 1.05); x.lineTo(vai[0], vai[1] + R * 1.32); x.lineTo(vai[0] - R * 0.15, vai[1] + R * 1.05);
-    x.closePath(); x.fill(); x.stroke();
-    x.strokeStyle = MUC; x.lineWidth = 5 * U;
-    for (const ben of [-1, 1]) { hcn(dauX + ben * R * 0.38 - R * 0.34, dauY - R * 0.28, R * 0.68, R * 0.56, R * 0.16); x.stroke(); }
-    net([[dauX - R * 0.06, dauY], [dauX + R * 0.06, dauY]], 5 * U);
-  } else if (pk === 'thuky') { // nơ tóc xanh + kẹp hồ sơ
-    for (const ben of [-1, 1]) { x.fillStyle = '#2456a6'; x.strokeStyle = MUC; x.lineWidth = 4 * U;
-      x.beginPath(); x.ellipse(dauX + R * 0.55 + ben * R * 0.22, dauY - R * 0.82, R * 0.24, R * 0.15, ben * 0.5, 0, 7); x.fill(); x.stroke(); }
-    tronVe(dauX + R * 0.55, dauY - R * 0.82, R * 0.11, '#ffcf43', MUC, 4 * U);
-  } else if (pk === 'honthe') { // vòng cổ vàng + hoa tai
-    x.strokeStyle = '#e0a81e'; x.lineWidth = 7 * U;
-    x.beginPath(); x.arc(vai[0], vai[1] - R * 0.30, R * 0.52, 0.25, Math.PI - 0.25); x.stroke();
-    tronVe(vai[0], vai[1] + R * 0.24, R * 0.19, '#d63a5c', MUC, 4 * U);
-    for (const ben of [-1, 1]) tronVe(dauX + ben * R * 0.98, dauY + R * 0.38, R * 0.13, '#ffcf43', MUC, 3 * U);
-  } else if (pk === 'mechong') { // búi tóc + kính tròn
-    tronVe(dauX, dauY - R * 1.05, R * 0.44, '#8a8a8a', MUC, 5 * U);
-    x.strokeStyle = MUC; x.lineWidth = 4 * U;
-    for (const ben of [-1, 1]) { x.beginPath(); x.arc(dauX + ben * R * 0.36, dauY, R * 0.30, 0, 7); x.stroke(); }
-    net([[dauX - R * 0.06, dauY], [dauX + R * 0.06, dauY]], 4 * U);
-  } else if (pk === 'traxanh') { // nơ hồng to
-    for (const ben of [-1, 1]) { x.fillStyle = '#ff7fa5'; x.strokeStyle = MUC; x.lineWidth = 4 * U;
-      x.beginPath(); x.ellipse(dauX + ben * R * 0.42, dauY - R * 0.94, R * 0.46, R * 0.28, ben * 0.45, 0, 7); x.fill(); x.stroke(); }
-    tronVe(dauX, dauY - R * 0.94, R * 0.19, '#d63a5c', MUC, 4 * U);
-  } else if (pk === 'vesi') { // kính đen + tai nghe xoắn
-    x.fillStyle = MUC; hcn(dauX - R * 0.86, dauY - R * 0.30, R * 1.72, R * 0.54, R * 0.18); x.fill();
-    x.strokeStyle = MUC; x.lineWidth = 4 * U;
-    x.beginPath(); x.moveTo(dauX + R * 0.95, dauY + R * 0.10);
-    x.quadraticCurveTo(dauX + R * 1.25, dauY + R * 0.75, dauX + R * 0.75, dauY + R * 1.05); x.stroke();
-    tronVe(dauX + R * 0.98, dauY + R * 0.12, R * 0.13, '#2456a6', MUC, 4 * U);
-  } else if (pk === 'cotrang') { // mũ/trâm cài tóc
-    x.fillStyle = '#b03a2e'; x.strokeStyle = MUC; x.lineWidth = 4 * U;
-    hcn(dauX - R * 0.55, dauY - R * 1.28, R * 1.10, R * 0.42, R * 0.12); x.fill(); x.stroke();
-    net([[dauX - R * 0.95, dauY - R * 1.02], [dauX + R * 0.95, dauY - R * 1.02]], 6 * U, '#e0a81e');
-    tronVe(dauX, dauY - R * 1.07, R * 0.14, '#ffcf43', MUC, 4 * U);
-  } else if (pk === 'bacsi') { // ống nghe
-    x.strokeStyle = '#1f9d7a'; x.lineWidth = 6 * U;
-    x.beginPath(); x.arc(vai[0], vai[1] - R * 0.30, R * 0.48, 0.2, Math.PI - 0.2); x.stroke();
-    tronVe(vai[0] + R * 0.44, vai[1] + R * 0.28, R * 0.16, '#c0c8d4', MUC, 4 * U);
-  } else if (pk === 'satthu') { // khăn che nửa mặt dưới
-    x.fillStyle = '#33404f'; x.strokeStyle = MUC; x.lineWidth = 4 * U;
-    x.beginPath(); x.arc(dauX, dauY + R * 0.18, R * 0.94, 0.12, Math.PI - 0.12);
-    x.quadraticCurveTo(dauX, dauY + R * 0.55, dauX - R * 0.93, dauY + R * 0.30); x.closePath(); x.fill(); x.stroke();
-  } else if (nv.nu) { // kẹp tóc màu giày cho vai nữ thường
-    tronVe(dauX + R * 0.62, dauY - R * 0.72, R * 0.14, nv.giay, MUC, 4 * U);
+// ---------- bộ vẽ Stick-Films port sang Canvas (đơn vị gốc của actors.py) ----------
+// Mốc gốc: mặt đất 0, hông -91, vai hông-62, tâm đầu hông-137, đầu rx73 ry70,
+// tay hai đoạn 49+47, chân giày ±35, nét chân 12 / thân 15 / tay 10 / đầu 8.
+function khuuyuIK(vai, tay, tren, duoi, gap) { // elbow() gốc, kẹp tầm với
+  let dx = tay[0] - vai[0], dy = tay[1] - vai[1], d = Math.hypot(dx, dy) || 1;
+  const dMax = (tren + duoi) * 0.999, dMin = Math.abs(tren - duoi) * 1.001 + 0.001;
+  if (d > dMax || d < dMin) { const k = kep(d, dMin, dMax) / d; dx *= k; dy *= k; d = Math.hypot(dx, dy); }
+  const along = (d * d + tren * tren - duoi * duoi) / (2 * d);
+  const off = gap * Math.sqrt(Math.max(0, tren * tren - along * along));
+  return [vai[0] + (dx * along - dy * off) / d, vai[1] + (dy * along + dx * off) / d];
+}
+
+// phụ kiện theo vai, vẽ trong hệ tọa độ mặt gốc (tâm đầu 0,0; rx73 ry70)
+function veGear(nv, face, pill, oval, netU, u, vai, trunk) {
+  const pk = nv.pk, mau = nv.giay;
+  const poly = (diem, fill, wVien) => {
+    x.beginPath(); diem.forEach((d, i) => i ? x.lineTo(d[0], d[1]) : x.moveTo(d[0], d[1]));
+    x.closePath(); x.fillStyle = fill; x.fill();
+    if (wVien) { x.strokeStyle = MUC; x.lineWidth = Math.max(1, wVien * u); x.lineJoin = 'round'; x.stroke(); }
+  };
+  const cungToc = (fill) => { // dải tóc trên đỉnh đầu, hở mặt như vành mũ gốc
+    const arc = [];
+    for (let i = 0; i <= 56; i++) arc.push(face(68 * Math.cos(i * Math.PI / 56), -28 - 68 * Math.sin(i * Math.PI / 56)));
+    for (let i = 56; i >= 0; i--) arc.push(face(63 * Math.cos(i * Math.PI / 56), -16 - 57 * Math.sin(i * Math.PI / 56)));
+    poly(arc, fill, 5);
+  };
+  if (pk === 'tongtai') {
+    cungToc(MUC);
+    for (const ben of [-1, 1]) pill(face(ben * 30 + 6, 4), 52, 42, 12, 'rgba(212,247,255,.55)', 6);
+    netU([face(-2, 0), face(14, 0)], 6);
+    poly([trunk(-13, -58), trunk(13, -58), trunk(9, -6), trunk(0, 8), trunk(-9, -6)], '#d63a5c', 5); // cà vạt
+  } else if (pk === 'thuky') {
+    cungToc('#5a3a2a');
+    for (const ben of [-1, 1]) oval(face(52 + ben * 20, -62), 24, 15, '#2456a6', 5);
+    oval(face(52, -62), 11, 11, '#ffcf43', 4);
+  } else if (pk === 'honthe') {
+    cungToc('#3a2a20');
+    for (const ben of [-1, 1]) pill(face(ben * 72, 22), 16, 30, 8, '#ffcf43', 4); // hoa tai
+    netU([trunk(-30, -66), trunk(-16, -48), trunk(0, -42), trunk(16, -48), trunk(30, -66)], 5, '#e0a81e'); // vòng cổ
+    oval(trunk(0, -36), 10, 12, '#d63a5c', 4);
+  } else if (pk === 'mechong') {
+    oval(face(0, -84), 34, 30, '#9aa3ad', 6); // búi tóc
+    cungToc('#9aa3ad');
+    for (const ben of [-1, 1]) oval(face(ben * 30 + 6, 4), 27, 25, 'rgba(212,247,255,.45)', 5);
+    netU([face(-2, 0), face(14, 0)], 5);
+    for (let i = -2; i <= 2; i++) oval(trunk(i * 15, -52 + Math.abs(i) * -4 + 12), 6, 6, '#fff3d6', 3); // chuỗi ngọc
+  } else if (pk === 'traxanh') {
+    cungToc('#6a3a24');
+    for (const ben of [-1, 1]) oval(face(ben * 38, -72), 40, 24, '#ff7fa5', 6); // nơ hồng to
+    oval(face(0, -72), 15, 15, '#d63a5c', 5);
+  } else if (pk === 'vesi') {
+    cungToc(MUC);
+    pill(face(6, 2), 140, 44, 20, MUC, 6); // kính đen
+    pill(face(74, 16), 18, 26, 8, '#2456a6', 4); // tai nghe
+    netU([face(74, 28), face(88, 62), face(58, 92)], 4);
+  } else if (pk === 'cotrang') {
+    pill(face(0, -72), 118, 40, 12, '#b03a2e', 6); // mũ
+    netU([face(-92, -56), face(92, -56)], 7, '#e0a81e'); // trâm ngang
+    oval(face(0, -74), 13, 13, '#ffcf43', 4);
+  } else if (pk === 'bacsi') {
+    cungToc('#2a2a33');
+    oval(face(6, -52), 17, 17, '#d4f7ff', 5); // gương soi trán
+    netU([trunk(-28, -64), trunk(0, -34), trunk(28, -64)], 6, '#1f9d7a'); // ống nghe
+    oval(trunk(30, -26), 11, 11, '#c0c8d4', 4);
+  } else if (pk === 'satthu') {
+    cungToc(MUC);
+    pill(face(6, 42), 128, 52, 24, '#33404f', 6); // khăn che nửa mặt
+  } else if (nv.nu) {
+    cungToc('#4a3226');
+    pill(face(56, -56), 30, 16, 8, mau, 4); // kẹp tóc
+  } else {
+    const tuft = [[-23, -62], [-35, -87], [-3, -75], [18, -94], [21, -62]].map(d => face(d[0], d[1]));
+    poly(tuft, MUC, 5); // chỏm tóc
   }
 }
 
-// ---------- vẽ một người que ----------
-function veNguoi(nv, px, matDat, cao, t, trang) {
-  const ch = cao, R = ch * 0.140;               // đường kính đầu ~28% chiều cao, thân ngắn như mẫu
-  const wNet = Math.max(8 * U, R * 2 * 0.085);  // nét tay chân dày vừa
-  const k = trang.k, dir = trang.huong || 1;
-  const nhun = trang.noi ? Math.abs(Math.sin(t * 6.4 + nv.pha)) * ch * 0.010 : 0;
-  const run = trang.cu === 'run' ? Math.sin(t * 26) * 2.2 * U * k : 0;
-
-  // hông/vai/đầu: thân nghiêng theo cảm xúc, chân bám sàn
-  let hongY = matDat - ch * 0.315 - nhun;
-  if (trang.cu === 'quy') hongY = tron(hongY, matDat - ch * 0.20, k);
-  const nghieng = Math.sin(t * 0.9 + nv.pha) * 0.02
-    + (trang.noi ? dir * 0.045 : -dir * 0.015)
-    + (trang.cu === 'quaydi' ? -dir * 0.10 * k : 0)
-    + (trang.cu === 'cuoi' ? -0.06 * k : 0)
-    + (trang.gian ? dir * 0.07 : 0);
-  const hong = [px + run, hongY];
-  const vai = [hong[0] + Math.sin(nghieng) * ch * 0.190, hongY - Math.cos(nghieng) * ch * 0.190];
-  let dauNghieng = nghieng * 1.4 + Math.sin(t * 0.8 + nv.pha) * 0.03;
-  if (trang.noi) dauNghieng += Math.sin(t * 3.1 + nv.pha) * 0.045;
-  if (trang.cu === 'lacdau') dauNghieng += Math.sin(t * 8.5) * 0.22 * k;
-  if (trang.cu === 'gatdau') dauNghieng += Math.sin(t * 5.2) * 0.10 * k;
-  if (trang.cu === 'ommat' || trang.cu === 'khoc' || trang.cu === 'quy') dauNghieng += 0.16 * k;
-  if (trang.cu === 'quaydi') dauNghieng += -dir * 0.20 * k;
-  const dauX = vai[0] + Math.sin(dauNghieng) * R * 1.02;
-  let dauY = vai[1] - Math.cos(dauNghieng) * R * 1.02;
-  if (trang.cu === 'gatdau') dauY += Math.abs(Math.sin(t * 5.2)) * R * 0.20 * k;
-  if (trang.cu === 'ommat' || trang.cu === 'khoc') dauY += R * 0.22 * k;
-
-  // chân: đứng tự nhiên như mẫu Stick-Films — hai giày sát nhau, một chân
-  // hơi bước, gối cong rất nhẹ gần thẳng hàng hông-cổ chân (không dang thoi)
-  const buoc = (nv.i % 2 ? 1 : -1);            // chân bước luân phiên theo người
-  let rong = 0.052;                            // nửa khoảng cách hai giày / chiều cao
-  if (trang.gian || trang.cu === 'chi' || trang.cu === 'tat') rong = 0.068; // giận/chỉ: trụ vững hơn chút
-  if (trang.cu === 'quaydi') rong = 0.040;     // quay đi: chân khép
-  const dung = ch * rong;
-  let chanT = [px - dung + (buoc < 0 ? -ch * 0.035 : ch * 0.012), matDat];
-  let chanP = [px + dung + (buoc > 0 ? ch * 0.035 : -ch * 0.012), matDat];
-  if (trang.cu === 'quy' && k > 0) { // một gối chạm đất
-    chanP = [tron(chanP[0], px + ch * 0.03, k), matDat];
-    chanT = [tron(chanT[0], px - ch * 0.20, k), matDat];
-  }
-  const giay = (c, ben) => { // giày nhỏ màu riêng từng người
-    x.fillStyle = nv.giay; x.strokeStyle = MUC; x.lineWidth = 4.5 * U;
-    hcn(c[0] - R * 0.34 + ben * R * 0.12, c[1] - R * 0.34, R * 0.92, R * 0.36, R * 0.17); x.fill(); x.stroke();
+// draw_actor() gốc: x/ground tâm đứng, lean radian, dip dịch hông, hands/feet
+// điểm màn hình trái-phải, gaze hướng mắt, blink, mouth smile/oh/neutral.
+function veActor(nv, px, ground, u, o) {
+  const t = o.t || 0, lean = o.lean || 0, dip = o.dip || 0;
+  const xy = (dx, dy) => [px + u * dx, ground + u * dy];
+  const pxW = w => Math.max(1, w * u);
+  const oval = (c, rx, ry, fill, vien) => {
+    x.beginPath(); x.ellipse(c[0], c[1], rx * u, ry * u, 0, 0, 7);
+    x.fillStyle = fill; x.fill();
+    if (vien) { x.strokeStyle = MUC; x.lineWidth = pxW(vien); x.stroke(); }
   };
-  // bóng tiếp đất rất nhẹ, phẳng
-  x.fillStyle = 'rgba(25,36,57,.16)';
-  x.beginPath(); x.ellipse(px, matDat + 6 * U, ch * 0.115, ch * 0.026, 0, 0, 7); x.fill();
-  for (const [chan, ben] of [[chanT, -1], [chanP, 1]]) {
-    const coChan = [chan[0], chan[1] - R * 0.28];
-    const goi = trang.cu === 'quy' && ben > 0
-      ? [tron(hong[0] + dung, px + ch * 0.13, k), tron((hongY + matDat) / 2, matDat - R * 0.30, k)]
-      // gối nằm gần đường hông-cổ chân, chỉ nhô ra ngoài một chút cho có khớp
-      : [(hong[0] + coChan[0]) / 2 + ben * ch * 0.014, (hong[1] + coChan[1]) / 2 + ch * 0.006];
-    net([hong, goi, [chan[0], chan[1] - R * 0.28]], wNet);
-    giay(chan, ben);
-  }
-  // thân một nét
-  net([hong, vai], wNet * 1.25);
-
-  // tay: cổ tay đích theo cử chỉ, khuỷu hai đoạn
-  const vung = Math.sin(t * (trang.noi ? 5.4 : 1.7) + nv.pha);
-  let coT = [vai[0] - ch * 0.140, hongY + ch * 0.030 + Math.sin(t * 1.7 + nv.pha) * 4 * U];
-  let coP = [vai[0] + ch * 0.140, hongY + ch * 0.030 - Math.sin(t * 1.7 + nv.pha) * 4 * U];
-  if (trang.noi && !trang.cu) {
-    const w = [vai[0] + dir * ch * (0.235 + vung * 0.04), vai[1] + ch * (0.17 - Math.abs(vung) * 0.08)];
-    if (dir > 0) coP = w; else coT = w;
-  }
-  const dich = {
-    chi:    dir > 0 ? [null, [vai[0] + ch * 0.33, vai[1] + ch * 0.01]] : [[vai[0] - ch * 0.33, vai[1] + ch * 0.01], null],
-    giotay: dir > 0 ? [null, [vai[0] + ch * 0.24, vai[1] - ch * 0.34]] : [[vai[0] - ch * 0.24, vai[1] - ch * 0.34], null],
-    vay:    dir > 0 ? [null, [vai[0] + ch * 0.26 + Math.sin(t * 8) * ch * 0.045, vai[1] - ch * 0.36]]
-                    : [[vai[0] - ch * 0.26 + Math.sin(t * 8) * ch * 0.045, vai[1] - ch * 0.36], null],
-    ommat:  [[dauX - R * 0.45, dauY + R * 0.22], [dauX + R * 0.45, dauY + R * 0.22]],
-    khoc:   [[dauX - R * 0.62, dauY + R * 0.62], [dauX + R * 0.62, dauY + R * 0.62]],
-    khoanh: [[vai[0] + ch * 0.12, vai[1] + ch * 0.16], [vai[0] - ch * 0.12, vai[1] + ch * 0.20]],
-    quaydi: [[vai[0] + ch * 0.11, vai[1] + ch * 0.16], [vai[0] - ch * 0.11, vai[1] + ch * 0.20]],
-    quy:    [[hong[0] - ch * 0.06, hongY + ch * 0.05], [hong[0] + ch * 0.06, hongY + ch * 0.05]],
-    om:     [[vai[0] + dir * ch * 0.22, vai[1] + ch * 0.12], [vai[0] + dir * ch * 0.28, vai[1] + ch * 0.21]],
-    dua:    dir > 0 ? [null, [vai[0] + ch * 0.35, vai[1] + ch * 0.20]] : [[vai[0] - ch * 0.35, vai[1] + ch * 0.20], null],
-    tat:    dir > 0 ? [null, [vai[0] + dir * ch * (0.30 + Math.sin(t * 9) * 0.12), vai[1] - ch * 0.04 + Math.cos(t * 9) * ch * 0.06]]
-                    : [[vai[0] + dir * ch * (0.30 + Math.sin(t * 9) * 0.12), vai[1] - ch * 0.04 + Math.cos(t * 9) * ch * 0.06], null],
-    cuoi:   [[vai[0] - ch * 0.23, hongY - ch * 0.03], [vai[0] + ch * 0.23, hongY - ch * 0.03]],
-  }[trang.cu];
-  if (dich && k > 0) {
-    if (dich[0]) coT = [tron(coT[0], dich[0][0], k), tron(coT[1], dich[0][1], k)];
-    if (dich[1]) coP = [tron(coP[0], dich[1][0], k), tron(coP[1], dich[1][1], k)];
-  }
-  const veTay = (co, ben) => {
-    const khuyu = khop(vai, co, ch * 0.158, ch * 0.158, -ben); // khuỷu xuôi xuống như mẫu
-    net([vai, khuyu, co], wNet);
-    tronVe(co[0], co[1], R * 0.24, GIAY, MUC, 5 * U); // bàn tay chấm tròn rõ
+  const netU = (diem, w, mau) => {
+    x.strokeStyle = mau || MUC; x.lineWidth = pxW(w); x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); diem.forEach((d, i) => i ? x.lineTo(d[0], d[1]) : x.moveTo(d[0], d[1])); x.stroke();
+    for (const c of diem) oval(c, w / 2, w / 2, mau || MUC);
   };
-  veTay(coT, -1); veTay(coP, 1);
-
-  // đầu tròn trắng viền đen
-  x.save(); x.translate(dauX, dauY); x.rotate(dauNghieng * 0.55);
-  tronVe(0, 0, R, GIAY, MUC, Math.max(6 * U, R * 0.075));
-  // tóc: chỉ một vệt cung trên đỉnh, không kín mặt
-  x.strokeStyle = MUC; x.lineWidth = Math.max(6 * U, R * 0.09); x.lineCap = 'round';
-  x.beginPath();
-  if (nv.pk === 'mechong' || nv.pk === 'cotrang') { /* búi/mũ thay tóc */ }
-  else if (nv.nu) x.arc(0, -R * 0.06, R * 0.94, Math.PI * 1.08, Math.PI * 1.92);
-  else x.arc(0, -R * 0.14, R * 0.92, Math.PI * 1.12, Math.PI * 1.88);
-  x.stroke();
-  if (nv.nu && nv.pk !== 'mechong' && nv.pk !== 'cotrang') // hai lọn tóc bên
-    for (const ben of [-1, 1]) net([[ben * R * 0.92, -R * 0.30], [ben * R * 1.02, R * 0.55]], Math.max(6 * U, R * 0.09));
-  x.restore();
-
-  // mặt: mắt đen nhỏ nhìn theo đối tượng, miệng một nét
-  const nhin = trang.cu === 'quaydi' ? -dir : (trang.nhin || 0);
-  const chop = ((t + nv.pha) % 3.4) < 0.10;
-  const buon = ['khoc', 'ommat', 'quy'].includes(trang.cu);
-  for (const ben of [-1, 1]) {
-    const ex = dauX + ben * R * 0.36 + nhin * R * 0.14, ey = dauY + R * 0.02;
-    if (chop) net([[ex - R * 0.13, ey], [ex + R * 0.13, ey]], 5 * U);
-    else { x.fillStyle = MUC; x.beginPath(); x.ellipse(ex, ey, R * 0.085, R * 0.16, 0, 0, 7); x.fill(); }
-    // mày: giận chúc xuống, buồn xếch lên
-    const by = dauY - R * 0.34;
-    net([[ex - ben * R * 0.17, by + (trang.gian ? R * 0.13 : buon ? -R * 0.05 : 0)],
-         [ex + ben * R * 0.17, by - (trang.gian ? R * 0.02 : buon ? R * 0.11 : 0)]], Math.max(5 * U, R * 0.06));
+  const pill = (c, w, h, r, fill, vien) => {
+    hcn(c[0] - u * w / 2, c[1] - u * h / 2, u * w, u * h, pxW(r));
+    x.fillStyle = fill; x.fill();
+    x.strokeStyle = MUC; x.lineWidth = pxW(vien == null ? 5 : vien); x.stroke();
+  };
+  const hip = xy(0, -91 + dip + 2 * Math.sin(4 * t));
+  const trunk = (dx, dy) => [hip[0] + u * (Math.cos(lean) * dx - Math.sin(lean) * dy),
+                              hip[1] + u * (Math.sin(lean) * dx + Math.cos(lean) * dy)];
+  const shoulder = trunk(0, -62), head = trunk(0, -137);
+  const hands = o.hands || [trunk(-59, -6), trunk(59, -6)];
+  const bend = o.bend || [1, -1];
+  const elbows = hands.map((h, i) => khuuyuIK(shoulder, h, 49 * u, 47 * u, bend[i]));
+  const feet = o.feet || [xy(-35, 0), xy(35, 0)];
+  // bóng tiếp đất phẳng nhẹ
+  x.fillStyle = 'rgba(25,36,57,.15)';
+  x.beginPath(); x.ellipse(px, ground + 5 * u, 62 * u, 9 * u, 0, 0, 7); x.fill();
+  for (const [fx, fy] of feet) {
+    const knee = [hip[0] + .54 * (fx - hip[0]) + 6 * u, (hip[1] + fy - 10 * u) / 2];
+    netU([hip, knee, [fx, fy - 9 * u]], 12);
+    pill([fx + 5 * u, fy - 10 * u], 38, 21, 10, nv.giay);
   }
-  const miengX = dauX + nhin * R * 0.16, miengY = dauY + R * 0.48;
-  const mo = trang.noi ? kep(trang.mieng, 0, 1) : 0;
-  x.strokeStyle = MUC; x.lineWidth = Math.max(5 * U, R * 0.065); x.lineCap = 'round';
-  if (mo > 0.25 || trang.cu === 'cuoi') { // miệng mở khi nói/cười: vòng nhỏ một nét
-    x.beginPath(); x.ellipse(miengX, miengY, R * 0.16, R * (0.10 + (trang.cu === 'cuoi' ? 0.16 * k : mo * 0.16)), 0, 0, 7); x.stroke();
+  netU([hip, trunk(0, -79)], 15);
+  elbows.forEach((mid, i) => netU([shoulder, mid, hands[i]], 10));
+  const face = (dx, dy) => [head[0] + u * dx, head[1] + u * dy];
+  oval(head, 73, 70, GIAY, 8);
+  veGear(nv, face, pill, oval, netU, u, shoulder, trunk);
+  const [gx, gy] = o.gaze || [0, 0];
+  for (const sign of [-1, 1]) {
+    const ex = sign * 25 + 6 + gx * 7, ey = 5 + gy * 7;
+    oval(face(ex, ey), o.blink ? 9 : 6, o.blink ? 2 : 12, MUC);
+    if (!o.blink) oval(face(ex + 2, ey - 4), 2.2, 3, GIAY);
+  }
+  if (o.mouth === 'oh') oval(face(11, 35), 8, 10, MUC);
+  else if (o.mouth === 'neutral') netU([face(-2, 34), face(19, 34)], 4);
+  else if (o.mouth === 'frown') {
+    const pts = []; for (let i = 0; i < 25; i++) pts.push(face(9 + 15 * Math.cos(3.46 + i * 2.32 / 24), 48 + 15 * Math.sin(3.46 + i * 2.32 / 24)));
+    netU(pts, 5);
   } else {
-    const meo = buon || trang.cu === 'quaydi' ? -1 : 1;
-    x.beginPath(); x.arc(miengX, miengY - meo * R * 0.12, R * 0.24,
-      meo > 0 ? 0.30 : Math.PI + 0.40, meo > 0 ? Math.PI - 0.30 : Math.PI * 2 - 0.40); x.stroke();
+    const pts = []; for (let i = 0; i < 25; i++) pts.push(face(9 + 15 * Math.cos(.32 + i * 2.32 / 24), 23 + 15 * Math.sin(.32 + i * 2.32 / 24)));
+    netU(pts, 5);
   }
-  if (trang.cu === 'khoc' && k > 0.3) {
-    x.fillStyle = '#2a8fc9';
-    for (const ben of [-1, 1]) {
-      const roi = ((t * 0.9 + (ben > 0 ? 0.5 : 0)) % 1);
-      x.beginPath(); x.ellipse(dauX + ben * R * 0.36 + nhin * R * 0.14, dauY + R * (0.30 + roi * 0.9), R * 0.06, R * 0.10, 0, 0, 7); x.fill();
-    }
+  if (o.tear) for (const sign of [-1, 1]) oval(face(sign * 25 + 6, 34 + ((t * .9 + (sign > 0 ? .5 : 0)) % 1) * 42), 5, 8, '#2a8fc9');
+  for (const pos of hands) oval(pos, 12.5, 12.5, GIAY, 5);
+  return { shoulder, elbows, hands, hip, feet };
+}
+
+// cử chỉ -> hands/feet/lean/dip/gaze/mouth trong hệ gốc
+function veNguoi(nv, px, matDat, cao, t, trang) {
+  const u = cao / 298, k = trang.k, dir = trang.huong || 1;
+  const hipY = -91, shY = -153; // mốc theo mặt đất để tính tay đích
+  const T = (dx, dy) => [px + u * dx, matDat + u * dy]; // dy âm = trên mặt đất
+  let lean = Math.sin(t * .9 + nv.pha) * .02 + (trang.noi ? dir * .05 : -dir * .015) + (trang.gian ? dir * .07 : 0);
+  let dip = trang.noi ? -Math.abs(Math.sin(t * 6.4 + nv.pha)) * 3 : 0;
+  let hands = [T(-59, hipY - 6), T(59, hipY - 6)];
+  let feet = [T(-35, 0), T(35, 0)];
+  if (nv.i % 2) feet = [T(-24, 0), T(46, 0)]; else feet = [T(-46, 0), T(24, 0)]; // một chân bước nhẹ
+  let mouth = 'smile', gaze = [(trang.nhin || 0), 0];
+  const tronDiem = (a, b) => [tron(a[0], b[0], k), tron(a[1], b[1], k)];
+  const dat = (tayT, tayP) => { if (tayT) hands[0] = tronDiem(hands[0], tayT); if (tayP) hands[1] = tronDiem(hands[1], tayP); };
+  if (trang.noi && !trang.cu) {
+    const vung = Math.sin(t * 5.4 + nv.pha);
+    const w = T(dir * (76 + vung * 8), hipY - 34 - Math.abs(vung) * 14);
+    if (dir > 0) hands[1] = w; else hands[0] = w;
   }
-  vePhuKien(nv, dauX, dauY, R, vai, hong, dir);
-  if (trang.noi) { // người nói nổi bật: gạch màu giày dưới chân
-    x.strokeStyle = nv.giay; x.lineWidth = 7 * U; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(px - ch * 0.13, matDat + 16 * U); x.lineTo(px + ch * 0.13, matDat + 16 * U); x.stroke();
+  switch (trang.cu) {
+    case 'chi': dat(dir < 0 ? T(-92, shY + 4) : null, dir > 0 ? T(92, shY + 4) : null); lean += dir * .06 * k; break;
+    case 'giotay': dat(dir < 0 ? T(-72, shY - 82) : null, dir > 0 ? T(72, shY - 82) : null); break;
+    case 'vay': { const w = T(dir * 80 + Math.sin(t * 8) * 12, shY - 86); dat(dir < 0 ? w : null, dir > 0 ? w : null); break; }
+    case 'ommat': dat(T(-54, -192), T(66, -192)); lean += .10 * k; mouth = 'frown'; gaze = [0, .8]; break;
+    case 'khoc': dat(T(-52, -178), T(64, -178)); lean += .08 * k; mouth = 'frown'; gaze = [0, .8]; break;
+    case 'khoanh': case 'quaydi': dat(T(36, hipY - 40), T(-36, hipY - 30)); if (trang.cu === 'quaydi') { lean -= dir * .12 * k; gaze = [-dir, 0]; mouth = 'neutral'; } break;
+    case 'quy': dip += 40 * k; feet = [T(-58, 0), T(30, 0)]; dat(T(-24, -52), T(24, -52)); lean += .10 * k; mouth = 'frown'; gaze = [0, .6]; break;
+    case 'om': dat(T(dir * 66, hipY - 44), T(dir * 80, hipY - 22)); lean += dir * .08 * k; break;
+    case 'dua': dat(dir < 0 ? T(-94, hipY - 36) : null, dir > 0 ? T(94, hipY - 36) : null); break;
+    case 'tat': { const w = T(dir * (86 + Math.sin(t * 9) * 16), shY - 6 + Math.cos(t * 9) * 14); dat(dir < 0 ? w : null, dir > 0 ? w : null); lean += dir * .08 * k; break; }
+    case 'cuoi': dat(T(-80, hipY - 20), T(80, hipY - 20)); lean -= .06 * k; break;
+    case 'lacdau': lean += Math.sin(t * 8.5) * .14 * k; mouth = 'neutral'; break;
+    case 'gatdau': dip += Math.abs(Math.sin(t * 5.2)) * 7 * k; break;
+    case 'run': lean += Math.sin(t * 26) * .02 * k; mouth = 'oh'; break;
+  }
+  if (trang.noi && trang.mieng > .45 && mouth === 'smile') mouth = 'oh';
+  if (trang.gian && mouth === 'smile') mouth = 'neutral';
+  const blink = ((t + nv.pha) % 3.4) < .10;
+  veActor(nv, px, matDat, u, { t: t + nv.pha, lean, dip, hands, feet, gaze, blink, mouth, tear: trang.cu === 'khoc' && k > .3 });
+  if (trang.noi) { // gạch màu giày dưới chân người nói
+    x.strokeStyle = nv.giay; x.lineWidth = 6 * u; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(px - 44 * u, matDat + 14 * u); x.lineTo(px + 44 * u, matDat + 14 * u); x.stroke();
   }
 }
 
@@ -466,7 +448,7 @@ function cauTai(t) {
 function viTriO(n, i) {
   if (n === 1) return { fx: 0.5, fy: 0.845, s: 1.06 };
   if (n === 2) return [{ fx: 0.30, fy: 0.835, s: 1.0 }, { fx: 0.70, fy: 0.855, s: 1.04 }][i];
-  return [{ fx: 0.175, fy: 0.838, s: 0.88 }, { fx: 0.5, fy: 0.862, s: 1.0 }, { fx: 0.825, fy: 0.838, s: 0.88 }][i];
+  return [{ fx: 0.18, fy: 0.824, s: 0.80 }, { fx: 0.5, fy: 0.862, s: 1.0 }, { fx: 0.82, fy: 0.824, s: 0.80 }][i];
 }
 
 let NEN_ANH = null, NEN_XONG = true;
@@ -494,6 +476,10 @@ window.ve = t => {
   let tren = DANH.slice(0, 3);
   const nguoiNoi = hien ? DANH.find(n => n.ten === hien.ten) : null;
   if (nguoiNoi && !tren.includes(nguoiNoi)) tren = [tren[0], tren[1], nguoiNoi].filter(Boolean);
+  if (nguoiNoi && tren.length === 3) { // người nói đứng giữa phía trước, cử chỉ không bị che
+    const khac = tren.filter(n => n !== nguoiNoi);
+    tren = [khac[0], nguoiNoi, khac[1]];
+  }
   const oCua = nv => viTriO(tren.length, tren.indexOf(nv));
 
   // camera: zoom rất nhẹ vào người nói, không rung tay (nét phẳng cần ổn định)
@@ -525,7 +511,7 @@ window.ve = t => {
     const env = KB.env && KB.env.length ? KB.env[kep(Math.floor(t * 60), 0, KB.env.length - 1)] : 0;
     const mieng = noi ? kep(0.25 + env * 0.95 + Math.sin(t * 17 + nv.pha) * 0.14, 0, 1) : 0;
     const gian = noi && /!/.test(hien.loi) ? 0.8 : 0;
-    veNguoi(nv, o.fx * W, o.fy * H, H * 0.63 * o.s * (noi ? 1.045 : 1), t,
+    veNguoi(nv, o.fx * W, o.fy * H, H * 0.44 * o.s * (noi ? 1.045 : 1), t,
       { noi, cu, k, huong, mieng, gian, nhin: huong * (noi ? 0.7 : 1) });
   }
   x.setTransform(1, 0, 0, 1, 0, 0);

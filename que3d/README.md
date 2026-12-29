@@ -1,12 +1,17 @@
 # Máy dựng "Người que" (que3d/)
 
-Canvas 2D thuần giả 3D kiểu video người que viral: đầu tròn to, thân/tay/chân là
-ống bo tròn đổ bóng gradient + viền tối, bóng đổ ellipse, sàn phối cảnh, đạo cụ
-hộp theo từ khóa `CẢNH:` (văn phòng, mưa/đường phố, bệnh viện, quán ăn, phòng
-ngủ; mặc định phòng khách). Tối đa 3 người trên khung, màu phân biệt theo vai,
-người nói nhún + miệng mở theo nhịp tiếng, camera zoom nhẹ vào người nói,
-phụ đề trắng viền đen kèm nhãn tên. Chuyển động liên tục (thở, đung đưa, chớp
-mắt, hạt bụi, mưa) và là hàm thuần của `t` nên dựng khúc song song khớp nhau.
+Canvas 2D port trung thực bộ vẽ Stick-Films (`studio/actors.py`): giữ nguyên
+tỉ lệ đầu/thân/tay/chân, nét, mắt, miệng, khuỷu IK hai đoạn 49+47, giày pill,
+lean/dip/gaze/blink. Dàn vai của xưởng bằng hệ phụ kiện (tổng tài cà vạt + kính,
+hôn thê/vợ vòng cổ + hoa tai, trà xanh nơ hồng, thư ký nơ xanh, mẹ chồng búi tóc
++ chuỗi ngọc, vệ sĩ kính đen, cổ trang mũ + trâm, bác sĩ ống nghe, sát thủ khăn
+che mặt). Nền phẳng mảng màu + vòng tròn + đạo cụ theo từ khóa `CẢNH:`.
+Tối đa 3 người trên khung, người nói đứng giữa phía trước, miệng mở theo nhịp
+tiếng, phụ đề kèm nhãn tên. Chuyển động là hàm thuần của `t`.
+
+Nguồn bộ vẽ: Stick-Films, Copyright (c) 2026 IM.DAI. Giấy phép MIT: được dùng,
+sao chép, sửa, phát hành kèm thông báo bản quyền này; phần mềm cung cấp
+"nguyên trạng", không bảo đảm.
 
 Cử chỉ đọc từ ngoặc sau tên người nói, ví dụ `Lan (chỉ tay): ...`:
 chỉ tay, ôm mặt, khóc, quay đi, quỳ, giơ tay, khoanh tay, lắc đầu, gật đầu,
