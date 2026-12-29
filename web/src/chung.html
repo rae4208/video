@@ -1,55 +1,51 @@
 <style>
-/* máy tính: cột bên trái, luôn hiện */
+/* ===== Khung chung v3: giấy kem, mực tím than, vàng điểm nhấn ===== */
 @media(min-width:761px){
- body{padding-left:216px!important}
- #dayApp{position:fixed;inset:0 auto 0 0;width:216px;z-index:40;margin:0;background:#17130f;padding:18px 12px;display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;gap:4px;font:700 16px/1.25 'Segoe UI',-apple-system,system-ui,sans-serif;overflow:auto}
- #dayApp::before{content:"Xưởng video";color:#ffd93b;font-size:19px;font-weight:800;padding:4px 12px 16px}
- #dayApp a{display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center;padding:11px 12px;color:#f1e8d8;text-decoration:none;border-radius:12px}
- #dayApp a:hover{background:#2e2720}#dayApp a[aria-current]{background:#ffd93b;color:#17130f}#dayApp a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+ body{padding-left:232px!important}
+ #dayApp{position:fixed;inset:0 auto 0 0;width:232px;z-index:40;margin:0;padding:30px 18px 22px;display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;gap:6px;
+  font:700 16px/1.25 T,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow:auto;
+  background:linear-gradient(180deg,rgba(255,253,247,.92),rgba(243,238,227,.94));border-right:1px solid #e0d5bd;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ #dayApp::before{order:-2;content:"Xưởng video";font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:29px;font-weight:700;letter-spacing:-.01em;color:#17142a;padding:2px 14px 4px}
+ #dayApp::after{order:-1;content:"STUDIO DỰNG PHIM";font-size:10.5px;font-weight:900;letter-spacing:.24em;color:#c99312;padding:0 14px 22px}
+ #dayApp a{display:grid;grid-template-columns:24px 1fr;column-gap:13px;align-items:center;padding:12px 14px;color:#3d3757;text-decoration:none;border-radius:16px;border:1px solid transparent;transition:background .15s,border-color .15s}
+ #dayApp a:hover{background:#fff8e8;border-color:#e8dcc0}
+ #dayApp a[aria-current]{background:#17142a;color:#f7ead0;box-shadow:0 16px 34px rgba(23,20,42,.26)}
+ #dayApp a:focus-visible{outline:3px solid rgba(201,147,18,.8);outline-offset:2px}
  #dayApp svg{width:24px;height:24px;grid-row:1/3;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- #dayApp small{font-size:13px;font-weight:500;line-height:1.3;color:#b9ad9c}#dayApp a[aria-current] small{color:#5a4a10}
- .xemto{padding:16px}.xemto button{cursor:pointer}.tamluu{align-items:center}.tamluu>div{border-radius:22px}
+ #dayApp a[aria-current] svg{stroke:#e8b93e}
+ #dayApp small{font-size:13px;font-weight:550;line-height:1.3;color:#8a8296}
+ #dayApp a[aria-current] small{color:#bdb4cf}
+ .xemto{padding:16px}.xemto button{cursor:pointer}.tamluu{align-items:center}.tamluu>div{border-radius:26px}
 }
-@media(min-width:761px) and (max-width:1100px){body{padding-left:76px!important}#dayApp{width:76px;padding:14px 8px}#dayApp::before,#dayApp small{display:none}#dayApp a{grid-template-columns:1fr;justify-items:center;gap:4px;font-size:12px;padding:10px 2px;text-align:center}#dayApp svg{grid-row:auto}}
+@media(min-width:761px) and (max-width:1100px){
+ body{padding-left:84px!important}#dayApp{width:84px;padding:22px 10px}
+ #dayApp::before,#dayApp::after,#dayApp small{display:none}
+ #dayApp a{grid-template-columns:1fr;justify-items:center;gap:5px;font-size:12px;padding:11px 2px;text-align:center}
+ #dayApp svg{grid-row:auto}
+}
 @media(max-width:760px){
- body{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
- #dayApp small{display:none}#dayApp{position:fixed;margin:0;inset:auto 0 0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #ddd3c2;padding:5px 4px calc(5px + env(safe-area-inset-bottom));font:600 12px/1.2 -apple-system,system-ui,sans-serif}
-#dayApp a{display:grid;justify-items:center;gap:3px;padding:6px 2px 5px;color:#6a6158;text-decoration:none;border-radius:12px;-webkit-tap-highlight-color:transparent}
- #dayApp a[aria-current]{color:#17130f;background:#f3ead9}#dayApp svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ #dayApp small{display:none}
+ #dayApp{position:fixed;margin:0;inset:auto 12px calc(10px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(23,20,42,.94);border:1px solid rgba(232,185,62,.35);border-radius:999px;padding:6px;box-shadow:0 22px 48px rgba(23,20,42,.38);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:700 11.5px/1.2 -apple-system,system-ui,sans-serif}
+ #dayApp a{display:grid;justify-items:center;gap:3px;padding:7px 2px 6px;color:#b9b2cf;text-decoration:none;border-radius:999px;-webkit-tap-highlight-color:transparent}
+ #dayApp a[aria-current]{color:#17142a;background:#e8b93e}
+ #dayApp svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
  body.dango #dayApp{display:none}body.dango{padding-bottom:0!important}
 }
-.tamluu{position:fixed;inset:0;z-index:9998;background:rgba(15,12,10,.55);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,system-ui,sans-serif}
-.tamluu>div{background:#fff;color:#17130f;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
-.tamluu h3{margin:0 0 4px;font:800 20px/1.3 -apple-system,system-ui,sans-serif}.tamluu p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#5d554c}
-.tamluu i{display:block;height:10px;border-radius:9px;background:#eee4d3;overflow:hidden;margin:6px 0 18px}.tamluu i b{display:block;height:100%;width:0;background:#c8202c;transition:width .2s}
-.tamluu button{display:block;width:100%;min-height:54px;border-radius:14px;border:0;font:700 17px -apple-system,system-ui,sans-serif;margin-top:10px;background:#f1e8d8;color:#17130f}.tamluu .luu{background:#c8202c;color:#fff}.tamluu .luu[disabled]{opacity:.45}
-.xemto{position:fixed;inset:0;z-index:9999;background:#100d0c;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 8px)}
-.xemto button{align-self:flex-end;margin:0 12px 8px;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:#fff;color:#17130f;font:700 16px -apple-system,system-ui,sans-serif}.xemto video,.xemto img{flex:1;min-height:0;width:100%;max-width:100%;max-height:none;margin:0;object-fit:contain;background:none;border-radius:0}
-
-/* ===== Khung chung: trời sao biển đêm, vàng ngân hạnh ===== */
-@media(min-width:761px){
- #dayApp{background:linear-gradient(180deg,#081026 0%,#0a1738 55%,#0d2148 100%);border-right:1px solid rgba(140,165,220,.22)}
- #dayApp::before{color:#f2c94c}
- #dayApp a{color:#cdd8f5}
- #dayApp a:hover{background:rgba(255,255,255,.08)}
- #dayApp a[aria-current]{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405;box-shadow:0 8px 20px rgba(217,154,38,.3)}
- #dayApp small{color:#8fa0c8}
- #dayApp a[aria-current] small{color:#4a3808}
-}
-@media(max-width:760px){
- #dayApp{background:rgba(8,15,36,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(140,165,220,.24)}
- #dayApp a{color:#93a5cc}
- #dayApp a[aria-current]{color:#ffe9b8;background:rgba(232,179,61,.16)}
-}
-.tamluu{background:rgba(4,8,22,.66)}
-.tamluu>div{background:#101e42;color:#eef2ff;border:1px solid rgba(140,165,220,.28);border-bottom:0}
-.tamluu p{color:#a8b4d4}
-.tamluu i{background:rgba(255,255,255,.12)}
-.tamluu i b{background:linear-gradient(90deg,#f2c94c,#dfa32e)}
-.tamluu button{background:rgba(255,255,255,.07);color:#eef2ff}
-.tamluu .luu{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405}
-.xemto{background:#04081a}
-.xemto button{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405;font-weight:800}
+.tamluu{position:fixed;inset:0;z-index:9998;background:rgba(23,20,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,system-ui,sans-serif}
+.tamluu>div{background:#fffdf7;color:#232038;width:100%;max-width:520px;border:1px solid #e0d5bd;border-radius:28px 28px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -24px 60px rgba(23,20,42,.3)}
+.tamluu h3{margin:0 0 5px;font:700 24px/1.25 Georgia,serif;color:#17142a}
+.tamluu p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#6d687c}
+.tamluu i{display:block;height:10px;border-radius:9px;background:#ece3d0;overflow:hidden;margin:6px 0 18px}
+.tamluu i b{display:block;height:100%;width:0;background:#c99312;transition:width .2s}
+.tamluu button{display:block;width:100%;min-height:54px;border-radius:999px;border:1px solid #cfc0a0;font:800 16px -apple-system,system-ui,sans-serif;margin-top:10px;background:#fff;color:#232038;cursor:pointer}
+.tamluu .luu{background:#17142a;border-color:#17142a;color:#f7ead0}
+.tamluu .luu[disabled]{opacity:.45}
+.xemto{position:fixed;inset:0;z-index:9999;background:#100e20;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 10px)}
+.xemto button{align-self:flex-end;margin:0 14px 10px;min-height:46px;padding:0 24px;border:1px solid rgba(232,185,62,.6);border-radius:999px;background:transparent;color:#f2cd72;font:800 15px -apple-system,system-ui,sans-serif;cursor:pointer}
+.xemto video,.xemto img{flex:1;min-height:0;width:100%;max-width:100%;max-height:none;margin:0;object-fit:contain;background:none;border-radius:0}
 </style>
 <nav id="dayApp" aria-label="Các phần mềm">
 <a href="/anime"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.1 6.9 19l1.2-5.7L3.8 9.4l5.8-.6z"/></svg><span>Anime</span><small>Du học, cổ tích</small></a>
