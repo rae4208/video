@@ -25,6 +25,31 @@
 .tamluu button{display:block;width:100%;min-height:54px;border-radius:14px;border:0;font:700 17px -apple-system,system-ui,sans-serif;margin-top:10px;background:#f1e8d8;color:#17130f}.tamluu .luu{background:#c8202c;color:#fff}.tamluu .luu[disabled]{opacity:.45}
 .xemto{position:fixed;inset:0;z-index:9999;background:#100d0c;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 8px)}
 .xemto button{align-self:flex-end;margin:0 12px 8px;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:#fff;color:#17130f;font:700 16px -apple-system,system-ui,sans-serif}.xemto video,.xemto img{flex:1;min-height:0;width:100%;max-width:100%;max-height:none;margin:0;object-fit:contain;background:none;border-radius:0}
+
+/* ===== Khung chung: trời sao biển đêm, vàng ngân hạnh ===== */
+@media(min-width:761px){
+ #dayApp{background:linear-gradient(180deg,#081026 0%,#0a1738 55%,#0d2148 100%);border-right:1px solid rgba(140,165,220,.22)}
+ #dayApp::before{color:#f2c94c}
+ #dayApp a{color:#cdd8f5}
+ #dayApp a:hover{background:rgba(255,255,255,.08)}
+ #dayApp a[aria-current]{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405;box-shadow:0 8px 20px rgba(217,154,38,.3)}
+ #dayApp small{color:#8fa0c8}
+ #dayApp a[aria-current] small{color:#4a3808}
+}
+@media(max-width:760px){
+ #dayApp{background:rgba(8,15,36,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(140,165,220,.24)}
+ #dayApp a{color:#93a5cc}
+ #dayApp a[aria-current]{color:#ffe9b8;background:rgba(232,179,61,.16)}
+}
+.tamluu{background:rgba(4,8,22,.66)}
+.tamluu>div{background:#101e42;color:#eef2ff;border:1px solid rgba(140,165,220,.28);border-bottom:0}
+.tamluu p{color:#a8b4d4}
+.tamluu i{background:rgba(255,255,255,.12)}
+.tamluu i b{background:linear-gradient(90deg,#f2c94c,#dfa32e)}
+.tamluu button{background:rgba(255,255,255,.07);color:#eef2ff}
+.tamluu .luu{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405}
+.xemto{background:#04081a}
+.xemto button{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405;font-weight:800}
 </style>
 <nav id="dayApp" aria-label="Các phần mềm">
 <a href="/anime"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.1 6.9 19l1.2-5.7L3.8 9.4l5.8-.6z"/></svg><span>Anime</span><small>Du học, cổ tích</small></a>

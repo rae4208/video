@@ -1,5 +1,5 @@
 <!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Phim Anime</title>
-<link rel=apple-touch-icon href=/apple-touch-icon.png><meta name=theme-color content="#17130f">
+<link rel=apple-touch-icon href=/apple-touch-icon.png><meta name=theme-color content="#0a1128">
 <style>
 @font-face{font-family:T;src:url(/kc/chu.ttf);font-weight:100 900;font-display:swap}
 :root{--den:#17130f;--giay:#f6eee0;--the:#fffaf1;--do:#c8202c;--vang:#ffd93b;--phu:#62584e;--vien:#e2d5c0}
@@ -45,6 +45,82 @@ canvas#c{width:auto;background:#17130f}#anhs{display:grid;grid-template-columns:
  section[data-b="1"]{grid-column:1;grid-row:1/4}#sec2{grid-column:2;grid-row:1/3}#seckho{grid-column:2;grid-row:3}section[data-b="3"]{grid-column:3;grid-row:1}section[data-b="4"]{grid-column:3;grid-row:2/4}#anhs{max-height:44vh;overflow:auto;align-content:start}#anhs:empty{display:none}#ytuong{height:76px}label{margin-bottom:9px}
  #kb{height:max(320px,calc(100vh - 330px))}canvas#c{max-height:44vh}.ds button{padding:10px 13px;margin-top:7px}}
 #tuve{border:1.5px solid var(--vien);background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px}#tuve b{font-size:15px}#tuve p{margin:2px 0 8px}#tuve li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--vien)}#tuve ul{list-style:none;margin:0;padding:0}#tuve img,#tuve .o{width:64px;height:64px;border-radius:10px;object-fit:cover;object-position:50% 35%;background:#efe3ce;padding:0;min-height:0;display:block}#tuve li b{display:block;line-height:1.3}#tuve .hang{margin-top:5px}#tuve .hang button{flex:0 1 auto;min-height:40px;border-color:var(--vien)}
+
+/* ===== Giao diện trời sao biển đêm, điểm vàng ngân hạnh (chồng lên CSS cũ, không đổi cấu trúc) ===== */
+:root{--den:#0d1730;--giay:#0a1128;--the:rgba(19,30,58,.94);--do:#e8b33d;--vang:#f2c94c;--phu:#a8b4d4;--vien:rgba(140,165,220,.24)}
+body{background:linear-gradient(180deg,#081026 0%,#0a1738 42%,#0d2148 78%,#0a2a44 100%) fixed;color:#eef2ff;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:
+  radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 28% 7%,#ffe9b8 50%,transparent 51%),
+  radial-gradient(1.8px 1.8px at 44% 22%,#fff 50%,transparent 51%),
+  radial-gradient(1.1px 1.1px at 61% 11%,#cfe0ff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 76% 26%,#fff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 88% 9%,#ffe9b8 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 6% 44%,#cfe0ff 50%,transparent 51%),
+  radial-gradient(1.1px 1.1px at 93% 42%,#fff 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 35% 38%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 55% 48%,#ffe9b8 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 70% 58%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 18% 66%,#cfe0ff 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 84% 72%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 47% 82%,#ffe9b8 50%,transparent 51%);
+ animation:saoNhay 5.5s ease-in-out infinite alternate}
+@keyframes saoNhay{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+main,#dau{position:relative;z-index:1}
+#dau{background:rgba(8,15,36,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--vien);color:var(--vang)}
+#dau a{color:#a8b4d4}
+section{background:var(--the);border:1px solid var(--vien);border-radius:20px;box-shadow:0 18px 44px rgba(2,6,20,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+h2{color:#f5f8ff;letter-spacing:.01em}
+@media(min-width:761px){section[data-b="1"]>h2::before,#sec2>h2::before,section[data-b="3"]>h2::before{background:linear-gradient(145deg,#f2c94c,#d99a26);color:#1a1405}}
+input,select,textarea{background:#0e1936;border-color:var(--vien);color:#eef2ff}
+input::placeholder,textarea::placeholder{color:#7183ad}
+select{background:#0e1936 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a8b4d4' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center}
+input:focus,select:focus,textarea:focus{border-color:var(--vang);outline:none;box-shadow:0 0 0 3px rgba(242,201,76,.22)}
+:focus-visible{outline:3px solid var(--vang);outline-offset:1px}
+button,.nut{border-color:var(--vien);background:rgba(255,255,255,.055);color:#eef2ff;border-radius:14px;transition:background .15s,border-color .15s,transform .1s}
+button:hover:not(:disabled),.nut:hover{background:rgba(255,255,255,.11);filter:none}
+button:active:not(:disabled){transform:translateY(1px)}
+.chinh{background:linear-gradient(145deg,#f2c94c,#dfa32e);border-color:#c98f1d;color:#1a1405;box-shadow:0 8px 22px rgba(217,154,38,.28)}
+.chinh:hover:not(:disabled){background:linear-gradient(145deg,#ffd35c,#e8b33d)}
+.toi{background:#16264e;color:var(--vang);border-color:rgba(242,201,76,.45)}
+.ds .chinh small{color:#4a3808}
+.mo3 .nut{border-color:var(--vien);color:#cdd8f5}
+.loai button{border-color:var(--vien);background:rgba(255,255,255,.04)}
+.loai button[aria-pressed=true]{background:rgba(232,179,61,.16);color:#ffe9b8;border-color:var(--vang);box-shadow:inset 0 0 0 1px var(--vang)}
+.loai button[aria-pressed=true] small{color:#d8c491}
+#mayve{border-color:rgba(242,201,76,.65);background-color:rgba(232,179,61,.1);font-weight:800;color:#ffe9b8}
+#bao button{background:rgba(232,179,61,.14);color:#ffe9b8}
+#thieu{background:#a11f2e}
+#tuve{background:#101e42;border-color:var(--vien)}
+#tuve .o{background:#0e1936}
+#khungxem{background:#060d22;border:1px solid var(--vien)}
+canvas#c{background:#0d1730}
+#anhs button{background:#0e1936}
+#anhs button[aria-pressed=true]{border-color:var(--vang)}
+.chon{background:rgba(255,255,255,.07)}
+.chon button[aria-pressed=true]{background:#1d2f5c;color:#ffe9b8;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vai button,.canh button{border-color:var(--vien)}
+.canh img{background:#0e1936}
+.the button{border-color:var(--vien)}
+#viec{background:linear-gradient(145deg,#16264e,#0e1936);border:1px solid rgba(242,201,76,.4);color:#eef2ff}
+#viec i{background:rgba(255,255,255,.12)}
+.phim .bia{background:#0e1936}
+.baichu{background:#0e1936;border-color:var(--vien)}
+#login{background:linear-gradient(180deg,#081026,#0d2148)}
+#login form{background:var(--the);border:1px solid var(--vien);box-shadow:0 24px 60px rgba(0,0,0,.55);color:#eef2ff}
+#nhac_{background:#16264e;border:1px solid rgba(242,201,76,.5);color:#ffe9b8;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+@media(max-width:760px){
+ #buoc button{color:#93a5cc}
+ #buoc button b{background:rgba(255,255,255,.1);color:#cdd8f5}
+ #buoc button[aria-current]{color:#ffe9b8;background:rgba(232,179,61,.13)}
+ #buoc button[aria-current] b{background:linear-gradient(145deg,#f2c94c,#dfa32e);color:#1a1405}
+ #buoc button.xong b{background:#2f9d63;color:#fff}
+ section{border-radius:18px}
+ .hai{grid-template-columns:1fr 1fr}
+}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a3d6e;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 </style>
 <div id=login hidden><form id=lf><h2>Phim Anime</h2><p>Nhập mật khẩu, giống các trang khác.</p><input id=pw type=password autocomplete=current-password aria-label="Mật khẩu"><button class="chinh rong to" style="margin-top:12px">Vào</button><p class=loi id=pwE></p></form></div>
 <header id=dau><div><span>PHIM ANIME</span></div>
@@ -64,7 +140,7 @@ canvas#c{width:auto;background:#17130f}#anhs{display:grid;grid-template-columns:
 <section data-b=3><h2>Xem thử rồi dựng phim</h2><p>Bấm nút dưới để máy vẽ mỗi góc quay một hình. Hình đứng yên, chưa có tiếng.</p>
 <button class="toi rong to" id=vethu>Vẽ thử các cảnh</button><p id=thuloi role=status hidden style="margin:10px 0 0;font-weight:600"></p>
 <div id=anhs></div><div id=khungxem hidden></div>
-<div class=hai style="margin-top:12px"><label>Giọng kể<select id=giongke><option value="">Máy tự chọn</option></select></label><label>Nhạc nền<select id=nhac><option value="">Theo kịch bản</option><option value=tram_lang>Trầm lắng</option><option value=nhe_nhang>Nhẹ nhàng</option><option value=tuoi_sang>Tươi sáng</option><option value=tat>Không nhạc</option></select></label></div>
+<div class=hai style="margin-top:12px"><label>Máy vẽ<select id=mayve><option value="codien">Cổ điển 2.5D</option><option value="three">Three.js 3D</option></select></label><label>Giọng kể<select id=giongke><option value="">Máy tự chọn</option></select></label><label>Nhạc nền<select id=nhac><option value="">Theo kịch bản</option><option value=tram_lang>Trầm lắng</option><option value=nhe_nhang>Nhẹ nhàng</option><option value=tuoi_sang>Tươi sáng</option><option value=tat>Không nhạc</option></select></label></div>
 <button class="chinh rong to" id=go disabled>Dựng phim</button><p style="margin:10px 0 0">Khung dọc cho TikTok, Facebook, YouTube Shorts.</p></section>
 <section data-b=4><h2>Phim của bạn</h2><p class=maytinh>Phim dựng trên máy chủ, tắt trang vẫn chạy tiếp.</p><div id=viec hidden><b id=viect></b><span id=viecs></span><i></i></div><div id=ds><p>Đang tải…</p></div></section>
 </div></main><div id=nhac_ role=status></div>
@@ -155,7 +231,7 @@ const datChe=k=>{che=GOI[k]?k:'ke';for(const x of $('loai').children)x.setAttrib
 for(const g of['Hải Đăng','Quốc Tuấn','Minh Đức','Thiện Minh','Thanh Bình','Xuân Vĩnh','Phạm Tuyên','Thiền Tâm Đức','Trúc Ly','Ngọc Huyền','Ngọc Linh','Mai Anh','Quỳnh Anh','Đoan Trang'])$('giongke').add(new Option(g,g))
 // ---- kịch bản
 let kbo=null,hen=0,vong=0;const ph=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),tuy=()=>({kieu:che,giongKe:$('giongke').value||null})
-const luu=()=>nho('amweb',JSON.stringify({kb:$('kb').value,y:$('ytuong').value,dai:$('dai').value,che,nhac:$('nhac').value,g:$('giongke').value}))
+const luu=()=>nho('amweb',JSON.stringify({kb:$('kb').value,y:$('ytuong').value,dai:$('dai').value,che,nhac:$('nhac').value,g:$('giongke').value,may:$('mayve').value}))
 function doclai(){luu();vong++;$('anhs').replaceChildren();$('khungxem').hidden=true;$('vethu').textContent='Vẽ thử các cảnh';const s=$('kb').value;kbo=null;$('bao').replaceChildren();$('suabao').hidden=true;$('go').disabled=true;if(!s.trim()){$('dem').textContent='Chưa có kịch bản';return}
  let k;try{k=docKB(s,tuy());if(!k.loi.length){$('dem').textContent='Chưa thấy câu nào để đọc';return}dungKB(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/(k.kieu==='ke'?4.6:4.2))));ENV_=[.5]}catch(e){$('dem').textContent='Máy bị kẹt ở kịch bản này. Hãy gửi kịch bản cho Claude để sửa.';return}
  if(k.thieu.length)k.bao=k.bao.filter(b=>!/chưa có (cảnh|đồ|hình)/i.test(b));
@@ -179,7 +255,7 @@ function hienVe(){const k=kbo,D=$('tuve');clearTimeout(hentv);if(!k||!(k.thieu.l
   const M=chua.filter(x=>!daHoi.has(kh(x)));if(M.length)hentv=setTimeout(()=>tuVe(M),2500)}}
 function anhCua(x){if(YEU)return anhMC[x.id]||null;if(x.loai==='nguoi')return anhVai(x.id).toDataURL('image/jpeg',.85);if(x.loai==='do'){const c=anhVat(x.id,256);return c.toDataURL('image/png')}xemCanh(x.id,undefined,1,0);const n=document.createElement('canvas');n.width=432;n.height=768;n.getContext('2d').drawImage(C,0,0,432,768);return n.toDataURL('image/jpeg',.85)}
 async function tuVe(L){if(dangtuve||!L.length)return;L=L.slice(0,6);dangtuve=1;lyVe='';L.forEach(x=>daHoi.add(kh(x)));const tt=tomTat();doclai();let hong=[];try{const H=[...L];await Promise.all([0,1].map(async()=>{for(let x;x=H.shift();){let b=null;try{const d=await api('/api/am/ve',{lenh:lenhVe([x],tt)});b=nhanVe(d.ve,x)}catch(e){}if(!b){b=veMau(x);hong.push(x.ten)}{boVe(x);themVe(b);clearTimeout(hen);doclai()}}}))}finally{dangtuve=0;if(hong.length)lyVe='AI đang bận, máy dùng mẫu chung cho: '+hong.join(', ')+'. Bấm Vẽ lại để thử lần nữa.';doclai()}}
-$('kb').oninput=()=>{clearTimeout(hen);hen=setTimeout(doclai,600)};for(const i of['ytuong','dai','nhac'])$(i).oninput=luu;$('giongke').oninput=()=>{luu();doclai()}
+$('kb').oninput=()=>{clearTimeout(hen);hen=setTimeout(doclai,600)};for(const i of['ytuong','dai','nhac','mayve'])$(i).oninput=luu;$('giongke').oninput=()=>{luu();doclai()}
 $('mau').onclick=async()=>{if($('kb').value.trim()&&!confirm('Thay kịch bản đang có bằng kịch bản mẫu?'))return;$('kb').value=await layMau(che);doclai()}
 $('dan').onclick=async()=>{try{const s=await navigator.clipboard.readText();$('kb').value=($('kb').value.trimEnd()+'\n\n'+s).trimStart();doclai()}catch{noi('Máy không cho dán tự động. Bấm giữ trong ô rồi chọn Dán')}}
 $('xoa').onclick=()=>{if(confirm('Xóa hết kịch bản trong ô?')){$('kb').value='';doclai()}};$('sang3').onclick=()=>sang(3)
@@ -203,12 +279,12 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',el=(t,c,
 function viec(t,s){$('viec').hidden=!t;$('viect').textContent=t||'';$('viecs').textContent=s||''}
 async function theo(id){clearTimeout(hentt);dangdung=true;$('go').disabled=true;$('go').textContent='Đang dựng một phim';try{const s=await api('/api/am/trangthai/'+id);if(s.state==='xong'||s.state==='loi'){nho('amjob',null);dangdung=false;$('go').disabled=!kbo;$('go').textContent='Dựng phim';viec();if(s.state==='xong'){noi('Phim đã xong');dsphim()}else{viec('Phim chưa dựng được',s.error);$('viec').querySelector('i').hidden=true}return}
  const p=s.since?Math.max(0,Math.round((Date.now()-Date.parse(s.since))/60000)):0;$('viec').querySelector('i').hidden=false;viec(s.state==='cho'?'Đang chờ máy dựng':`Đang dựng phim, đã ${p} phút`,'Bạn có thể tắt trang, lát mở lại vẫn thấy.')}catch(e){viec('Đang dựng phim','Mạng chập chờn, sẽ thử lại.')}hentt=setTimeout(()=>theo(id),9000)}
-$('go').onclick=async()=>{if(!kbo)return;if(kbo.thieu.length&&!confirm('Còn '+kbo.thieu.length+' thứ máy chưa vẽ xong ('+kbo.thieu.map(x=>x.ten).join(', ')+'). Vẫn dựng phim với cảnh gần giống?'))return;if(kbo.bao.length&&!confirm(`Còn ${kbo.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/am/tao',{script:$('kb').value,che,nhac:$('nhac').value,giong_ke:$('giongke').value});nho('amjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
+$('go').onclick=async()=>{if(!kbo)return;if(kbo.thieu.length&&!confirm('Còn '+kbo.thieu.length+' thứ máy chưa vẽ xong ('+kbo.thieu.map(x=>x.ten).join(', ')+'). Vẫn dựng phim với cảnh gần giống?'))return;if(kbo.bao.length&&!confirm(`Còn ${kbo.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/am/tao',{script:$('kb').value,che,nhac:$('nhac').value,giong_ke:$('giongke').value,may:$('mayve').value});nho('amjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
 async function dsphim(){try{if(!window.dsUrl)await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));const{items,an}=await api(window.dsUrl('/api/am/ds')),D=$('ds');DS=items.map(i=>i.title);window.nutCu(D,an,dsphim);D.replaceChildren();if(!items.length)D.innerHTML='<p>Chưa có phim nào trong 2 ngày gần đây. Dựng phim ở bước 3, phim xong sẽ nằm ở đây.</p>'
  for(const i of items){const r=el('div','phim'),g='/am/v/'+i.id,b=el('button','bia');b.setAttribute('aria-label','Xem '+i.title);const m=new Image();m.loading='lazy';m.alt='';m.src=g+'/bia';b.append(m);b.insertAdjacentHTML('beforeend',PLAY);b.onclick=()=>xemTo(g)
  const t=el('div');t.append(el('h4','',i.title),el('small','',ph(i.seconds)+(i.at?' · '+new Date(i.at).toLocaleDateString('vi-VN'):'')));const h=el('div','hang'),a=el('a','nut chinh','Lưu vào máy');a.href=g+'/tai';h.append(a);t.append(h);const mt=i.cau_mat_tieng||[],bao=x=>{const q=el('p','',x);q.style.cssText='color:#b3131f;font-weight:600;margin:8px 0 0';t.append(q)};if(mt.length)bao('Câu bị mất tiếng, cần dựng lại: '+mt.join(' / '));if(i.chua_kiem_giong)bao('Máy chưa kiểm tra được giọng đọc. Hãy nghe lại cả phim trước khi đăng.')
  const d=el('details');d.append(el('summary','','Thêm'));if(i.bai){const q=el('div','baichu',i.bai),c=el('button','nho','Chép bài đăng');c.onclick=()=>chep(i.bai,c);d.append(q,c)}const cr=(i.doc_chua_ro||[]).filter(x=>!mt.includes(x));if(cr.length)d.append(el('p','','Nên nghe lại: '+cr.join(' / ')));const h2=el('div','hang'),N=(n,f)=>{const x=el('button','',n);x.onclick=f;h2.append(x)}
  N('Lưu ảnh bìa',()=>luuVeMay(g+'/bia'));N('Mở kịch bản',()=>{if(!$('kb').value.trim()||confirm('Thay kịch bản đang có?')){$('kb').value=i.script;doclai();sang(2)}});N('Xóa phim',async()=>{if(confirm('Xóa phim '+i.title+'? Không lấy lại được.')){await api('/api/am/xoa',{id:i.id});dsphim()}});d.append(h2);t.append(d);r.append(b,t);D.append(r)}}catch(e){$('ds').textContent=e.message}}
-;(async()=>{let s={},c=null;try{s=JSON.parse(nho('amweb')||'{}');c=JSON.parse(nho('amchuyen')||'null')}catch{}for(const[i,k]of[['ytuong','y'],['dai','dai'],['nhac','nhac'],['giongke','g']])if(s[k])$(i).value=s[k];if(!$('dai').value)$('dai').value=1;if(c){nho('amchuyen',null);s.kb=c.kb;s.che=c.che||'ke'}$('kb').value=s.kb||await layMau(s.che||'ke');datChe(s.che||'ke');dsphim();const j=nho('amjob');if(j)theo(j)})().catch(e=>noi(e.message))
+;(async()=>{let s={},c=null;try{s=JSON.parse(nho('amweb')||'{}');c=JSON.parse(nho('amchuyen')||'null')}catch{}for(const[i,k]of[['ytuong','y'],['dai','dai'],['nhac','nhac'],['giongke','g'],['mayve','may']])if(s[k])$(i).value=s[k];if(!$('dai').value)$('dai').value=1;if(c){nho('amchuyen',null);s.kb=c.kb;s.che=c.che||'ke'}$('kb').value=s.kb||await layMau(s.che||'ke');datChe(s.che||'ke');dsphim();const j=nho('amjob');if(j)theo(j)})().catch(e=>noi(e.message))
 })()
 </script></html>
