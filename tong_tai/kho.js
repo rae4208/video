@@ -34,6 +34,36 @@ const KHO = [
     ['y_ta', 'Y tá', { nu: 1, ao: '#cfe8f2', quan: '#cfe8f2', toc: 'bob', mau: '#3b2a24', do: 'nut', muyta: 1, giay: '#fff' }, 'ngo'],
     ['me_que', 'Mẹ quê', { ...AI.me }, 'cuoi'],
   ]],
+  ['TỔNG TÀI · DRAMA', [
+    ['tong_tai_lanh', 'Tổng tài lạnh lùng', { ao: '#10141f', quan: '#0c0f16', toc: 'nguoc', mau: '#100d0b', do: 'vest', cavat: '#23283a', khanTui: '#dfe6ee', dongho: 1, vaiRong: 1.1 }, 'lanh'],
+    ['tong_tai_ba_dao', 'Tổng tài bá đạo', { ao: '#4a1020', quan: '#1c1016', toc: 'vuot', mau: '#17120f', do: 'vest', cavat: '#17171c', khanTui: '#e8c877', dongho: 1, vaiRong: 1.14, camDo: 'ly_ruou' }, 'gian'],
+    ['tong_tai_tre', 'Tổng tài trẻ', { ao: '#27436e', quan: '#1c2b44', toc: 'roi', mau: '#3a2418', do: 'vestmo', so: '#ffffff', dongho: 1, giay: '#6b3d22' }, 'cuoi'],
+    ['chu_tich_gia', 'Chủ tịch già', { da: '#f6dfc6', ao: '#2e3a34', quan: '#1f2925', toc: 'nguoc', mau: '#b8b2a8', do: 'vest', cavat: '#6b1d25', ria: '#d8d3cb', gay: 1, dongho: 1 }, 'gian'],
+    ['thieu_gia_hien', 'Thiếu gia hiền lành', { ao: '#e8dfc9', quan: '#cbbfa3', toc: 'nam', mau: '#4a2c1c', do: 'vestmo', so: '#ffffff', camDo: 'hop_qua', giay: '#8a5a3a' }, 'cuoi'],
+    ['chang_re_o_re', 'Chàng rể ở rể', { ao: '#b8c4cc', quan: '#5c646e', toc: 'nam', mau: '#2a2320', do: 'tapde', td: '#7a9e8c', camDo: 'khay_cafe', giay: '#4a3a30' }, 'thuong'],
+    ['ve_si_truong', 'Vệ sĩ trưởng', { ao: '#23232e', quan: '#17171c', toc: 'cua', do: 'vest', cavat: '#7a1622', kinhden: 1, tai: 1, dongho: 1, vaiRong: 1.28, to: 1.18, camDo: 'dien_thoai' }, 'lanh'],
+    ['thu_ky_truong', 'Thư ký trưởng', { nu: 1, son: '#b3162a', ao: '#f7f3ec', vay: '#7a1622', vayOm: 1, toc: 'bob', mau: '#241612', do: 'somivay', kinh: 1, the: 1, khuyen: '#e9c25a', camDo: 'ho_so', got: 1, giay: '#17171c' }, 'lanh'],
+    ['nu_tong_tai_quyen', 'Nữ tổng tài quyền lực', { nu: 1, son: '#8a1030', ao: '#17171c', quan: '#101014', toc: 'bob', mau: '#100d0b', do: 'vestmo', so: '#a81224', khuyen: '#e9c25a', dongho: 1, camDo: 'cap', got: 1, giay: '#0c0c10' }, 'lanh'],
+    ['thien_kim', 'Thiên kim tiểu thư', { nu: 1, son: '#e0607a', ao: '#f6c9d4', vay: '#f9dce4', toc: 'xoan', mau: '#4a2c1c', do: 'dam', tay0: 1, xoe: 1, ngoc: 1, khuyen: '#fff', camDo: 'tui_xach', got: 1, giay: '#e8a9bc' }, 'vua'],
+    ['hon_the_kieu', 'Hôn thê kiêu kỳ', { nu: 1, son: '#b3162a', ao: '#c9a24a', vay: '#dec09a', toc: 'bui', mau: '#241612', do: 'dam', tay0: 1, ngoc: 1, tramVang: 1, khuyen: '#e9c25a', camDo: 'ly_ruou', got: 1, giay: '#8a6a1f' }, 'vua'],
+    ['tra_xanh_gia_ngay', 'Trà xanh giả ngây', { nu: 1, son: '#f08aa0', ao: '#ffffff', vay: '#f9e8ec', toc: 'haibim', mau: '#5c3a26', do: 'dam', xoe: 1, no: '#f6c9d4', tramNgoc: 1, camDo: 'hoa', giay: '#f7e8ec' }, 'khoc'],
+    ['bach_nguyet_quang', 'Bạch nguyệt quang', { nu: 1, son: '#d98a9a', da: '#fff3e8', ao: '#f4f7ff', vay: '#eef3fb', toc: 'dai', mau: '#2a1c14', do: 'dam', tay0: 1, ngoc: 1, khuyen: '#dfe6ee', camDo: 'hoa', got: 1, giay: '#dfe6ee' }, 'cuoi'],
+    ['nu_chinh_ngheo_kho', 'Nữ chính nghèo khổ', { nu: 1, da: '#f3d8ba', ao: '#c9b8a3', quan: '#5c646e', toc: 'duoi', mau: '#2a1c14', do: 'nut', camDo: 'gio', giay: '#6b5a4a' }, 'thuong'],
+    ['nu_lot_xac_sang', 'Nữ chính lột xác sang chảnh', { nu: 1, son: '#a3122a', ao: '#17171c', vay: '#17171c', toc: 'xoan', mau: '#100d0b', do: 'dam', tay0: 1, ngoc: 1, khuyen: '#e9c25a', vongtay: '#e9c25a', camDo: 'tui_xach', got: 1, giay: '#0c0c10' }, 'vua'],
+    ['me_chong_kho', 'Mẹ chồng khó tính', { nu: 1, son: '#8a1030', da: '#fbe9d6', ao: '#5c1420', vay: '#5c1420', toc: 'bui', mau: '#4a3a42', do: 'long', ngoc: 1, tramVang: 1, khuyen: '#e9c25a', camDo: 'quat', got: 1, giay: '#2a0d14' }, 'gian'],
+    ['me_chong_hien', 'Mẹ chồng hiền hậu', { nu: 1, son: '#c96a7a', da: '#fbe9d6', ao: '#bfe0d2', vay: '#bfe0d2', toc: 'bui', mau: '#6b5a52', do: 'hoa', ngoc: 1, camDo: 'khay_banh', giay: '#6b5a4a' }, 'cuoi'],
+    ['ba_noi_quyen', 'Bà nội quyền lực', { nu: 1, son: '#a3122a', da: '#fbe9d6', ao: '#14524e', vay: '#14524e', toc: 'bui', mau: '#d8d3cb', do: 'long', ngoc: 1, tramVang: 1, khuyen: '#e9c25a', camDo: 'quat', got: 1, giay: '#0f2e2c' }, 'lanh'],
+    ['ong_noi', 'Ông nội', { da: '#f6dfc6', ao: '#6b4a2f', quan: '#3f352c', toc: 'hoi', do: 'tau', rau: 1, gay: 1 }, 'cuoi'],
+    ['em_chong', 'Em chồng', { be: .9, nu: 1, son: '#e0607a', ao: '#bfe8d8', vay: '#dff5ea', toc: 'haibim', mau: '#2a1c14', do: 'dam', xoe: 1, no: '#fff', camDo: 'dien_thoai', giay: '#f4f4f0' }, 'vua'],
+    ['chi_chong', 'Chị chồng', { nu: 1, son: '#b3162a', ao: '#26365a', vay: '#26365a', toc: 'bob', mau: '#1d1512', do: 'dam', ngoc: 1, khuyen: '#dfe6ee', camDo: 'tui_xach', got: 1, giay: '#17171c' }, 'gian'],
+    ['ban_than_nu_chinh', 'Bạn thân nữ chính', { nu: 1, son: '#e0607a', ao: '#f2c14e', quan: '#4f6fa3', toc: 'duoi', mau: '#4a2c1c', do: 'hoodie', camDo: 'khay_cafe', giay: '#f4f4f0' }, 'cuoi'],
+    ['ban_than_tong_tai', 'Bạn thân tổng tài', { ao: '#cbbfa3', quan: '#8a7a63', toc: 'roi', mau: '#2a1c14', do: 'vestmo', so: '#ffffff', dongho: 1, camDo: 'ly_ruou', giay: '#6b3d22' }, 'cuoi'],
+    ['doi_thu_thuong_truong', 'Đối thủ thương trường', { ao: '#4a3a52', quan: '#2e2438', toc: 'nguoc', mau: '#241612', do: 'vest', cavat: '#7a3a8c', khanTui: '#f0c0e0', dongho: 1, vaiRong: 1.1, camDo: 'cap' }, 'lanh'],
+    ['luat_su_gia_toc', 'Luật sư gia tộc', { da: '#f6dfc6', ao: '#2b2b33', quan: '#1c1c22', toc: 'nguoc', mau: '#8d8780', do: 'vest', cavat: '#5d6878', kinh: 1, ria: '#b8b2a8', camDo: 'cap' }, 'lanh'],
+    ['chu_re', 'Chú rể', { ao: '#f7f3ec', quan: '#23232e', toc: 'nguoc', mau: '#17120f', do: 'vest', cavat: '#a81224', khanTui: '#f6c9d4', hoaCai: 1, dongho: 1, camDo: 'hoa', giay: '#17171c' }, 'cuoi'],
+    ['phu_dau', 'Phù dâu', { nu: 1, son: '#d98a9a', ao: '#c9b8e8', vay: '#ddd2f2', toc: 'dai', mau: '#3a2418', do: 'dam', tay0: 1, xoe: 1, ngoc: 1, camDo: 'hoa', got: 1, giay: '#b8a8d8' }, 'cuoi'],
+    ['nguoi_yeu_cu', 'Người yêu cũ', { nu: 1, son: '#a3122a', ao: '#14524e', vay: '#14524e', toc: 'xoan', mau: '#241612', do: 'dam', tay0: 1, ngoc: 1, khuyen: '#e9c25a', camDo: 'ly_ruou', got: 1, giay: '#0f2e2c' }, 'vua'],
+  ]],
   ['HIỆN ĐẠI · ĐỜI THƯỜNG', [
     ['chi_ke_toan', 'Chị kế toán', { nu: 1, son: '#c24a5e', ao: '#e8eef7', vay: '#2e3a52', vayOm: 1, toc: 'bui', mau: '#2a1c14', do: 'somivay', kinh: 1, the: 1, camDo: 'may_tinh', got: 1, giay: '#23232e' }, 'n'],
     ['anh_ke_toan', 'Anh kế toán', { ao: '#33415e', quan: '#23283a', toc: 'nguoc', mau: '#211a18', do: 'vestmo', so: '#e8eef7', kinh: 1, the: 1, camDo: 'may_tinh', giay: '#17171c' }, 'n'],
@@ -248,6 +278,7 @@ function aoThem(g, c, bung) { // chạy khi đã cắt theo thân
   if (c.thuocDay) { duong(g, 'M-30 -226L6 -132L42 -226', 0, 13, '#f2c14e'); duong(g, 'M-30 -226L6 -132L42 -226', 0, 13, 'rgba(0,0,0,0)'); for (let i = 0; i < 7; i++) { const tx = -24 + i * 10, ty = -208 + i * 12; duong(g, `M${tx} ${ty}l8 3`, 0, 2.5, '#7a5a10'); } }
   if (c.keAo) [-196, -164, -132, -100].forEach(y => duong(g, `M-80 ${y}h172v9h-172z`, c.keAo));
   if (c.vetDau) { g.globalAlpha = .45; elip(g, -30, -150, 17, 10, '#2a2a2a', 0, .4); elip(g, 36, -112, 12, 8, '#2a2a2a', 0, -.3); g.globalAlpha = 1; }
+  if (c.hoaCai) { elip(g, -38, -176, 9, 9, '#e0607a', 3.5); elip(g, -38, -176, 4, 4, '#fff'); duong(g, 'M-38 -168L-34 -152', 0, 4, '#5fa75a'); }
   if (c.ngoc) { for (let i = 0; i < 9; i++) { const nx = -30 + i * 9, ny = -206 + Math.sin(i / 8 * Math.PI) * 25; elip(g, nx, ny, 6, 6, grad(g, nx - 6, ny - 6, nx + 6, ny + 6, '#fdf6ec', .1, .22), 2.8); elip(g, nx - 2, ny - 2, 1.8, 1.8, '#fff'); }
     elip(g, 6, -176, 7, 9, '#bfe0f5', 3.5); elip(g, 3.5, -180, 2.2, 3, '#fff'); }
 }
@@ -278,6 +309,13 @@ function veDoCam(g, loai) {
   if (loai === 'duong') { g.save(); g.rotate(.45); duong(g, 'M-9 22L-7 -88L9 -88L11 22Z', '#2a2a32', 5); duong(g, 'M-9 -88h18', 0, 8, '#f2c14e'); g.restore(); }
   if (loai === 'binh_cuu_hoa') { hop(-30, -66, 60, 82, '#d3222f', 14); duong(g, 'M-8 -66L-8 -84L22 -84', 0, 8, '#2a2a32'); duong(g, 'M22 -84L44 -70', 0, 9, '#2a2a32'); hop(-20, -44, 40, 34, '#fdfbf6', 3); g.fillStyle = '#d3222f'; g.fillRect(-4, -38, 8, 22); g.fillRect(-11, -31, 22, 8); }
   if (loai === 'micro') { g.save(); g.rotate(.3); duong(g, 'M-8 22L-6 -34L10 -34L12 22Z', '#2a2a32', 5); elip(g, 2, -62, 27, 34, '#3a3f52', 6); [-80, -66, -52].forEach(y => co(g, -18, y, 2, y + 7, 22, y, 3.5, '#8fa3b8')); duong(g, 'M-16 -36h40v14h-40z', '#e0607a', 4); g.restore(); }
+  if (loai === 'ly_ruou') { duong(g, 'M-30 -96C-30 -58 -12 -44 2 -44C16 -44 34 -58 34 -96Z', 'rgba(190,220,240,.45)', 6); duong(g, 'M-27 -78C-10 -70 14 -70 31 -78C28 -58 16 -48 2 -48C-12 -48 -24 -58 -27 -78Z', '#7a1622', 3); co(g, -18, -90, -16, -66, -8, -52, 4, 'rgba(255,255,255,.8)'); duong(g, 'M2 -44L2 -8', 0, 6); duong(g, 'M-24 -6Q2 -14 28 -6', 0, 6); }
+  if (loai === 'hop_qua') { hop(-46, -62, 92, 68, '#c65b6b'); hop(-52, -78, 104, 22, '#a81224'); duong(g, 'M0 -78v84M-52 -67h104', 0, 8, '#f2c14e'); duong(g, 'M0 -78C-34 -108 -52 -84 -30 -76C-14 -70 -2 -76 0 -78C2 -76 14 -70 30 -76C52 -84 34 -108 0 -78Z', '#f2c14e', 5); }
+  if (loai === 'dien_thoai') { g.save(); g.rotate(-.14); hop(-27, -92, 54, 100, '#17171c', 10); hop(-20, -82, 40, 72, '#bfe8f5', 5); duong(g, 'M-12 -64h24M-12 -48h18M-12 -32h24', 0, 4, '#5d9ec4'); elip(g, 0, -2, 4, 4, '#8fa3b8'); g.restore(); }
+  if (loai === 'tui_xach') { duong(g, 'M-34 -66C-34 -104 34 -104 34 -66', 0, 9, '#8a6a1f'); hop(-56, -68, 112, 78, '#2b2118', 12); duong(g, 'M-56 -40h112', 0, 5, '#e9c25a'); hop(-15, -50, 30, 20, '#e9c25a', 4); co(g, -40, -58, -20, -52, 20, -52, 4, 'rgba(255,255,255,.35)'); }
+  if (loai === 'hoa') { duong(g, 'M0 8L-30 -52M0 8L0 -62M0 8L30 -52M0 8L-16 -58M0 8L16 -58', 0, 6, '#5fa75a'); duong(g, 'M-26 -34L26 -34L12 10L-12 10Z', '#f9e8ec', 5); duong(g, 'M-14 -16h28', 0, 7, '#e0607a');
+    [[-36,-66,'#e0607a'],[0,-82,'#d3222f'],[36,-66,'#f6c9d4'],[-18,-58,'#fff'],[18,-58,'#f2a9c4']].forEach(([x,y,f])=>{ for(let i=0;i<5;i++) elip(g,x+Math.cos(i*1.257)*11,y+Math.sin(i*1.257)*11,9,9,f,3.5); elip(g,x,y,6,6,'#ffd93b',3); }); }
+  if (loai === 'quat') { g.save(); g.rotate(.35); duong(g, 'M0 12L-72 -72A96 96 0 0 1 72 -72Z', '#f2e6cf', 6); [-52,-26,0,26,52].forEach(x=>duong(g,`M0 8L${x} ${-Math.sqrt(9216-x*x)+8}`,0,4,'#c9a24a')); duong(g, 'M-62 -52A82 82 0 0 1 62 -52', 0, 7, '#a81224'); elip(g, 0, -62, 15, 15, '#e0607a', 4); elip(g, 0, 10, 9, 9, '#8a6a1f', 4); g.restore(); }
   if (loai === 'em_be') { duong(g, 'M-58 -18C-58 -62 -20 -84 8 -80C44 -76 62 -44 54 -8C46 22 -44 24 -58 -18Z', '#bfe0f5', 6);
     co(g, -50, -34, 0, -14, 50, -34, 5, '#7ab8d8'); co(g, -46, -6, 0, 12, 46, -6, 5, '#7ab8d8');
     elip(g, -16, -72, 34, 32, '#fdeeda', 6); co(g, -30, -76, -22, -68, -12, -76, 4.5); co(g, 2, -76, 10, -68, 18, -76, 4.5);

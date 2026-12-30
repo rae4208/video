@@ -181,6 +181,258 @@
    "goi": "VAI: <tên> = mẹ quê"
   },
   {
+   "ma": "tong_tai_lanh",
+   "ten": "Tổng tài lạnh lùng",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "tong_tai_lanh.jpg",
+   "goi": "VAI: <tên> = tổng tài lạnh lùng"
+  },
+  {
+   "ma": "tong_tai_ba_dao",
+   "ten": "Tổng tài bá đạo",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "tong_tai_ba_dao.jpg",
+   "goi": "VAI: <tên> = tổng tài bá đạo"
+  },
+  {
+   "ma": "tong_tai_tre",
+   "ten": "Tổng tài trẻ",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "tong_tai_tre.jpg",
+   "goi": "VAI: <tên> = tổng tài trẻ"
+  },
+  {
+   "ma": "chu_tich_gia",
+   "ten": "Chủ tịch già",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "chu_tich_gia.jpg",
+   "goi": "VAI: <tên> = chủ tịch già"
+  },
+  {
+   "ma": "thieu_gia_hien",
+   "ten": "Thiếu gia hiền lành",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "thieu_gia_hien.jpg",
+   "goi": "VAI: <tên> = thiếu gia hiền lành"
+  },
+  {
+   "ma": "chang_re_o_re",
+   "ten": "Chàng rể ở rể",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "chang_re_o_re.jpg",
+   "goi": "VAI: <tên> = chàng rể ở rể"
+  },
+  {
+   "ma": "ve_si_truong",
+   "ten": "Vệ sĩ trưởng",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "ve_si_truong.jpg",
+   "goi": "VAI: <tên> = vệ sĩ trưởng"
+  },
+  {
+   "ma": "thu_ky_truong",
+   "ten": "Thư ký trưởng",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "thu_ky_truong.jpg",
+   "goi": "VAI: <tên> = thư ký trưởng"
+  },
+  {
+   "ma": "nu_tong_tai_quyen",
+   "ten": "Nữ tổng tài quyền lực",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "nu_tong_tai_quyen.jpg",
+   "goi": "VAI: <tên> = nữ tổng tài quyền lực"
+  },
+  {
+   "ma": "thien_kim",
+   "ten": "Thiên kim tiểu thư",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "thien_kim.jpg",
+   "goi": "VAI: <tên> = thiên kim tiểu thư"
+  },
+  {
+   "ma": "hon_the_kieu",
+   "ten": "Hôn thê kiêu kỳ",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "hon_the_kieu.jpg",
+   "goi": "VAI: <tên> = hôn thê kiêu kỳ"
+  },
+  {
+   "ma": "tra_xanh_gia_ngay",
+   "ten": "Trà xanh giả ngây",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "khoc",
+   "may": "Kịch tính",
+   "file": "tra_xanh_gia_ngay.jpg",
+   "goi": "VAI: <tên> = trà xanh giả ngây"
+  },
+  {
+   "ma": "bach_nguyet_quang",
+   "ten": "Bạch nguyệt quang",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "bach_nguyet_quang.jpg",
+   "goi": "VAI: <tên> = bạch nguyệt quang"
+  },
+  {
+   "ma": "nu_chinh_ngheo_kho",
+   "ten": "Nữ chính nghèo khổ",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "nu_chinh_ngheo_kho.jpg",
+   "goi": "VAI: <tên> = nữ chính nghèo khổ"
+  },
+  {
+   "ma": "nu_lot_xac_sang",
+   "ten": "Nữ chính lột xác sang chảnh",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "nu_lot_xac_sang.jpg",
+   "goi": "VAI: <tên> = nữ chính lột xác sang chảnh"
+  },
+  {
+   "ma": "me_chong_kho",
+   "ten": "Mẹ chồng khó tính",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "me_chong_kho.jpg",
+   "goi": "VAI: <tên> = mẹ chồng khó tính"
+  },
+  {
+   "ma": "me_chong_hien",
+   "ten": "Mẹ chồng hiền hậu",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "me_chong_hien.jpg",
+   "goi": "VAI: <tên> = mẹ chồng hiền hậu"
+  },
+  {
+   "ma": "ba_noi_quyen",
+   "ten": "Bà nội quyền lực",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "ba_noi_quyen.jpg",
+   "goi": "VAI: <tên> = bà nội quyền lực"
+  },
+  {
+   "ma": "ong_noi",
+   "ten": "Ông nội",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "ong_noi.jpg",
+   "goi": "VAI: <tên> = ông nội"
+  },
+  {
+   "ma": "em_chong",
+   "ten": "Em chồng",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "em_chong.jpg",
+   "goi": "VAI: <tên> = em chồng"
+  },
+  {
+   "ma": "chi_chong",
+   "ten": "Chị chồng",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "chi_chong.jpg",
+   "goi": "VAI: <tên> = chị chồng"
+  },
+  {
+   "ma": "ban_than_nu_chinh",
+   "ten": "Bạn thân nữ chính",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "ban_than_nu_chinh.jpg",
+   "goi": "VAI: <tên> = bạn thân nữ chính"
+  },
+  {
+   "ma": "ban_than_tong_tai",
+   "ten": "Bạn thân tổng tài",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "ban_than_tong_tai.jpg",
+   "goi": "VAI: <tên> = bạn thân tổng tài"
+  },
+  {
+   "ma": "doi_thu_thuong_truong",
+   "ten": "Đối thủ thương trường",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "doi_thu_thuong_truong.jpg",
+   "goi": "VAI: <tên> = đối thủ thương trường"
+  },
+  {
+   "ma": "luat_su_gia_toc",
+   "ten": "Luật sư gia tộc",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "luat_su_gia_toc.jpg",
+   "goi": "VAI: <tên> = luật sư gia tộc"
+  },
+  {
+   "ma": "chu_re",
+   "ten": "Chú rể",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "chu_re.jpg",
+   "goi": "VAI: <tên> = chú rể"
+  },
+  {
+   "ma": "phu_dau",
+   "ten": "Phù dâu",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "phu_dau.jpg",
+   "goi": "VAI: <tên> = phù dâu"
+  },
+  {
+   "ma": "nguoi_yeu_cu",
+   "ten": "Người yêu cũ",
+   "nhom": "TỔNG TÀI · DRAMA",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "nguoi_yeu_cu.jpg",
+   "goi": "VAI: <tên> = người yêu cũ"
+  },
+  {
    "ma": "chi_ke_toan",
    "ten": "Chị kế toán",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
