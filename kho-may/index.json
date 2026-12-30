@@ -181,6 +181,222 @@
    "goi": "VAI: <tên> = mẹ quê"
   },
   {
+   "ma": "chi_ke_toan",
+   "ten": "Chị kế toán",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "chi_ke_toan.jpg",
+   "goi": "VAI: <tên> = chị kế toán"
+  },
+  {
+   "ma": "nhan_su",
+   "ten": "Nhân sự HR",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "nhan_su.jpg",
+   "goi": "VAI: <tên> = nhân sự hr"
+  },
+  {
+   "ma": "co_ban_banh",
+   "ten": "Cô bán bánh",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "co_ban_banh.jpg",
+   "goi": "VAI: <tên> = cô bán bánh"
+  },
+  {
+   "ma": "shipper",
+   "ten": "Anh shipper",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "shipper.jpg",
+   "goi": "VAI: <tên> = anh shipper"
+  },
+  {
+   "ma": "duoc_si",
+   "ten": "Dược sĩ",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "duoc_si.jpg",
+   "goi": "VAI: <tên> = dược sĩ"
+  },
+  {
+   "ma": "co_giao",
+   "ten": "Cô giáo",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "co_giao.jpg",
+   "goi": "VAI: <tên> = cô giáo"
+  },
+  {
+   "ma": "hoc_sinh",
+   "ten": "Học sinh",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "hoc_sinh.jpg",
+   "goi": "VAI: <tên> = học sinh"
+  },
+  {
+   "ma": "tai_xe_taxi",
+   "ten": "Tài xế taxi",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "tai_xe_taxi.jpg",
+   "goi": "VAI: <tên> = tài xế taxi"
+  },
+  {
+   "ma": "tho_sua_xe",
+   "ten": "Thợ sửa xe",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "tho_sua_xe.jpg",
+   "goi": "VAI: <tên> = thợ sửa xe"
+  },
+  {
+   "ma": "dau_bep",
+   "ten": "Đầu bếp",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "dau_bep.jpg",
+   "goi": "VAI: <tên> = đầu bếp"
+  },
+  {
+   "ma": "phuc_vu_cafe",
+   "ten": "Phục vụ quán cà phê",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "phuc_vu_cafe.jpg",
+   "goi": "VAI: <tên> = phục vụ quán cà phê"
+  },
+  {
+   "ma": "ba_tap_hoa",
+   "ten": "Bà bán tạp hóa",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "ba_tap_hoa.jpg",
+   "goi": "VAI: <tên> = bà bán tạp hóa"
+  },
+  {
+   "ma": "co_lao_cong",
+   "ten": "Cô lao công",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "co_lao_cong.jpg",
+   "goi": "VAI: <tên> = cô lao công"
+  },
+  {
+   "ma": "cong_nhan",
+   "ten": "Công nhân",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "cong_nhan.jpg",
+   "goi": "VAI: <tên> = công nhân"
+  },
+  {
+   "ma": "nong_dan",
+   "ten": "Nông dân",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "nong_dan.jpg",
+   "goi": "VAI: <tên> = nông dân"
+  },
+  {
+   "ma": "ngu_dan",
+   "ten": "Ngư dân",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "ngu_dan.jpg",
+   "goi": "VAI: <tên> = ngư dân"
+  },
+  {
+   "ma": "tho_may",
+   "ten": "Cô thợ may",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "tho_may.jpg",
+   "goi": "VAI: <tên> = cô thợ may"
+  },
+  {
+   "ma": "tho_cat_toc",
+   "ten": "Anh thợ cắt tóc",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "tho_cat_toc.jpg",
+   "goi": "VAI: <tên> = anh thợ cắt tóc"
+  },
+  {
+   "ma": "nhan_vien_ngan_hang",
+   "ten": "Nhân viên ngân hàng",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "nhan_vien_ngan_hang.jpg",
+   "goi": "VAI: <tên> = nhân viên ngân hàng"
+  },
+  {
+   "ma": "luat_su",
+   "ten": "Luật sư",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "luat_su.jpg",
+   "goi": "VAI: <tên> = luật sư"
+  },
+  {
+   "ma": "canh_sat",
+   "ten": "Cảnh sát",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "canh_sat.jpg",
+   "goi": "VAI: <tên> = cảnh sát"
+  },
+  {
+   "ma": "cuu_hoa",
+   "ten": "Lính cứu hỏa",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "cuu_hoa.jpg",
+   "goi": "VAI: <tên> = lính cứu hỏa"
+  },
+  {
+   "ma": "streamer",
+   "ten": "Streamer",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "streamer.jpg",
+   "goi": "VAI: <tên> = streamer"
+  },
+  {
+   "ma": "me_bim",
+   "ten": "Mẹ bỉm",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "yeu",
+   "may": "Kịch tính",
+   "file": "me_bim.jpg",
+   "goi": "VAI: <tên> = mẹ bỉm"
+  },
+  {
    "ma": "be_trai",
    "ten": "Bé trai thiên tài",
    "nhom": "TRẺ EM · CAO THỦ",
