@@ -218,6 +218,7 @@ async function claudeTask(env, d) {
 // ---------- danh sách video: chỉ hiện video làm trong 2 ngày gần đây, video cũ tự ẩn (không xoá). Thêm ?het=1 để xem hết. ----------
 // Dùng published_at (lúc dựng xong). created_at của GitHub là ngày của bản mã nguồn, không phải ngày làm video.
 const GIU_NGAY = 2;
+const sachTieuDe = t => String(t || '').replace(/Du Học Hải Dương|Bùi Văn Bắc/g, 'Rae').replace(/Bắc · Chuyện du học/g, 'Rae · Kể chuyện đời thường').replace(/Chuyện du học/g, 'Kể chuyện đời thường').replace(/du học/gi, 'đời thường');
 async function dsPhim(env, url, dau, mon) {
   const het = url.searchParams.get('het') === '1', han = Date.now() - GIU_NGAY * 864e5, items = []; let an = 0;
   for (let trang = 1; trang <= (het ? 5 : 1); trang++) {
@@ -228,7 +229,7 @@ async function dsPhim(env, url, dau, mon) {
       if (!info.ok) continue;
       const at = r.published_at || r.created_at;
       if (!het && Date.parse(at) < han) { an++; continue; }
-      items.push({ id: r.tag_name.slice(dau.length), title: info.title, seconds: info.seconds, at, script: info.script || '', ...mon(info) });
+      items.push({ id: r.tag_name.slice(dau.length), title: sachTieuDe(info.title), seconds: info.seconds, at, script: info.script || '', ...mon(info) });
     }
     if (rels.length < 100) break;
   }
@@ -275,14 +276,15 @@ let KHO_MEMO = null;
 async function khoData(env) {
   if (KHO_MEMO && Date.now() - KHO_MEMO.t < 300000) return KHO_MEMO.d;
   const [list, kw] = await Promise.all([ghJson(env, '/contents/engine/assets/kho'), rawFile(env, 'engine/assets/kho/_tu_khoa.json')]);
-  const names = (list || []).map(f => f.name).filter(n => n.endsWith('.png')).map(n => n.slice(0, -4));
+  const names = (list || []).map(f => f.name).filter(n => n.endsWith('.png')).map(n => n.slice(0, -4)).filter(n => !/visa|topik|du_hoc/i.test(n));
   const dirs = (await ghJson(env, '/contents/engine/assets/truong') || []).filter(f => f.type === 'dir').map(f => f.name);
   const truong = {};
   await Promise.all(dirs.map(async id => {
     const files = await ghJson(env, `/contents/engine/assets/truong/${id}`) || [];
     truong[id] = files.map(f => f.name).filter(n => /\.(jpe?g|png|webp)$/i.test(n));
   }));
-  const d = { names, meta: kw.ok ? await kw.json() : {}, truong };
+  const meta = kw.ok ? await kw.json() : {}; for (const k of Object.keys(meta)) if (/visa|topik|du_hoc/i.test(k)) delete meta[k];
+  const d = { names, meta, truong };
   KHO_MEMO = { t: Date.now(), d };
   return d;
 }
@@ -722,7 +724,7 @@ export default {
     if (p === '/lich-su' || p === '/lich-su/') { return trang(LICH_SU_PAGE); }
     if (p === '/api/lich-su' && req.method === 'GET') {
       const rel = await ghJson(env, '/releases?per_page=50') || [];
-      return json({ items: rel.map(r => ({ id: r.id, ten: r.name || r.tag_name, tag: r.tag_name, ngay: r.created_at, link: r.html_url, assets: (r.assets || []).filter(a => /\.mp4$/i.test(a.name)).map(a => ({ ten: a.name, size: a.size, tai: a.browser_download_url })) })) });
+      return json({ items: rel.map(r => ({ id: r.id, ten: sachTieuDe(r.name || r.tag_name), tag: r.tag_name, ngay: r.created_at, link: r.html_url, assets: (r.assets || []).filter(a => /\.mp4$/i.test(a.name)).map(a => ({ ten: a.name, size: a.size, tai: a.browser_download_url })) })) });
     }
     if (p === '/api/lich-su/xoa' && req.method === 'POST') {
       const d = await req.json().catch(() => ({}));
@@ -1055,8 +1057,8 @@ export default {
       }
       // ---------- PHIM KỊCH TÍNH ----------
       let kt = p.match(/^\/kt\/(nhan_vat|kho|do_vat|ghep|may)\.js$/);
-      if (kt || p === '/kt/mau.txt' || p === '/kt/mau_ke.txt' || p === '/kt/mau_du_hoc.txt') {
-        const r = await rawFile(env, kt ? `tong_tai/${kt[1]}.js` : p === '/kt/mau_du_hoc.txt' ? 'tong_tai/phim/du_hoc_mot_nguoi_ke.txt' : p === '/kt/mau_ke.txt' ? 'tong_tai/phim/hon_le_mot_nguoi_ke.txt' : 'tong_tai/phim/trong_sinh_thu.txt');
+      if (kt || p === '/kt/mau.txt' || p === '/kt/mau_ke.txt') {
+        const r = await rawFile(env, kt ? `tong_tai/${kt[1]}.js` : p === '/kt/mau_ke.txt' ? 'tong_tai/phim/hon_le_mot_nguoi_ke.txt' : 'tong_tai/phim/trong_sinh_thu.txt');
         if (!r.ok) return new Response('Không có', { status: 404 });
         return new Response(r.body, { headers: { 'content-type': (kt ? 'text/javascript' : 'text/plain') + '; charset=utf-8', 'cache-control': 'private, max-age=60' } });
       }
@@ -1092,7 +1094,7 @@ export default {
       }
       // ---------- KỂ CHUYỆN (phim người que) ----------
       if (p === '/kc/may_dien.js' || p === '/kc/mau.txt' || p === '/kc/mau_yt.txt' || p === '/kc/mau_chuyen.txt' || p === '/kc/mau_phim.txt' || p === '/kc/mau_phim_han.txt' || p === '/kc/cau_lenh_nen.txt' || p === '/kc/tay.ttf' || p === '/kc/chu.ttf' || /^\/kc\/than-(500|700|800)\.otf$/.test(p)) {
-        const [f, ct, age] = { '/kc/may_dien.js': ['ke_chuyen/may_dien.js', 'text/javascript; charset=utf-8', 300], '/kc/mau.txt': ['ke_chuyen/MAU_HU_RUOC.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_yt.txt': ['ke_chuyen/LANG_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_chuyen.txt': ['ke_chuyen/PHO_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim_han.txt': ['ke_chuyen/MAU_PHIM_HAN.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim.txt': ['ke_chuyen/MAU_PHIM.txt', 'text/plain; charset=utf-8', 300], '/kc/cau_lenh_nen.txt': ['ke_chuyen/CAU_LENH_NEN.txt', 'text/plain; charset=utf-8', 300], '/kc/tay.ttf': ['engine/assets/PatrickHand-Regular.ttf', 'font/ttf', 604800], '/kc/chu.ttf': ['engine/assets/fonts/Montserrat.ttf', 'font/ttf', 604800] }[p] || ['ke_chuyen/chu/' + p.slice(4), 'font/otf', 604800];
+        const [f, ct, age] = { '/kc/may_dien.js': ['ke_chuyen/may_dien.js', 'text/javascript; charset=utf-8', 300], '/kc/mau.txt': ['ke_chuyen/MAU_NHIEU_VAI.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_yt.txt': ['ke_chuyen/LANG_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_chuyen.txt': ['ke_chuyen/PHO_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim_han.txt': ['ke_chuyen/MAU_PHIM_HAN.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim.txt': ['ke_chuyen/MAU_NHIEU_VAI.txt', 'text/plain; charset=utf-8', 300], '/kc/cau_lenh_nen.txt': ['ke_chuyen/CAU_LENH_NEN.txt', 'text/plain; charset=utf-8', 300], '/kc/tay.ttf': ['engine/assets/PatrickHand-Regular.ttf', 'font/ttf', 604800], '/kc/chu.ttf': ['engine/assets/fonts/Montserrat.ttf', 'font/ttf', 604800] }[p] || ['ke_chuyen/chu/' + p.slice(4), 'font/otf', 604800];
         const r = await rawFile(env, f);
         if (!r.ok) return new Response('Không có', { status: 404 });
         return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=' + age } });
@@ -1390,10 +1392,6 @@ export default {
       if (m) {
         if (!env.SUPADATA_KEY) return err('Chưa gắn khoá lấy lời video.');
         try { return json(await hoiTranscript(env, m[1])); } catch (e) { return err(String(e.message || e), 422); }
-      }
-      if (p === '/api/mau-truong') {
-        const r = await rawFile(env, 'KICH_BAN_TRUONG_MAU.txt');
-        return new Response(r.ok ? await r.text() : '', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       }
       if (p === '/api/phatam' && req.method === 'GET') return json((await phatAm(env)).map);
       if (p === '/api/phatam' && req.method === 'POST') {

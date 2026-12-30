@@ -1,57 +1,16 @@
-TÊN: Ở cái làng này, ai đi nước ngoài cũng phải giàu
+TÊN: Ở cái làng này, nhà ai cưới cũng phải vay
 NHẠC: trầm
 VAI: Vàng = chó vàng; Mực = chó mực
 
 CẢNH: đầu ngõ, chiều | Vàng, Mực
 [Vàng: ngồi]
 [Mực: ngồi]
-Vàng (ngạc nhiên): Nhà ông Tư xây *ba tầng* rồi đấy.
-NGHĨ (Vàng): nhà lầu 3 tầng
-Mực: Ừ, con ông ấy đi Đài mà.
-Vàng (lo): Thế sao đêm nào bà Tư cũng *ngồi khóc*?
+Vàng (ngạc nhiên): Nhà ông Tư cưới con, dựng rạp to nhất làng đấy.
+NGHĨ (Vàng): rạp cưới to
+Mực: Ừ, ba trăm mâm cỗ, pháo hoa bắn cả buổi tối.
+Vàng (lo): Thế sao sáng nay bà Tư lại *ngồi khóc* ở chợ?
+Mực (buồn): Cỗ cưới xong, nợ còn. Ông bà vay nóng để lo cho con bằng bạn bằng bè.
+Vàng: Cưới một ngày, trả nợ mấy năm à?
+Mực: Ở cái làng này, sĩ diện đắt hơn vàng.
 
-CẢNH: xưởng ở Đài Loan, đêm + sân nhà quê, đêm | Hùng, Bà Tư
-[Hùng: gọi điện, mệt]
-[Bà Tư: gọi điện, khóc]
-Bà Tư (lo): Con tan ca chưa?
-Hùng (mệt): Con vừa tan. Mẹ đừng khóc nữa.
-Hùng (lo): Xưởng cắt tăng ca rồi mẹ ạ. Tháng này con chỉ gửi được *năm triệu*.
-Bà Tư (khóc): Thế tiền ngân hàng tháng này, lấy đâu ra hả con?
-
-CẢNH: đầu ngõ, đêm | Vàng, Mực
-[Vàng: ngồi]
-[Mực: ngồi]
-Mực (buồn): Cái nhà ba tầng ấy, *vay ngân hàng* mà xây đấy.
-Vàng (ngạc nhiên): Ở được một tầng, sao phải xây những ba tầng?
-Mực (nghiêm): Vì ở cái làng này, ai đi nước ngoài cũng phải giàu.
-
-BẢNG: Một tháng của Hùng | ghi chú: Ví dụ, làm tròn, tính bằng tiền Việt
-Mực: Có tăng ca, một tháng nó làm được ba mươi triệu.
-+ Lương có tăng ca = 30 triệu
-Mực: Tiền ăn ở bên ấy, mất tám triệu.
-+ Ăn ở bên đó = -8 triệu
-Mực: Trả nợ đi Đài, mười triệu.
-+ Trả nợ đi Đài = -10 triệu
-Mực (buồn): Trả nợ xây nhà, mười hai triệu.
-+ Trả nợ xây nhà = -12 triệu
-+ *Còn lại = 0 đồng
-Vàng (ngạc nhiên): Thế là không còn đồng nào à?
-
-CẢNH: sân nhà quê, chiều | Cô Tám, Bà Tư
-Cô Tám (cười): Bà Tư sướng nhé, nhà to nhất làng rồi!
-Bà Tư (cười): Vâng, nhờ thằng Hùng cả.
-NGHĨ (Bà Tư): sổ nợ
-Cô Tám (cười): Bao giờ cháu nó về, cưới vợ luôn nhé!
-Bà Tư (lo): Chắc… sang năm.
-
-CẢNH: đầu ngõ, đêm | Vàng, Mực
-[Vàng: ngồi]
-[Mực: ngồi]
-Vàng (buồn): Thế bao giờ anh Hùng mới được về?
-Mực: Bao giờ cái nhà trả xong nợ.
-Vàng (lo): Thế mà bà Tư vẫn bảo là sang năm.
-Mực (buồn, chốt): Ở cái làng này, nhà càng cao, người đi càng *lâu không về*.
-
-KẾT: Nhà càng cao, | người đi càng lâu không về. | Làng bạn có căn nhà nào như thế không?
-CÒN NỮA
-CHỮ BÌA: Nhà 3 tầng | Mẹ khóc mỗi đêm
+KẾT: Cưới to | hay cưới vừa sức? | Làng bạn có vậy không?

@@ -1,55 +1,25 @@
-TÊN: Ba năm ở Đài, một ngày về làng
+TÊN: Bảo vệ ca đêm là tổng tài
 NHẠC: nhẹ
 
-CẢNH: xưởng Đài Loan | Nam
+CẢNH: sảnh công ty, đêm | Nam
 [Nam: làm việc, mệt]
-KỂ: Ba năm ở Đài, hôm nào gọi về, tôi cũng bảo *con khỏe*.
+KỂ: Tôi làm bảo vệ ca đêm ở một công ty lớn, lương ba cọc ba đồng.
 [Nam: lau mồ hôi, mệt]
-KỂ: Tan ca mười giờ đêm, áo ướt hai lần.
+KỂ: Ai cũng tưởng tôi nghèo. Thật ra công ty này là của tôi.
 
-CẢNH: chuyến tàu đêm | Nam
-[Nam: thở dài, buồn]
-KỂ: Chuyến tàu cuối, cả toa chỉ có mình tôi.
+CẢNH: văn phòng, sáng | Linh, Tuấn
+Linh (vênh): Anh bảo vệ kia, tránh ra cho tôi đi!
+Tuấn (cười): Linh, đừng chấp người ta. Anh ấy giữ xe cho mình mà.
+KỂ: Linh là trưởng phòng mới, còn Tuấn là bạn trai cô ấy.
 
-CẢNH: phòng trọ ở Đài Loan, đêm | Nam
-[Nam: ăn]
-KỂ: Bữa tối là bát mì gói, ăn cho xong.
+CẢNH: phòng họp, sáng | Linh, Nam
+Linh (giận, chỉ tay): Ai cho anh vào phòng họp?
+Nam (lạnh): Tôi vào nghe báo cáo. Cô cứ trình bày đi.
+KỂ: Cả phòng im phăng phắc. Linh tái mặt.
 
-CẢNH: ký túc xá, đêm + bếp nhà quê | Nam, Mẹ
-[Nam: gọi điện, cười]
-[Mẹ: gọi điện]
-Mẹ (ấm áp): Con ăn cơm chưa?
-Nam (cười): Con ăn rồi. Có cả canh cá mẹ ạ.
-KỂ: Mẹ im một lúc.
-Mẹ (ấm áp): Canh cá mà mẹ nghe tiếng xé gói mì?
+CẢNH: sảnh công ty, chiều | Linh, Nam
+Linh (khóc, cúi chào): Em xin lỗi sếp, em không biết ạ.
+Nam (cười): Không biết thì học. Lần sau nhìn người rồi hãy nói.
+KỂ: Từ hôm đó, Linh đi qua cổng là cúi đầu chào tôi trước.
 
-BẢNG: Một tháng của tôi | ghi chú: Ví dụ, đơn vị Đài tệ
-+ Lương làm thêm = 15.680
-+ Ăn, ở, bảo hiểm = -12.326
-KỂ: Làm thêm hai mươi giờ một tuần, trừ ăn, trừ ở.
-+ Còn lại = 3.354
-KỂ: Còn hơn ba nghìn Đài tệ, tôi bỏ riêng vào phong bì.
-
-CẢNH: sân bay | Nam
-[Nam: đi]
-KỂ: Ra trường, tôi mua *vé một chiều* về nhà.
-
-CẢNH: cổng làng, chiều | Nam
-[Nam: đi, cười]
-KỂ: Từ bến xe về, tôi đi bộ dọc đường làng.
-KỂ: Đường làng vẫn thế, chỉ có tôi là khác.
-
-CẢNH: sân nhà quê | Mẹ
-[Mẹ: làm việc]
-KỂ: Mẹ đang phơi đồ. Chưa biết gì cả.
-
-CẢNH: sân nhà quê | Mẹ, Nam
-[Nam: cười, vẫy tay]
-Nam (cười): Mẹ ơi, con về rồi!
-Mẹ (ngạc nhiên, che miệng): Ơ… thằng Nam!
-[Nam: ôm]
-KỂ: Tôi định nói nhiều lắm. Cuối cùng chẳng nói được câu nào.
-Mẹ (ấm áp): Ăn cơm chưa con?
-
-KẾT: Đi xa mấy năm, | mẹ vẫn hỏi một câu. | Mẹ bạn hay hỏi câu gì?
-NGUỒN: Con số trong bảng chỉ là ví dụ, tính theo hai mươi giờ làm thêm một tuần.
+KẾT: Đừng coi thường | người gác cổng. | Bạn đã từng nhìn lầm ai chưa?

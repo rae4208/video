@@ -1,10 +1,10 @@
 [
  {
   "id": "anime-nam",
-  "ten": "Nam du học sinh",
+  "ten": "Bạn nam trẻ",
   "may": "Anime",
   "vai_id": "nam",
-  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nam, du học sinh nam, du học sinh, sinh viên. Giọng Hải Đăng",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nam, bạn nam trẻ, sinh viên. Giọng Hải Đăng",
   "file": "anime-nam.jpg"
  },
  {
@@ -20,7 +20,7 @@
   "ten": "Chủ quán",
   "may": "Anime",
   "vai_id": "chu_quan",
-  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: chủ quán, ông chủ, chú chủ quán, chủ quán đài loan. Giọng Phạm Tuyên",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: chủ quán, ông chủ, chú chủ quán. Giọng Phạm Tuyên",
   "file": "anime-chu_quan.jpg"
  },
  {
@@ -57,10 +57,10 @@
  },
  {
   "id": "anime-nu",
-  "ten": "Nữ du học sinh",
+  "ten": "Bạn nữ trẻ",
   "may": "Anime",
   "vai_id": "nu",
-  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nữ, du học sinh nữ, cô gái, em gái. Giọng Trúc Ly",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: nữ, bạn nữ trẻ, cô gái, em gái. Giọng Trúc Ly",
   "file": "anime-nu.jpg"
  },
  {
@@ -121,10 +121,10 @@
  },
  {
   "id": "anime-tu_van",
-  "ten": "Anh tư vấn",
+  "ten": "Anh nhân viên",
   "may": "Anime",
   "vai_id": "tu_van",
-  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: anh tư vấn, tư vấn viên, tư vấn, anh bắc. Giọng Minh Đức",
+  "mo_ta": "Vai mẫu máy Anime, gọi trong kịch bản: anh nhân viên, nhân viên văn phòng. Giọng Minh Đức",
   "file": "anime-tu_van.jpg"
  },
  {
@@ -377,34 +377,34 @@
  },
  {
   "id": "kt-dhs_nam",
-  "ten": "Du học sinh nam",
+  "ten": "Bạn trẻ nam",
   "may": "Kịch tính",
   "vai_id": "dhs_nam",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-dhs_nam.jpg"
  },
  {
   "id": "kt-dhs_nu",
-  "ten": "Du học sinh nữ",
+  "ten": "Bạn trẻ nữ",
   "may": "Kịch tính",
   "vai_id": "dhs_nu",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-dhs_nu.jpg"
  },
  {
   "id": "kt-dhs_nam_nha",
-  "ten": "Du học sinh nam ở phòng",
+  "ten": "Bạn trẻ nam ở phòng",
   "may": "Kịch tính",
   "vai_id": "dhs_nam_nha",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-dhs_nam_nha.jpg"
  },
  {
   "id": "kt-dhs_nu_nha",
-  "ten": "Du học sinh nữ ở phòng",
+  "ten": "Bạn trẻ nữ ở phòng",
   "may": "Kịch tính",
   "vai_id": "dhs_nu_nha",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-dhs_nu_nha.jpg"
  },
  {
@@ -412,23 +412,23 @@
   "ten": "Bạn cùng phòng",
   "may": "Kịch tính",
   "vai_id": "ban_cung_phong",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-ban_cung_phong.jpg"
  },
  {
   "id": "kt-tu_van_vien",
-  "ten": "Anh tư vấn",
+  "ten": "Anh nhân viên",
   "may": "Kịch tính",
   "vai_id": "tu_van_vien",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-tu_van_vien.jpg"
  },
  {
   "id": "kt-chu_quan",
-  "ten": "Chủ quán Đài Loan",
+  "ten": "Chủ quán",
   "may": "Kịch tính",
   "vai_id": "chu_quan",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-chu_quan.jpg"
  },
  {
@@ -436,7 +436,7 @@
   "ten": "Bố quê",
   "may": "Kịch tính",
   "vai_id": "bo_que",
-  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Du Học. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
+  "mo_ta": "Vai mẫu máy Kịch tính, nhóm Đời thường thêm. Gọi tên vai này trong kịch bản Kịch tính là máy vẽ đúng mẫu.",
   "file": "kt-bo_que.jpg"
  },
  {

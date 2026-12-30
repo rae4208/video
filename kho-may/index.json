@@ -1316,12 +1316,12 @@
   },
   {
    "ma": "anime_tu_van",
-   "ten": "Anh tư vấn",
+   "ten": "Anh nhân viên",
    "nhom": "ANIME CỔ ĐIỂN",
    "e": "cuoi",
    "may": "Anime",
    "file": "anime_tu_van.jpg",
-   "goi": "VAI: <tên> = anh tư vấn"
+   "goi": "VAI: <tên> = anh nhân viên"
   },
   {
    "ma": "anime_co_giao",

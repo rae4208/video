@@ -4,7 +4,7 @@ const tenMon=(cho,ng)=>Object.values(MON).filter(m=>m.cho===cho&&(ng===undefined
 const HUONG_NGUOI=()=>`Bạn KHÔNG phải vẽ. Phần mềm có sẵn các bộ phận dựng đẹp, bạn chỉ TẢ người đó bằng đúng một dòng, phần mềm tự ghép:
 VẼ NGƯỜI: tên kiểu người = người gốc, áo loại màu, quần hoặc váy màu, tóc kiểu màu, mũ màu, chi tiết khác
 
-Người gốc, chọn MỘT, hợp giới tính và tuổi: bạn nam, bạn nữ, nam du học sinh, nữ du học sinh, anh tư vấn, cô giáo, chú hàng xóm (trung niên), cô hàng xóm (trung niên), bố quê, bà chủ nhà, ông (già), bà (già), bé trai, bé gái.
+Người gốc, chọn MỘT, hợp giới tính và tuổi: bạn nam, bạn nữ, bạn nam trẻ, bạn nữ trẻ, anh nhân viên, cô giáo, chú hàng xóm (trung niên), cô hàng xóm (trung niên), bố quê, bà chủ nhà, ông (già), bà (già), bé trai, bé gái.
 Áo: áo thun, sơ mi, sơ mi kẻ caro, áo sọc, áo khoác, vest, sơ mi cà vạt, áo hoa, áo bà ba, áo dài, áo phản quang, áo thể thao, áo lính, áo cà sa, áo cổ trang, áo siêu nhân.
 Tóc: tóc xù, tóc chải, tóc búi, tóc dài, tóc búi cao, hói, đầu trọc.
 Trên đầu, tối đa một thứ: ${Object.values(MU_).map(m=>m.ten).join(', ')}.

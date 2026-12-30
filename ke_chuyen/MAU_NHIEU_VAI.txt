@@ -1,0 +1,25 @@
+TÊN: Bảo vệ ca đêm là tổng tài
+NHẠC: nhẹ
+
+CẢNH: sảnh công ty, đêm | Nam
+[Nam: làm việc, mệt]
+KỂ: Tôi làm bảo vệ ca đêm ở một công ty lớn, lương ba cọc ba đồng.
+[Nam: lau mồ hôi, mệt]
+KỂ: Ai cũng tưởng tôi nghèo. Thật ra công ty này là của tôi.
+
+CẢNH: văn phòng, sáng | Linh, Tuấn
+Linh (vênh): Anh bảo vệ kia, tránh ra cho tôi đi!
+Tuấn (cười): Linh, đừng chấp người ta. Anh ấy giữ xe cho mình mà.
+KỂ: Linh là trưởng phòng mới, còn Tuấn là bạn trai cô ấy.
+
+CẢNH: phòng họp, sáng | Linh, Nam
+Linh (giận, chỉ tay): Ai cho anh vào phòng họp?
+Nam (lạnh): Tôi vào nghe báo cáo. Cô cứ trình bày đi.
+KỂ: Cả phòng im phăng phắc. Linh tái mặt.
+
+CẢNH: sảnh công ty, chiều | Linh, Nam
+Linh (khóc, cúi chào): Em xin lỗi sếp, em không biết ạ.
+Nam (cười): Không biết thì học. Lần sau nhìn người rồi hãy nói.
+KỂ: Từ hôm đó, Linh đi qua cổng là cúi đầu chào tôi trước.
+
+KẾT: Đừng coi thường | người gác cổng. | Bạn đã từng nhìn lầm ai chưa?

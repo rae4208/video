@@ -1,16 +1,14 @@
 {
  "chon_han_quoc_dai_loan": {
-  "ten": "Phân vân chọn Hàn Quốc hay Đài Loan",
+  "ten": "Phân vân chọn hướng đi",
   "tu_khoa": [
    "chọn nước",
-   "Hàn Quốc",
-   "Đài Loan",
    "học sinh"
   ],
   "lo": 1
  },
  "tu_van_giai_thich": {
-  "ten": "Tư vấn viên giải thích cho học sinh",
+  "ten": "Nhân viên giải thích cho học sinh",
   "tu_khoa": [
    "tư vấn",
    "học sinh",
@@ -20,32 +18,32 @@
   "lo": 1
  },
  "gia_dinh_ban_du_hoc": {
-  "ten": "Phụ huynh và con bàn chuyện du học",
+  "ten": "Phụ huynh và con bàn chuyện học tập",
   "tu_khoa": [
    "phụ huynh",
    "gia đình",
    "kế hoạch",
-   "du học"
+   "học tập"
   ],
   "lo": 1
  },
  "hoi_thao_du_hoc": {
-  "ten": "Buổi hội thảo du học",
+  "ten": "Buổi hội thảo",
   "tu_khoa": [
    "hội thảo",
    "tuyển sinh",
    "tư vấn",
-   "du học"
+   "học tập"
   ],
   "lo": 1
  },
  "tu_van_goi_dien_phu_huynh": {
-  "ten": "Tư vấn viên gọi điện cho phụ huynh",
+  "ten": "Nhân viên gọi điện cho phụ huynh",
   "tu_khoa": [
    "tư vấn",
    "gọi điện",
    "phụ huynh",
-   "du học"
+   "học tập"
   ],
   "lo": 2
  },
@@ -55,16 +53,14 @@
    "điện thoại",
    "tìm kiếm",
    "thông tin",
-   "du học"
+   "học tập"
   ],
   "lo": 2
  },
  "ban_do_han_quoc_dai_loan": {
-  "ten": "Bản đồ Hàn Quốc và Đài Loan cạnh nhau",
+  "ten": "Bản đồ hai nước cạnh nhau",
   "tu_khoa": [
    "bản đồ",
-   "Hàn Quốc",
-   "Đài Loan",
    "so sánh"
   ],
   "lo": 2
@@ -85,17 +81,17 @@
    "so sánh",
    "trường học",
    "lựa chọn",
-   "du học"
+   "học tập"
   ],
   "lo": 3
  },
  "gia_dinh_hop_ban_ke_hoach": {
-  "ten": "Gia đình họp bàn kế hoạch du học",
+  "ten": "Gia đình họp bàn kế hoạch học tập",
   "tu_khoa": [
    "gia đình",
    "kế hoạch",
    "định hướng",
-   "du học"
+   "học tập"
   ],
   "lo": 3
  },
@@ -110,22 +106,22 @@
   "lo": 3
  },
  "hoc_sinh_doc_tai_lieu": {
-  "ten": "Học sinh đọc tài liệu du học",
+  "ten": "Học sinh đọc tài liệu học tập",
   "tu_khoa": [
    "tài liệu",
-   "du học",
+   "học tập",
    "tìm hiểu",
    "chuẩn bị"
   ],
   "lo": 3
  },
  "tu_van_dua_danh_sach_viec_can_lam": {
-  "ten": "Tư vấn viên đưa danh sách việc cần làm",
+  "ten": "Nhân viên đưa danh sách việc cần làm",
   "tu_khoa": [
    "tư vấn",
    "danh sách",
    "chuẩn bị",
-   "du học"
+   "học tập"
   ],
   "lo": 4
  },
@@ -150,7 +146,7 @@
   "lo": 4
  },
  "hoc_sinh_xem_gioi_thieu_truong": {
-  "ten": "Học sinh xem giới thiệu trường trên laptop",
+  "ten": "Học sinh xem thông tin trên laptop",
   "tu_khoa": [
    "học sinh",
    "laptop",
@@ -165,7 +161,7 @@
    "hộ chiếu",
    "giấy tờ",
    "xuất nhập cảnh",
-   "du học"
+   "học tập"
   ],
   "lo": 5
  },
@@ -280,9 +276,9 @@
   "lo": 7
  },
  "chung_chi_topik": {
-  "ten": "Chứng chỉ TOPIK",
+  "ten": "Chứng chỉ ngoại ngữ",
   "tu_khoa": [
-   "TOPIK",
+   "chứng chỉ",
    "tiếng Hàn",
    "chứng chỉ",
    "năng lực"
@@ -400,7 +396,7 @@
   "lo": 10
  },
  "nop_ho_so_visa": {
-  "ten": "Nộp hồ sơ visa ở quầy",
+  "ten": "Nộp hồ sơ giấy tờ ở quầy",
   "tu_khoa": [
    "VISA",
    "nộp hồ sơ",
@@ -420,7 +416,7 @@
   "lo": 11
  },
  "luyen_phong_van_visa": {
-  "ten": "Luyện phỏng vấn với tư vấn viên",
+  "ten": "Luyện phỏng vấn với nhân viên",
   "tu_khoa": [
    "luyện tập",
    "phỏng vấn",
@@ -430,7 +426,7 @@
   "lo": 11
  },
  "phong_van_visa_can_bo": {
-  "ten": "Phỏng vấn visa với cán bộ",
+  "ten": "Phỏng vấn giấy tờ với cán bộ",
   "tu_khoa": [
    "VISA",
    "phỏng vấn",
@@ -450,17 +446,17 @@
   "lo": 12
  },
  "nhan_visa_vui_mung": {
-  "ten": "Nhận visa vui mừng",
+  "ten": "Nhận giấy tờ vui mừng",
   "tu_khoa": [
    "VISA",
    "thành công",
    "vui mừng",
-   "du học"
+   "học tập"
   ],
   "lo": 12
  },
  "visa_bi_tu_choi": {
-  "ten": "Visa bị từ chối",
+  "ten": "giấy tờ bị từ chối",
   "tu_khoa": [
    "VISA",
    "từ chối",
@@ -470,7 +466,7 @@
   "lo": 12
  },
  "cho_ket_qua_visa_lo_lang": {
-  "ten": "Lo lắng chờ kết quả visa",
+  "ten": "Lo lắng chờ kết quả giấy tờ",
   "tu_khoa": [
    "chờ đợi",
    "VISA",
@@ -485,7 +481,7 @@
    "lịch hẹn",
    "hồ sơ",
    "thời gian",
-   "visa"
+   "giấy tờ"
   ],
   "lo": 13
  },
@@ -495,14 +491,14 @@
    "lệ phí",
    "đô la",
    "thanh toán",
-   "visa"
+   "giấy tờ"
   ],
   "lo": 13
  },
  "dien_don_visa_online": {
-  "ten": "Điền đơn visa online",
+  "ten": "Điền đơn giấy tờ online",
   "tu_khoa": [
-   "visa",
+   "giấy tờ",
    "biểu mẫu",
    "trực tuyến",
    "đăng ký"
@@ -515,7 +511,7 @@
    "email",
    "kết quả",
    "thông báo",
-   "visa"
+   "giấy tờ"
   ],
   "lo": 13
  },
@@ -525,7 +521,7 @@
    "cư trú",
    "thẻ",
    "người nước ngoài",
-   "du học"
+   "học tập"
   ],
   "lo": 14
  },
@@ -603,9 +599,8 @@
   "ten": "Học tiếng Hàn",
   "tu_khoa": [
    "tiếng Hàn",
-   "TOPIK",
-   "ngoại ngữ",
-   "Hàn Quốc"
+   "chứng chỉ",
+   "ngoại ngữ"
   ],
   "lo": 16
  },
@@ -614,8 +609,7 @@
   "tu_khoa": [
    "tiếng Trung",
    "TOCFL",
-   "ngoại ngữ",
-   "Đài Loan"
+   "ngoại ngữ"
   ],
   "lo": 16
  },
@@ -680,9 +674,9 @@
   "lo": 17
  },
  "phong_thi_topik": {
-  "ten": "Phòng thi TOPIK",
+  "ten": "Phòng thi chứng chỉ",
   "tu_khoa": [
-   "TOPIK",
+   "chứng chỉ",
    "tiếng Hàn",
    "kỳ thi",
    "phòng thi"
@@ -1133,7 +1127,6 @@
   "ten": "Mặc trang phục truyền thống Hàn Quốc",
   "tu_khoa": [
    "hanbok",
-   "Hàn Quốc",
    "trang phục",
    "văn hóa"
   ],
@@ -1215,7 +1208,7 @@
    "hợp đồng",
    "ký kết",
    "tư vấn",
-   "du học"
+   "học tập"
   ],
   "lo": 31
  },
@@ -1225,12 +1218,12 @@
    "bố mẹ",
    "gia đình",
    "chia tay",
-   "du học"
+   "học tập"
   ],
   "lo": 31
  },
  "don_hoc_sinh_tai_san_bay": {
-  "ten": "Tư vấn viên đón học sinh tại sân bay",
+  "ten": "Nhân viên đón học sinh tại sân bay",
   "tu_khoa": [
    "đón học sinh",
    "sân bay",
@@ -1475,7 +1468,7 @@
    "phòng trọ",
    "thuê trọ",
    "chỗ ở",
-   "du học"
+   "học tập"
   ],
   "lo": 38
  },
@@ -1485,7 +1478,7 @@
    "xe đạp",
    "đi lại",
    "sinh hoạt",
-   "du học"
+   "học tập"
   ],
   "lo": 40
  },
@@ -1505,7 +1498,7 @@
    "bạn bè",
    "ăn tối",
    "sinh hoạt",
-   "du học"
+   "học tập"
   ],
   "lo": 41
  },
@@ -1526,7 +1519,7 @@
    "lì xì",
    "xa nhà",
    "lễ hội",
-   "du học"
+   "học tập"
   ],
   "lo": 41
  },
@@ -1626,7 +1619,7 @@
    "về nước",
    "hành lý",
    "sân bay",
-   "du học"
+   "học tập"
   ],
   "lo": 45
  },
@@ -1636,7 +1629,7 @@
    "quà tặng",
    "gia đình",
    "bưu kiện",
-   "du học"
+   "học tập"
   ],
   "lo": 45
  },
@@ -1706,7 +1699,7 @@
    "gia đình",
    "chuyển tiền",
    "hỗ trợ",
-   "du học"
+   "học tập"
   ],
   "lo": 47
  },
@@ -1961,9 +1954,9 @@
   "lo": 53
  },
  "tu_van_vien_suy_nghi": {
-  "ten": "Tư vấn viên suy nghĩ",
+  "ten": "Nhân viên suy nghĩ",
   "tu_khoa": [
-   "tư vấn viên",
+   "nhân viên",
    "suy nghĩ",
    "chống cằm",
    "cân nhắc"
@@ -1971,9 +1964,9 @@
   "lo": 57
  },
  "tu_van_vien_vo_tay": {
-  "ten": "Tư vấn viên vỗ tay khen",
+  "ten": "Nhân viên vỗ tay khen",
   "tu_khoa": [
-   "tư vấn viên",
+   "nhân viên",
    "vỗ tay",
    "khen ngợi",
    "chúc mừng"
@@ -1981,9 +1974,9 @@
   "lo": 57
  },
  "tu_van_vien_xua_tay": {
-  "ten": "Tư vấn viên xua tay không nên",
+  "ten": "Nhân viên xua tay không nên",
   "tu_khoa": [
-   "tư vấn viên",
+   "nhân viên",
    "xua tay",
    "từ chối",
    "cảnh báo"
@@ -1991,9 +1984,9 @@
   "lo": 57
  },
  "tu_van_vien_moi_lien_he": {
-  "ten": "Tư vấn viên cầm điện thoại mời liên hệ",
+  "ten": "Nhân viên cầm điện thoại mời liên hệ",
   "tu_khoa": [
-   "tư vấn viên",
+   "nhân viên",
    "điện thoại",
    "liên hệ",
    "hỗ trợ"
@@ -2006,7 +1999,7 @@
    "bố mẹ",
    "tự hào",
    "ảnh con",
-   "du học"
+   "học tập"
   ],
   "lo": 54
  },
@@ -2041,7 +2034,7 @@
   "lo": 54
  },
  "tu_van_vien_livestream": {
-  "ten": "Tư vấn viên livestream trả lời câu hỏi",
+  "ten": "Nhân viên livestream trả lời câu hỏi",
   "tu_khoa": [
    "livestream",
    "tư vấn trực tuyến",
@@ -2065,58 +2058,58 @@
   "tu_khoa": [
    "xuất cảnh",
    "sân bay",
-   "du học sinh",
+   "học tập sinh",
    "tập thể"
   ],
   "lo": 55
  },
  "tu_van_vien_goi_video_ho_tro": {
-  "ten": "Tư vấn viên gọi video hỗ trợ học sinh ở nước ngoài",
+  "ten": "Nhân viên gọi video hỗ trợ học sinh ở nước ngoài",
   "tu_khoa": [
    "gọi video",
    "hỗ trợ",
-   "du học sinh",
+   "học tập sinh",
    "tư vấn"
   ],
   "lo": 55
  },
  "tu_van_vien_chi_tay_sang_ben": {
-  "ten": "Tư vấn viên chỉ tay sang bên",
+  "ten": "Nhân viên chỉ tay sang bên",
   "tu_khoa": [
    "chỉ tay",
    "giải thích",
-   "tư vấn viên",
+   "nhân viên",
    "hướng dẫn"
   ],
   "lo": 56
  },
  "tu_van_vien_gio_ngon_tro_canh_bao": {
-  "ten": "Tư vấn viên giơ ngón trỏ cảnh báo",
+  "ten": "Nhân viên giơ ngón trỏ cảnh báo",
   "tu_khoa": [
    "cảnh báo",
    "ngón trỏ",
    "lưu ý",
-   "tư vấn viên"
+   "nhân viên"
   ],
   "lo": 56
  },
  "tu_van_vien_cam_bang_trang": {
-  "ten": "Tư vấn viên cầm bảng trắng trống",
+  "ten": "Nhân viên cầm bảng trắng trống",
   "tu_khoa": [
    "bảng trắng",
    "minh họa",
    "trình bày",
-   "tư vấn viên"
+   "nhân viên"
   ],
   "lo": 56
  },
  "tu_van_vien_mim_cuoi_chao": {
-  "ten": "Tư vấn viên mỉm cười chào",
+  "ten": "Nhân viên mỉm cười chào",
   "tu_khoa": [
    "vẫy tay",
    "chào hỏi",
    "mỉm cười",
-   "tư vấn viên"
+   "nhân viên"
   ],
   "lo": 56
  },
@@ -2161,20 +2154,18 @@
   "lo": 58
  },
  "tha_den_troi_dai_loan": {
-  "ten": "Thả đèn trời ở Đài Loan",
+  "ten": "Thả đèn trời",
   "tu_khoa": [
    "đèn trời",
-   "Đài Loan",
    "du lịch",
    "trải nghiệm"
   ],
   "lo": 60
  },
  "tau_cao_toc_dai_loan": {
-  "ten": "Tàu cao tốc Đài Loan",
+  "ten": "Tàu cao tốc",
   "tu_khoa": [
    "tàu cao tốc",
-   "Đài Loan",
    "giao thông",
    "di chuyển"
   ],
@@ -2195,7 +2186,6 @@
   "tu_khoa": [
    "Hồ Nhật Nguyệt",
    "phong cảnh",
-   "Đài Loan",
    "thiên nhiên"
   ],
   "lo": 60
@@ -2215,8 +2205,7 @@
   "tu_khoa": [
    "Bukchon",
    "hanok",
-   "nhà truyền thống",
-   "Hàn Quốc"
+   "nhà truyền thống"
   ],
   "lo": 61
  },
@@ -2235,8 +2224,7 @@
   "tu_khoa": [
    "thịt nướng",
    "ẩm thực",
-   "bạn bè",
-   "Hàn Quốc"
+   "bạn bè"
   ],
   "lo": 61
  },
@@ -2245,8 +2233,7 @@
   "tu_khoa": [
    "mỹ phẩm",
    "mua sắm",
-   "làm đẹp",
-   "Hàn Quốc"
+   "làm đẹp"
   ],
   "lo": 62
  },
@@ -2311,9 +2298,9 @@
   "lo": 63
  },
  "tu_van_vien_dong_vien": {
-  "ten": "Tư vấn viên động viên học sinh",
+  "ten": "Nhân viên động viên học sinh",
   "tu_khoa": [
-   "tư vấn viên",
+   "nhân viên",
    "động viên",
    "học sinh",
    "hỗ trợ"
@@ -2801,9 +2788,9 @@
   "lo": 74
  },
  "tu_van_vien_vay_tay_tam_biet": {
-  "ten": "Tư vấn viên vẫy tay tạm biệt",
+  "ten": "Nhân viên vẫy tay tạm biệt",
   "tu_khoa": [
-   "tư vấn viên",
+   "nhân viên",
    "vẫy tay",
    "tạm biệt",
    "chào hỏi"
@@ -2996,12 +2983,12 @@
   "lo": 79
  },
  "nhan_visa_duoc_duyet": {
-  "ten": "Nhận visa được duyệt",
+  "ten": "Nhận giấy tờ được duyệt",
   "tu_khoa": [
-   "visa được duyệt",
-   "nhận visa",
-   "có visa",
-   "đậu visa"
+   "giấy tờ được duyệt",
+   "nhận giấy tờ",
+   "có giấy tờ",
+   "đậu giấy tờ"
   ],
   "lo": 79
  },
@@ -3433,14 +3420,14 @@
   ]
  },
  "visa_d_2_hoac_d_10": {
-  "ten": "visa D-2 hoặc D-10",
+  "ten": "giấy tờ D-2 hoặc D-10",
   "tu_khoa": [
-   "visa d2",
-   "visa d10",
+   "giấy tờ d2",
+   "giấy tờ d10",
    "d-2",
    "d-10",
-   "visa du học hàn",
-   "visa tìm việc"
+   "giấy tờ học tập hàn",
+   "giấy tờ tìm việc"
   ]
  },
  "nghe_trong_danh_muc": {
@@ -3453,12 +3440,12 @@
   ]
  },
  "visa_e_7_la_gi": {
-  "ten": "visa E-7 là gì",
+  "ten": "giấy tờ E-7 là gì",
   "tu_khoa": [
-   "visa e7",
+   "giấy tờ e7",
    "e-7",
-   "visa lao động chuyên môn",
-   "visa đi làm"
+   "giấy tờ lao động chuyên môn",
+   "giấy tờ đi làm"
   ]
  },
  "15_nganh_nen_uu_tien": {

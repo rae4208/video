@@ -90,7 +90,7 @@ async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content
 const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.style.color=loi?'#ff8a8a':''};
 let he='kt';
 const chonNgau=a=>a[Math.floor(Math.random()*a.length)];
-const sachTen=s=>s.replace(/Du học sinh/g,'Bạn trẻ').replace(/Chủ quán Đài Loan/g,'Chủ quán');
+const sachTen=s=>s;
 function napSelect(el,ds){el.innerHTML='';for(const[v,t]of ds)el.append(new Option(t,v))}
 
 /* ---------- Kịch tính: config vai là tham số, ghép trực tiếp ---------- */
@@ -104,7 +104,7 @@ const KT_THAN=[['','Không'],['ngoc','Vòng ngọc'],['the','Thẻ nhân viên']
 let ktMa='tong_tai',ktCfg={},ktE='lanh';
 const ktRoles=KHO.flatMap(([nhom,L])=>L.map(([ma,ten,c,e])=>({nhom,ma,ten,c,e})));
 function ktNapPreset(){const el=$('ktPreset');el.innerHTML='';
- for(const[nhom,L]of KHO){const g=document.createElement('optgroup');g.label=nhom==='DU HỌC'?'ĐỜI THƯỜNG THÊM':nhom;
+ for(const[nhom,L]of KHO){const g=document.createElement('optgroup');g.label=nhom;
   for(const[ma,ten]of L)g.append(new Option(sachTen(ten),ma));el.append(g)}}
 function ktPool(k){return[...new Set(ktRoles.map(r=>r.c[k]).filter(Boolean))]}
 function ktNapPhan(){

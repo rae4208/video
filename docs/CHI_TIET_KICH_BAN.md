@@ -7,17 +7,17 @@ Tài liệu tra cứu cho người đã cài xong phần mềm. Phần giới th
 Xem `KICH_BAN_MAU.txt`. Mỗi Ô cách nhau 1 dòng trống:
 
 ```
-TIÊU ĐỀ: TOPIK 4 khỏi chứng minh tài chính?
-NGUỒN: Bộ Tư pháp Hàn Quốc – thông báo về visa du học sinh
+TIÊU ĐỀ: Cô dâu bị bỏ ngay lễ cưới, quay lại trả thù
+NGUỒN: Câu chuyện hư cấu
 
-TOPIK 4 | khỏi chứng minh tiền?
-Có TOPIK cấp bốn, sắp không cần chứng minh tài chính khi xin visa du học Hàn?
+Cô dâu bị bỏ | ngay lễ cưới
+Ngày cưới, chú rể nắm tay em họ cô dâu bước vào lễ đường.
 
-1. Miễn chứng minh | tài chính
-Một: người có TOPIK cấp bốn được miễn chứng minh tài chính khi xin visa du học.
+1. Chú rể phản bội | trước ba trăm khách
+Anh ta tuyên bố hủy hôn, còn mẹ chồng chìa giấy bắt cô dâu ký chuyển nhượng công ty.
 
-Bạn có TOPIK cấp mấy? | Comment hoặc inbox nhé! @logo
-Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox Du Học Hải Dương để được tư vấn lộ trình.
+Bạn đoán người bước vào là ai? | Comment nhé! @logo
+Theo bạn, người đàn ông bước vào cuối phim là ai? Comment nhé!
 ```
 
 - Dòng đầu của Ô: chữ viết lên bảng, `chữ to | chữ nhỏ`. Chữ to tối đa khoảng 18 ký tự.
@@ -29,7 +29,7 @@ Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox Du Học Hải Dư
 
 **Nội dung chuẩn quyết định video đẹp.** Trên trang web có nút "Chép câu lệnh" để nhờ ChatGPT / Gemini viết kịch bản đúng định dạng, chỉ dùng thông tin chính thức và có ghi nguồn.
 
-## Kể chuyện – phim người que (kênh Bùi Văn Bắc · Chuyện du học)
+## Kể chuyện – phim người que
 
 Trang riêng: `/ke-chuyen`. Dán kịch bản, xem trước ngay trên máy, bấm **Tạo video có giọng đọc**.
 
@@ -37,7 +37,7 @@ Trang riêng: `/ke-chuyen`. Dán kịch bản, xem trước ngay trên máy, b�
 ke_chuyen/may_dien.js    máy diễn: đọc kịch bản, nhân vật, hành động, bối cảnh, máy quay (dùng chung cho xem trước và dựng phim)
 ke_chuyen/dung_phim.py   giọng VieNeu từng vai (đọc vài lượt, Whisper chọn lượt rõ nhất), tiếng động, xuất video
 ke_chuyen/nen/           hình bối cảnh (lấy từ kho Phim-hay)
-ke_chuyen/MAU_HU_RUOC.txt         kịch bản mẫu trên trang và trong câu lệnh ChatGPT (công thức 30% hài, 30% kiến thức, 40% tình người)
+ke_chuyen/MAU_NHIEU_VAI.txt       kịch bản mẫu nhiều vai trên trang
 ke_chuyen/MAU_CA_XOM.txt          kịch bản mẫu kiểu nét que (mặc định), có khung giải thích và mảng miếng
 ke_chuyen/MAU_DONG_TIEN_ME.txt   kịch bản mẫu kiểu tranh chi tiết (dòng `KIỂU: tranh`)
 .github/workflows/ke-chuyen.yml  máy dựng trên GitHub
@@ -67,7 +67,7 @@ Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊC
 - Hình nền tranh tràn màn hình (`ke_chuyen/nen/<mã>.jpg`, 2420×1351), nhân vật vẽ bằng `nguoiP`, máy quay `quayP` tự đổi toàn, trung, cận. Có cả khung dọc và ngang.
 - **Hợp kịch bản** (`hopCanh`): lời kể nhắc việc gì thì nhân vật làm đúng việc đó; cảnh chưa giao việc thì làm việc hợp với nơi (`VIEC`); lời kể nhắc đồ vật thì tự quay cận món đó (`vatTrong`). `KC.khop` cho bảng soát từng câu đi với hình gì.
 - **Nơi chưa có hình** thì máy vẽ tạm bằng `VE_TAM`. Tải hình lên ở mục "Kho nền cho phim" là tự thay. Nơi tự thêm ghi trong `nen/_them.json`.
-- Câu lệnh nhờ ChatGPT vẽ nền: `ke_chuyen/CAU_LENH_NEN.txt`. Kịch bản mẫu: `ke_chuyen/MAU_PHIM.txt`.
+- Câu lệnh nhờ ChatGPT vẽ nền: `ke_chuyen/CAU_LENH_NEN.txt`. Kịch bản mẫu: `ke_chuyen/MAU_NHIEU_VAI.txt`.
 - Thêm động tác: một dòng trong `HANH` (từ gọi) và một dòng trong `HD` (tư thế); đồ đạc đi kèm vẽ ở `doSau` hoặc `doSan`.
 
 ## Phim Hay – phim hoạt hình 2D (trang `/phim-hay`)
