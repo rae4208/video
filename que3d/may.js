@@ -295,6 +295,72 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
     oval(T(-18, 30), 10, 13, 'rgba(255,255,255,.0)', 5); oval(T(26, 28), 10, 13, 'rgba(255,255,255,.0)', 5);
   };
 
+
+  // ---------- ghép tự chọn: tóc / phụ kiện đầu / phụ kiện thân / đồ cầm tay ----------
+  // nv.ghep = {toc, dau, than, cam, mauToc, mauPhu}; các phần lấy từ dàn vai ở trên.
+  if (nv.ghep) {
+    const gp = nv.ghep, mt = gp.mauToc || '#4a3226', mp = gp.mauPhu || '#d63a5c';
+    // tóc
+    if (gp.toc === 'nu') tocNu(mt);
+    else if (gp.toc === 'cung') cungToc(mt);
+    else if (gp.toc === 'bui') { oval(face(0, -86), 32, 28, mt, 6); cungToc(mt); }
+    else if (gp.toc === 'nam') tocNam();
+    // phụ kiện đầu
+    if (gp.dau === 'kinh') kinh();
+    else if (gp.dau === 'kinhden') { pill(face(6, 2), 140, 44, 20, MUC, 6); pill(face(74, 16), 18, 26, 8, '#2456a6', 4); netU([face(74, 28), face(88, 62), face(58, 92)], 4); }
+    else if (gp.dau === 'kinh_tron') { for (const ben of [-1, 1]) oval(face(ben * 30 + 6, 4), 27, 25, 'rgba(212,247,255,.45)', 5); netU([face(-2, 0), face(14, 0)], 5); }
+    else if (gp.dau === 'no_to') { for (const ben of [-1, 1]) oval(face(ben * 38, -72), 40, 24, mp, 6); oval(face(0, -72), 15, 15, '#d63a5c', 5); }
+    else if (gp.dau === 'no_nho') { for (const ben of [-1, 1]) oval(face(52 + ben * 20, -62), 24, 15, mp, 5); oval(face(52, -62), 11, 11, '#ffcf43', 4); }
+    else if (gp.dau === 'hoa_tai') { for (const ben of [-1, 1]) pill(face(ben * 72, 22), 16, 30, 8, '#ffcf43', 4); }
+    else if (gp.dau === 'mu_bao_hiem') { muDome(mp); netU([face(-70, -10), face(-64, 34), face(-30, 58)], 5); }
+    else if (gp.dau === 'mu_bao_ho') muDome(mp, 160);
+    else if (gp.dau === 'mu_kepi') { muDome(mp, 150); pill(face(44, -14), 72, 14, 7, MUC, 5); oval(face(0, -58), 13, 13, '#ffcf43', 4); }
+    else if (gp.dau === 'mu_cuu_hoa') muDome(mp, 176);
+    else if (gp.dau === 'mu_luoi') muLuoi(mp);
+    else if (gp.dau === 'mu_nguoc') muLuoi(mp, true);
+    else if (gp.dau === 'mu_dau_bep') { pill(face(0, -78), 104, 62, 16, '#ffffff', 6); oval(face(0, -112), 46, 26, '#ffffff', 6); }
+    else if (gp.dau === 'non_la') { poly([face(-104, -30), face(104, -30), face(0, -124)], '#e8c87a', 6); netU([face(-58, -66), face(58, -66)], 4, '#c9a24a'); netU([face(0, -124), face(-52, -32)], 4, '#c9a24a'); netU([face(0, -124), face(52, -32)], 4, '#c9a24a'); }
+    else if (gp.dau === 'tai_nghe') { const arc = []; for (let i = 0; i <= 40; i++) arc.push(face(80 * Math.cos(i * Math.PI / 40), -6 - 80 * Math.sin(i * Math.PI / 40))); netU(arc, 10, mp); for (const ben of [-1, 1]) pill(face(ben * 78, 10), 30, 52, 12, mp, 5); netU([face(78, 34), face(56, 66)], 6, '#33404f'); oval(face(50, 70), 10, 10, '#33404f', 4); }
+    else if (gp.dau === 'khan_che') pill(face(6, 42), 128, 52, 24, mp, 6);
+    else if (gp.dau === 'khan_trum') { for (const ben of [-1, 1]) pill(face(ben * 70, 22), 16, 76, 8, mp, 5); }
+    else if (gp.dau === 'guong_tran') oval(face(6, -52), 17, 17, '#d4f7ff', 5);
+    else if (gp.dau === 'mu_co_trang') { pill(face(0, -72), 118, 40, 12, mp, 6); netU([face(-92, -56), face(92, -56)], 7, '#e0a81e'); oval(face(0, -74), 13, 13, '#ffcf43', 4); }
+    // phụ kiện thân
+    if (gp.than === 'cavat') caVat(mp);
+    else if (gp.than === 'cavat_nho') caVat(mp, true);
+    else if (gp.than === 'the') theNhanVien();
+    else if (gp.than === 'tapde') tapDe(mp);
+    else if (gp.than === 'phan_quang') aoPhanQuang(mp);
+    else if (gp.than === 'vong_co') { netU([trunk(-30, -66), trunk(-16, -48), trunk(0, -42), trunk(16, -48), trunk(30, -66)], 5, '#e0a81e'); oval(trunk(0, -36), 10, 12, mp, 4); }
+    else if (gp.than === 'chuoi_ngoc') { for (let i = -2; i <= 2; i++) oval(trunk(i * 15, -40 - Math.abs(i) * 4), 6, 6, '#fff3d6', 3); }
+    else if (gp.than === 'khan_quang') poly([trunk(-30, -64), trunk(30, -64), trunk(0, -16)], mp, 5);
+    else if (gp.than === 'ong_nghe') { netU([trunk(-28, -64), trunk(0, -34), trunk(28, -64)], 6, mp); oval(trunk(30, -26), 11, 11, '#c0c8d4', 4); }
+    else if (gp.than === 'thuoc_day') { netU([trunk(-30, -66), trunk(-12, -30), trunk(12, -30), trunk(30, -66)], 9, '#ffcf43'); for (let i = -2; i <= 2; i++) netU([trunk(i * 11, -36), trunk(i * 11, -28)], 3, '#8a5a3a'); }
+    else if (gp.than === 'huy_hieu') oval(trunk(-30, -44), 12, 12, '#ffcf43', 4);
+    // đồ cầm tay
+    if (gp.cam === 'may_tinh') { pill(T(6, 6), 62, 76, 8, '#33404f', 6); pill(T(6, -16), 46, 24, 4, '#bfe8d8', 4); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) oval(T(-12 + c * 18, 6 + r * 16), 5, 5, '#e8edf2'); }
+    else if (gp.cam === 'ho_so') { pill(T(8, 4), 64, 82, 6, mp, 6); pill(T(8, 8), 48, 62, 4, '#ffffff', 4); netU([T(-8, -8), T(24, -8)], 5, '#8a97a8'); netU([T(-8, 8), T(24, 8)], 5, '#8a97a8'); }
+    else if (gp.cam === 'khay_banh') { pill(T(0, 18), 104, 14, 7, '#c0c8d4', 5); for (const dx of [-34, 0, 34]) { oval(T(dx, 2), 20, 15, '#f0b35e', 5); oval(T(dx, -6), 7, 6, '#d63a5c', 3); } }
+    else if (gp.cam === 'hop_hang') { pill(T(10, 10), 84, 72, 6, '#c98a5a', 6); netU([T(10, -26), T(10, 46)], 6, '#8a5a3a'); netU([T(-32, 10), T(52, 10)], 6, '#8a5a3a'); }
+    else if (gp.cam === 'sach') { pill(T(6, 6), 66, 84, 6, mp, 6); pill(T(12, 6), 50, 70, 4, '#ffffff', 4); netU([T(-2, -14), T(26, -14)], 5, '#8a97a8'); netU([T(-2, 2), T(26, 2)], 5, '#8a97a8'); }
+    else if (gp.cam === 'cap_sach') { pill(T(8, 16), 70, 62, 12, mp, 6); pill(T(8, 2), 44, 26, 8, '#ffcf43', 4); }
+    else if (gp.cam === 'va') { netU([T(0, 30), T(14, -30)], 7, '#8a97a8'); oval(T(18, -42), 14, 18, '#c0c8d4', 5); }
+    else if (gp.cam === 'duong') netU([T(0, 34), T(26, -34)], 11, '#33404f');
+    else if (gp.cam === 'binh_cuu_hoa') { pill(T(8, 12), 44, 84, 14, '#d63a5c', 6); netU([T(8, -30), T(30, -48)], 7, '#33404f'); pill(T(8, 6), 44, 20, 4, '#ffffff', 3); }
+    else if (gp.cam === 'bua') { netU([T(0, 36), T(10, -18)], 9, '#8a5a3a'); pill(T(16, -28), 52, 24, 6, '#8a97a8', 5); }
+    else if (gp.cam === 'gio') { pill(T(6, 24), 76, 52, 10, '#c98a5a', 6); for (const dx of [-22, 0, 22]) netU([T(dx, 2), T(dx - 6, -34)], 6, '#e0a81e'); }
+    else if (gp.cam === 'micro') { pill(T(4, 16), 26, 62, 12, '#33404f', 5); oval(T(4, -24), 20, 20, '#8a97a8', 5); }
+    else if (gp.cam === 'cap') { pill(T(8, 22), 92, 66, 8, '#6a4530', 6); netU([T(-14, -10), T(-14, -26), T(30, -26), T(30, -10)], 7, '#6a4530'); pill(T(8, 22), 24, 16, 4, '#ffcf43', 4); }
+    else if (gp.cam === 'the_vang') { pill(T(8, 2), 76, 48, 8, '#ffcf43', 6); netU([T(-24, -8), T(40, -8)], 7, '#8a5a3a'); }
+    else if (gp.cam === 'vo_lang') { const ring = []; for (let i = 0; i <= 36; i++) ring.push(T(10 + 38 * Math.cos(i * Math.PI / 18), 6 + 38 * Math.sin(i * Math.PI / 18))); netU(ring, 9, '#33404f'); netU([T(-28, 6), T(48, 6)], 7, '#33404f'); }
+    else if (gp.cam === 'co_le') { netU([T(0, 36), T(16, -22)], 10, '#8a97a8'); oval(T(20, -34), 17, 17, 'rgba(255,255,255,.0)', 9); }
+    else if (gp.cam === 'keo') keo();
+    else if (gp.cam === 'gio_hang') { pill(T(6, 26), 84, 56, 10, '#c98a5a', 6); netU([T(-28, 2), T(6, -30), T(40, 2)], 7, '#8a5a3a'); oval(T(-16, 6), 14, 14, '#d63a5c', 4); oval(T(18, 4), 14, 14, '#3a9d63', 4); }
+    else if (gp.cam === 'choi') { netU([T(-6, 44), T(30, -64)], 9, '#8a5a3a'); for (let i = -2; i <= 2; i++) netU([T(30 + i * 4, -64), T(30 + i * 13, -104)], 7, '#e0a81e'); }
+    else if (gp.cam === 'em_be') { pill(trunk(16, -26), 74, 58, 24, mp, 5); oval(trunk(16, -66), 27, 25, GIAY, 5); oval(trunk(8, -68), 3.5, 5, MUC); oval(trunk(24, -68), 3.5, 5, MUC); netU([trunk(10, -54), trunk(22, -54)], 4); oval(trunk(16, -92), 8, 8, '#ffcf43', 3); }
+    return;
+  }
+
   if (pk === 'tongtai') {
     cungToc(MUC); kinh(); caVat('#d63a5c');
   } else if (pk === 'nutongtai') {
@@ -764,5 +830,18 @@ window.veTheQue = (mo, nu, giay) => {
   x.fillStyle = MUC; x.fillRect(0, chan, W, 4 * U);
   const nv = { pk: phuKien(khongDau(mo)), nu: !!nu, giay: giay || MAU_GIAY[0] };
   veActor(nv, W / 2, chan, (H * 0.80) / 372, { t: 0.4, mouth: 'smile', gaze: [0.4, 0] });
+  return cv.toDataURL('image/jpeg', 0.9);
+};
+
+// vẽ thẻ nhân vật ghép tự chọn: nền chọn màu + vòng tròn + nhân vật
+window.veTheGhep = (ghep, nu, giay, mat, nen) => {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.fillStyle = nen || '#fdf3e3'; x.fillRect(0, 0, W, H);
+  tronVe(W / 2, H * 0.47, W * 0.40, 'rgba(255,255,255,.35)');
+  const chan = H * 0.92;
+  x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(0, chan, W, H - chan);
+  x.fillStyle = MUC; x.fillRect(0, chan, W, 4 * U);
+  const nv = { pk: '', ghep, nu: !!nu, giay: giay || MAU_GIAY[0] };
+  veActor(nv, W / 2, chan, (H * 0.80) / 372, { t: 0.4, mouth: mat || 'smile', gaze: [0.4, 0] });
   return cv.toDataURL('image/jpeg', 0.9);
 };

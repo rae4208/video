@@ -497,6 +497,12 @@ button.vang{background:var(--gold);border-color:var(--gold);color:#111}
 input.w{width:100%}
 .kn{font-weight:700}
 .bc{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+body.pg-ghep main{max-width:1060px;margin:0 auto;padding:18px 14px 110px}
+body.pg-ghep .ghep-luoi{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:14px;align-items:start}
+body.pg-ghep .ghep-xem{padding:10px;position:sticky;top:12px}
+body.pg-ghep .ghep-xem canvas,body.pg-ghep .ghep-xem iframe{width:100%;aspect-ratio:9/16;display:block;border:0;border-radius:10px;background:#f7ecd2}
+body.pg-ghep input[type=color]{height:42px;padding:4px}
+@media(max-width:760px){body.pg-ghep .ghep-luoi{grid-template-columns:1fr}body.pg-ghep .ghep-xem{position:static;max-width:340px;margin:0 auto;width:100%}}
 </style>
 <nav id="dayApp" aria-label="Các phần mềm">
 <a href="/anime"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.1 6.9 19l1.2-5.7L3.8 9.4l5.8-.6z"/></svg><span>Anime</span></a>
@@ -506,6 +512,7 @@ input.w{width:100%}
 <a href="/phim-hay"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><span>Phim hay</span></a>
 <a href="/kho-anh-nen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3-3 5 5"/></svg><span>Kho ảnh nền</span></a>
 <a href="/kho-giong"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Kho giọng</span></a>
+<a href="/ghep-nhan-vat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.9-3.2 3.1-4.8 6-4.8 1.2 0 2.3.3 3.2.8M16 4v6M13 7h6M16 14v6M13 17h6"/></svg><span>Ghép nhân vật</span></a>
 <a href="/kho-nhan-vat"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span>Kho nhân vật</span></a>
 </nav>
 <script>

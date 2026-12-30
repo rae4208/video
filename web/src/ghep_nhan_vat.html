@@ -1,0 +1,248 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghép nhân vật — Xưởng video của Rae</title>
+</head><body class="pg-ghep">
+<div id="login" hidden><div class="panel"><h1 style="font-size:30px">Ghép nhân vật</h1>
+<form id="lf"><label>Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
+<p><button class="chinh" style="width:100%">Vào</button></p><p id="pwE" style="color:#ff8a8a;font-weight:700"></p></form></div></div>
+
+<main id="app" hidden>
+<h1>Ghép nhân vật</h1>
+<p>Chọn một vai gốc rồi đổi từng phần: tóc, mặt, đồ, phụ kiện, đồ cầm tay. Ghép xong lưu vào kho của mày.</p>
+<div class="chon" id="heChon">
+<button type="button" data-he="kt" aria-pressed="true">Kịch tính</button>
+<button type="button" data-he="que" aria-pressed="false">Người que</button>
+</div>
+
+<div class="ghep-luoi">
+<section class="panel ghep-xem">
+<canvas id="xemKt" width="540" height="960"></canvas>
+<iframe id="xemQue" src="/que/phim.html" title="Xem trước người que" hidden></iframe>
+</section>
+
+<section class="panel">
+<div id="ktCtl">
+<label>Vai gốc<select id="ktPreset"></select></label>
+<div class="hai">
+<label>Giới tính<select id="ktNu"><option value="0">Nam</option><option value="1">Nữ</option></select></label>
+<label>Biểu cảm<select id="ktE"></select></label>
+</div>
+<div class="hai">
+<label>Kiểu tóc<select id="ktToc"></select></label>
+<label>Màu tóc<input type="color" id="ktMauToc" value="#241612"></label>
+</div>
+<div class="hai">
+<label>Trang phục<select id="ktDo"></select></label>
+<label>Màu trang phục<input type="color" id="ktMauAo" value="#1f2739"></label>
+</div>
+<div class="hai">
+<label>Quần / váy<input type="color" id="ktMauQuan" value="#171d2b"></label>
+<label>Màu phụ (cà vạt, sơ mi, tạp dề)<input type="color" id="ktMauPhu" value="#7a1622"></label>
+</div>
+<div class="hai">
+<label>Phụ kiện đầu<select id="ktDau"></select></label>
+<label>Phụ kiện thân<select id="ktThan"></select></label>
+</div>
+<label>Đồ cầm tay<select id="ktCam"></select></label>
+</div>
+
+<div id="queCtl" hidden>
+<label>Vai gốc<select id="quePreset"></select></label>
+<div class="hai">
+<label>Giới tính<select id="queNu"><option value="0">Nam</option><option value="1">Nữ</option></select></label>
+<label>Biểu cảm<select id="queE">
+<option value="smile">Cười</option><option value="neutral">Lạnh</option>
+<option value="oh">Ngạc nhiên</option><option value="frown">Buồn / giận</option></select></label>
+</div>
+<div class="hai">
+<label>Kiểu tóc<select id="queToc"></select></label>
+<label>Màu tóc<input type="color" id="queMauToc" value="#4a3226"></label>
+</div>
+<div class="hai">
+<label>Phụ kiện đầu<select id="queDau"></select></label>
+<label>Màu phụ kiện<input type="color" id="queMauPhu" value="#d63a5c"></label>
+</div>
+<div class="hai">
+<label>Phụ kiện thân<select id="queThan"></select></label>
+<label>Màu giày<input type="color" id="queGiay" value="#2456a6"></label>
+</div>
+<label>Đồ cầm tay<select id="queCam"></select></label>
+</div>
+
+<label>Màu nền thẻ<input type="color" id="nen" value="#f7ecd2"></label>
+<label>Tên vai của mày<input id="tenVai" placeholder="Ví dụ: Chị Lan kế toán"></label>
+<div class="hang">
+<button type="button" id="ngauNhien">Ngẫu nhiên</button>
+<button type="button" id="copyVai">Copy dòng VAI:</button>
+<button type="button" class="chinh" id="luuKho">Lưu vào kho</button>
+</div>
+<p class="note">Dòng VAI: gọi vai gốc gần nhất để máy vẽ diễn trong phim. Bản ghép đã lưu nằm trong Kho nhân vật, chọn được khi dựng để chèn bìa và đầu phim.</p>
+<p id="trangThai" role="status"></p>
+</section>
+</div>
+</main>
+
+<script src="/kt/nhan_vat.js"></script><script src="/kt/kho.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));
+ if(r.status===401){$('app').hidden=true;$('login').hidden=false;throw Error('Cần đăng nhập')}
+ if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
+const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.style.color=loi?'#ff8a8a':''};
+let he='kt';
+const chonNgau=a=>a[Math.floor(Math.random()*a.length)];
+const sachTen=s=>s.replace(/Du học sinh/g,'Bạn trẻ').replace(/Chủ quán Đài Loan/g,'Chủ quán');
+function napSelect(el,ds){el.innerHTML='';for(const[v,t]of ds)el.append(new Option(t,v))}
+
+/* ---------- Kịch tính: config vai là tham số, ghép trực tiếp ---------- */
+const KT_TOC={vuot:'Vuốt ngược',nam:'Nam ngắn',nguoc:'Chải ngược',roi:'Rối lãng tử',cua:'Cua ngắn',bui:'Búi cao',dai:'Dài thẳng',xoan:'Xoăn dài',bob:'Bob',duoi:'Buộc đuôi',haibim:'Hai bím',haibui:'Hai búi',bui_nam:'Búi nam cổ trang',dai_nam:'Dài nam cổ trang',co_nu:'Cổ trang nữ',phuong:'Mũ phượng',vua:'Mũ vua',mu_quan:'Mũ quan',mu_tru:'Mũ tướng',trum:'Trùm đầu',non:'Nón lá nữ',non_nam:'Nón lá nam',hoi:'Hói',troc:'Trọc',mu:'Mũ bảo vệ'};
+const KT_DO={vest:'Vest cà vạt',vestmo:'Vest mở',vestno:'Vest nơ',dam:'Đầm',long:'Áo dài phu nhân',somivay:'Sơ mi + váy',tapde:'Tạp dề',hoodie:'Hoodie',nut:'Áo nút',hoa:'Áo hoa',blouse:'Áo blouse',tau:'Áo Tàu',bao:'Cổ trang',giap:'Giáp',linh:'Quân phục',dai:'Áo dài đen',baloo:'Ba lỗ'};
+const KT_CAM={may_tinh:'Máy tính',ho_so:'Hồ sơ',khay_banh:'Khay bánh',khay_cafe:'Khay cà phê',hop_hang:'Hộp hàng',hop_thuoc:'Hộp thuốc',sach:'Sách',vo_lang:'Vô lăng',co_le:'Cờ lê',bua:'Búa',va:'Vá múc',gio:'Giỏ',gio_lua:'Giỏ lúa',choi:'Chổi',ca:'Cá',keo:'Kéo',the_tien:'Thẻ ngân hàng',cap:'Cặp táp',duong:'Dùi cui',binh_cuu_hoa:'Bình cứu hỏa',micro:'Micro',ly_ruou:'Ly rượu',hop_qua:'Hộp quà',dien_thoai:'Điện thoại',tui_xach:'Túi xách',hoa:'Bó hoa',quat:'Quạt',em_be:'Em bé'};
+const KT_E={n:'Thường',lanh:'Lạnh lùng',vua:'Vênh váo',cuoi:'Cười',gian:'Giận',soc:'Sốc',ngo:'Ngơ ngác',thuong:'Thương hại',khoc:'Khóc',yeu:'Yêu thương'};
+const KT_DAU=[['','Không'],['kinh','Kính'],['kinhden','Kính đen'],['voan','Voan cô dâu'],['tramVang','Trâm vàng'],['tramNgoc','Trâm ngọc'],['muyta','Mũ y tá'],
+ ['mu:bao_hiem','Mũ bảo hiểm'],['mu:bao_ho','Mũ bảo hộ'],['mu:luoi','Mũ lưỡi trai'],['mu:dau_bep','Mũ đầu bếp'],['mu:canh_sat','Mũ cảnh sát'],['mu:cuu_hoa','Mũ cứu hỏa'],['mu:khan','Khăn trùm'],['mu:tai_nghe','Tai nghe']];
+const KT_THAN=[['','Không'],['ngoc','Vòng ngọc'],['the','Thẻ nhân viên'],['dongho','Đồng hồ'],['khuyen','Hoa tai'],['tai','Tai nghe vệ sĩ'],['phanQuang','Áo phản quang'],['khanCo','Khăn quàng cổ'],['huyHieu','Huy hiệu'],['thuocDay','Thước dây'],['hoaCai','Hoa cài áo'],['ria','Ria mép'],['rau','Râu dài'],['khanTui','Khăn túi vest']];
+let ktMa='tong_tai',ktCfg={},ktE='lanh';
+const ktRoles=KHO.flatMap(([nhom,L])=>L.map(([ma,ten,c,e])=>({nhom,ma,ten,c,e})));
+function ktNapPreset(){const el=$('ktPreset');el.innerHTML='';
+ for(const[nhom,L]of KHO){const g=document.createElement('optgroup');g.label=nhom==='DU HỌC'?'ĐỜI THƯỜNG THÊM':nhom;
+  for(const[ma,ten]of L)g.append(new Option(sachTen(ten),ma));el.append(g)}}
+function ktPool(k){return[...new Set(ktRoles.map(r=>r.c[k]).filter(Boolean))]}
+function ktNapPhan(){
+ napSelect($('ktToc'),ktPool('toc').map(v=>[v,KT_TOC[v]||v]));
+ napSelect($('ktDo'),ktPool('do').map(v=>[v,KT_DO[v]||v]));
+ napSelect($('ktCam'),[['','Không'],...ktPool('camDo').map(v=>[v,KT_CAM[v]||v])]);
+ napSelect($('ktE'),Object.entries(KT_E));
+ napSelect($('ktDau'),KT_DAU);napSelect($('ktThan'),KT_THAN);}
+function ktTuPreset(ma){ktMa=ma;const r=ktRoles.find(x=>x.ma===ma);ktCfg=JSON.parse(JSON.stringify(r.c));ktE=r.e||'n';
+ $('ktPreset').value=ma;$('ktNu').value=ktCfg.nu?'1':'0';$('ktE').value=ktE;
+ $('ktToc').value=ktCfg.toc||'nam';$('ktMauToc').value=ktCfg.mau||'#241612';
+ $('ktDo').value=ktCfg.do||'nut';$('ktMauAo').value=ktCfg.ao||'#333333';
+ $('ktMauQuan').value=ktCfg.vay||ktCfg.quan||'#222222';
+ $('ktMauPhu').value=ktCfg.cavat||ktCfg.so||ktCfg.td||'#7a1622';
+ $('ktCam').value=ktCfg.camDo||'';
+ $('ktDau').value=ktCfg.mu?'mu:'+ktCfg.mu:(KT_DAU.map(x=>x[0]).find(k=>k&&ktCfg[k])||'');
+ $('ktThan').value=KT_THAN.map(x=>x[0]).find(k=>k&&ktCfg[k])||'';
+ if(!$('tenVai').value)$('tenVai').value=sachTen(r.ten);
+ ktVe()}
+function ktDoc(){const c=ktCfg;
+ c.nu=$('ktNu').value==='1'?1:0;if(c.nu&&!c.son)c.son='#c24a5e';if(!c.nu)delete c.son;
+ ktE=$('ktE').value;c.toc=$('ktToc').value;c.mau=$('ktMauToc').value;
+ c.do=$('ktDo').value;c.ao=$('ktMauAo').value;
+ if(['dam','long','bao','giap'].includes(c.do)||c.vay){c.vay=$('ktMauQuan').value;delete c.quan}
+ else{c.quan=$('ktMauQuan').value;delete c.vay;delete c.vayOm;delete c.xoe}
+ c.cavat=c.so=c.td=$('ktMauPhu').value;
+ if($('ktCam').value)c.camDo=$('ktCam').value;else delete c.camDo;
+ for(const[k]of KT_DAU)if(k&&!k.startsWith('mu:'))delete c[k];
+ delete c.mu;delete c.muMau;
+ const dau=$('ktDau').value;
+ if(dau.startsWith('mu:')){c.mu=dau.slice(3);c.muMau=$('ktMauPhu').value}
+ else if(dau)c[dau]=dau==='khuyen'?'#f1eee8':1;
+ for(const[k]of KT_THAN)if(k)delete c[k];
+ const than=$('ktThan').value;
+ if(than)c[than]=than==='khuyen'?'#f1eee8':than==='phanQuang'?'#e8f06a':than==='khanCo'?$('ktMauPhu').value:than==='khanTui'?'#e8c877':than==='ria'?'#3a2a20':1;
+ c.tay=c.tay0?0:c.ao;
+ ktVe()}
+function ktVe(){const cv=$('xemKt'),g=cv.getContext('2d');
+ g.fillStyle=$('nen').value;g.fillRect(0,0,540,960);
+ g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(270,450,216,0,7);g.fill();
+ g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,884,540,76);
+ AI.__ghep={da:'#fdeeda',giay:'#17171c',...ktCfg};
+ nguoi(g,'__ghep',{x:270,y:884,s:1.42/((ktCfg.be||ktCfg.to||1)),e:ktE,t:1})}
+function ktNgau(){ktTuPreset(chonNgau(ktRoles).ma);
+ $('ktToc').value=chonNgau(ktPool('toc'));$('ktDo').value=chonNgau(ktPool('do'));
+ $('ktCam').value=chonNgau(['',...ktPool('camDo')]);$('ktE').value=chonNgau(Object.keys(KT_E));
+ $('ktDau').value=chonNgau(KT_DAU)[0];$('ktThan').value=chonNgau(KT_THAN)[0];
+ const mau=['#1f2739','#7a1622','#14524e','#c9a24a','#5d3a6e','#e0607a','#2e6b8c','#f2c14e','#17171c','#f4f1ea'];
+ $('ktMauAo').value=chonNgau(mau);$('ktMauQuan').value=chonNgau(mau);$('ktMauPhu').value=chonNgau(mau);
+ ktDoc()}
+
+/* ---------- Người que: ghép phần trong iframe máy que ---------- */
+const QUE_TOC=[['nam','Nam chỏm'],['nu','Nữ dài'],['cung','Dải tóc'],['bui','Búi'],['khong','Không tóc']];
+const QUE_DAU=[['','Không'],['kinh','Kính'],['kinh_tron','Kính tròn'],['kinhden','Kính đen'],['no_to','Nơ to'],['no_nho','Nơ nhỏ'],['hoa_tai','Hoa tai'],
+ ['mu_bao_hiem','Mũ bảo hiểm'],['mu_bao_ho','Mũ bảo hộ'],['mu_kepi','Mũ cảnh sát'],['mu_cuu_hoa','Mũ cứu hỏa'],['mu_luoi','Mũ lưỡi trai'],['mu_nguoc','Mũ ngược'],
+ ['mu_dau_bep','Mũ đầu bếp'],['non_la','Nón lá'],['tai_nghe','Tai nghe'],['khan_che','Khăn che mặt'],['khan_trum','Khăn trùm'],['guong_tran','Gương trán'],['mu_co_trang','Mũ cổ trang + trâm']];
+const QUE_THAN=[['','Không'],['cavat','Cà vạt'],['cavat_nho','Cà vạt nhỏ'],['the','Thẻ nhân viên'],['tapde','Tạp dề'],['phan_quang','Áo phản quang'],
+ ['vong_co','Vòng cổ'],['chuoi_ngoc','Chuỗi ngọc'],['khan_quang','Khăn quàng'],['ong_nghe','Ống nghe'],['thuoc_day','Thước dây'],['huy_hieu','Huy hiệu']];
+const QUE_CAM=[['','Không'],['may_tinh','Máy tính'],['ho_so','Hồ sơ'],['khay_banh','Khay bánh'],['hop_hang','Hộp hàng'],['sach','Sách'],['cap_sach','Cặp sách'],
+ ['va','Vá múc'],['duong','Dùi cui'],['binh_cuu_hoa','Bình cứu hỏa'],['bua','Búa'],['gio','Giỏ lúa'],['micro','Micro'],['cap','Cặp táp'],['the_vang','Thẻ vàng'],
+ ['vo_lang','Vô lăng'],['co_le','Cờ lê'],['keo','Kéo'],['gio_hang','Giỏ hàng'],['choi','Chổi'],['em_be','Em bé']];
+// tách 34 vai que thành phần để preset nào cũng ghép tiếp được
+const QUE_PHAN={tongtai:['cung','kinh','cavat',''],nutongtai:['bui','kinh','cavat_nho',''],thuky:['nu','no_nho','the',''],
+ honthe:['nu','hoa_tai','vong_co',''],traxanh:['nu','no_to','',''],mechong:['bui','kinh_tron','chuoi_ngoc',''],
+ vesi:['cung','kinhden','',''],ketoan:['nu','kinh','','may_tinh'],nhansu:['nu','','the','ho_so'],
+ banbanh:['nu','','tapde','khay_banh'],shipper:['khong','mu_bao_hiem','phan_quang','hop_hang'],
+ bacsi:['nam','guong_tran','ong_nghe',''],giaovien:['nu','kinh','','sach'],hocsinh:['nu','','khan_quang','cap_sach'],
+ daubep:['khong','mu_dau_bep','tapde','va'],canhsat:['khong','mu_kepi','huy_hieu','duong'],
+ cuuhoa:['khong','mu_cuu_hoa','phan_quang','binh_cuu_hoa'],congnhan:['khong','mu_bao_ho','phan_quang','bua'],
+ nongdan:['khong','non_la','','gio'],streamer:['nu','tai_nghe','','micro'],luatsu:['nam','','cavat','cap'],
+ nganhang:['nu','','the','the_vang'],taxi:['khong','mu_luoi','','vo_lang'],suaxe:['khong','mu_nguoc','phan_quang','co_le'],
+ thomay:['nu','','thuoc_day','keo'],cattoc:['nam','','','keo'],bim:['nu','','','em_be'],
+ bataphoa:['bui','kinh','tapde','gio_hang'],laocong:['cung','khan_trum','phan_quang','choi'],
+ cotrang:['khong','mu_co_trang','',''],satthu:['cung','khan_che','','']};
+let queRoles=[],queMa='';
+function queWin(){return $('xemQue').contentWindow}
+function queNap(){try{const d=queWin().document,c=d.getElementById('c');
+  if(c){c.style.width='100%';c.style.height='100%'}queRoles=queWin().danQue()}catch(e){return}
+ if(!queRoles.length)return;
+ napSelect($('quePreset'),queRoles.map(r=>[r.ma,r.ten]));
+ queTuPreset(queRoles[0].ma)}
+function queTuPreset(ma){const r=queRoles.find(x=>x.ma===ma);if(!r)return;queMa=ma;
+ const[toc,dau,than,cam]=QUE_PHAN[r.pk]||[r.nu?'nu':'nam','','',''];
+ $('quePreset').value=ma;$('queNu').value=r.nu?'1':'0';
+ $('queToc').value=toc;$('queDau').value=dau;$('queThan').value=than;$('queCam').value=cam;
+ $('queGiay').value=r.giay;
+ if(!$('tenVai').value||he==='que')$('tenVai').value=r.ten.replace(/ người que$/,'');
+ queVe()}
+function queGhep(){return{toc:$('queToc').value,dau:$('queDau').value,than:$('queThan').value,cam:$('queCam').value,
+ mauToc:$('queMauToc').value,mauPhu:$('queMauPhu').value}}
+function queVe(){try{queWin().veTheGhep(queGhep(),$('queNu').value==='1',$('queGiay').value,$('queE').value,$('nen').value)}catch(e){}}
+function queNgau(){queTuPreset(chonNgau(queRoles).ma);
+ $('queToc').value=chonNgau(QUE_TOC)[0];$('queDau').value=chonNgau(QUE_DAU)[0];
+ $('queThan').value=chonNgau(QUE_THAN)[0];$('queCam').value=chonNgau(QUE_CAM)[0];
+ $('queE').value=chonNgau(['smile','neutral','oh','frown']);
+ const mau=['#d63a5c','#2456a6','#1f9d7a','#e08a1e','#7a4fa3','#2a8fc9','#ff7fa5','#33404f'];
+ $('queMauPhu').value=chonNgau(mau);$('queGiay').value=chonNgau(mau);queVe()}
+
+/* ---------- chung ---------- */
+function doiHe(h){he=h;
+ for(const b of $('heChon').children)b.setAttribute('aria-pressed',b.dataset.he===h);
+ $('ktCtl').hidden=h!=='kt';$('queCtl').hidden=h!=='que';
+ $('xemKt').hidden=h!=='kt';$('xemQue').hidden=h!=='que';
+ if(h==='que'){if(!queRoles.length)queNap();else queVe()}else ktVe()}
+$('heChon').onclick=e=>{const b=e.target.closest('button');if(b)doiHe(b.dataset.he)};
+$('ktPreset').onchange=()=>ktTuPreset($('ktPreset').value);
+for(const id of['ktNu','ktE','ktToc','ktMauToc','ktDo','ktMauAo','ktMauQuan','ktMauPhu','ktDau','ktThan','ktCam'])
+ $(id).oninput=ktDoc;
+$('quePreset').onchange=()=>queTuPreset($('quePreset').value);
+for(const id of['queNu','queE','queToc','queMauToc','queDau','queMauPhu','queThan','queGiay','queCam'])
+ $(id).oninput=queVe;
+$('nen').oninput=()=>he==='kt'?ktVe():queVe();
+$('xemQue').onload=()=>{if(he==='que')queNap()};
+$('ngauNhien').onclick=()=>he==='kt'?ktNgau():queNgau();
+function dongVai(){const ten=$('tenVai').value.trim()||'Nhân vật';
+ const goc=he==='kt'?sachTen(ktRoles.find(r=>r.ma===ktMa).ten):(queRoles.find(r=>r.ma===queMa)||{}).mo||'tổng tài';
+ return 'VAI: '+ten+' = '+goc.toLowerCase()}
+$('copyVai').onclick=async()=>{const s=dongVai();
+ try{await navigator.clipboard.writeText(s);bao('Đã copy: '+s)}
+ catch(e){prompt('Copy dòng này:',s)}};
+$('luuKho').onclick=async()=>{const ten=$('tenVai').value.trim();
+ if(!ten)return bao('Đặt tên vai đã.',1);
+ $('luuKho').disabled=true;bao('Đang lưu vào kho…');
+ try{let anh;
+  if(he==='kt')anh=$('xemKt').toDataURL('image/jpeg',.88);
+  else{const src=queWin().document.getElementById('c'),c=document.createElement('canvas');
+   c.width=540;c.height=960;c.getContext('2d').drawImage(src,0,0,540,960);
+   anh=c.toDataURL('image/jpeg',.88)}
+  const goc=he==='kt'?sachTen(ktRoles.find(r=>r.ma===ktMa).ten):(queRoles.find(r=>r.ma===queMa)||{}).ten||'';
+  await api('/api/kho-nv/them',{ten,vai:(he==='kt'?'Ghép Kịch tính · ':'Ghép người que · ')+goc,anh});
+  bao('Xong, đã lưu "'+ten+'" vào kho. Mở Kho nhân vật để xem.')}
+ catch(e){bao(e.message,1)}finally{$('luuKho').disabled=false}};
+$('lf').onsubmit=async e=>{e.preventDefault();
+ try{await api('/api/login',{pw:$('pw').value});$('login').hidden=true;$('app').hidden=false}
+ catch(err){$('pwE').textContent=err.message}};
+ktNapPreset();ktNapPhan();ktTuPreset('tong_tai');
+napSelect($('queToc'),QUE_TOC);napSelect($('queDau'),QUE_DAU);
+napSelect($('queThan'),QUE_THAN);napSelect($('queCam'),QUE_CAM);
+(async()=>{try{await api('/api/kho-nv');$('app').hidden=false}catch(e){/* form đăng nhập hiện sẵn */}})();
+</script>
+</body></html>

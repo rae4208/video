@@ -7,6 +7,7 @@ import KT_PAGE from './kich_tinh.html';
 import AM_PAGE from './anime.html';
 import SUA_CANH from './sua_canh.html';
 import KHO_NV_PAGE from './kho_nhan_vat.html';
+import GHEP_NV_PAGE from './ghep_nhan_vat.html';
 import KHO_GIONG_PAGE from './kho_giong.html';
 import KHO_ANH_PAGE from './kho_anh_nen.html'; // kho ảnh nền Openverse/Pexels // kho nhân vật của Rae     // bảng sửa từng cảnh
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
@@ -502,6 +503,9 @@ export default {
     if (p === '/kho-nhan-vat' || p === '/kho-nhan-vat/') {
       return trang(KHO_NV_PAGE);
     }
+    if (p === '/ghep-nhan-vat' || p === '/ghep-nhan-vat/') {
+      return trang(GHEP_NV_PAGE);
+    }
     if (p === '/kho-giong' || p === '/kho-giong/') {
       return trang(KHO_GIONG_PAGE);
     }
@@ -818,6 +822,11 @@ export default {
           await gh(env, `/git/refs/tags/am-${id}`, { method: 'DELETE' });
         }
         return json({ ok: true });
+      }
+      if (p === '/que/may.js' || p === '/que/phim.html') {
+        const r = await rawFile(env, p === '/que/may.js' ? 'que3d/may.js' : 'que3d/phim.html');
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': (p.endsWith('.js') ? 'text/javascript' : 'text/html') + '; charset=utf-8', 'cache-control': 'private, max-age=60' } });
       }
       // ---------- PHIM KỊCH TÍNH ----------
       let kt = p.match(/^\/kt\/(nhan_vat|kho|do_vat|ghep|may)\.js$/);
