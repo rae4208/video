@@ -1,5 +1,13 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kho nhân vật — Xưởng video của Rae</title>
+<style>
+#chipNhom{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
+#chipNhom .chip{min-height:34px;cursor:pointer}
+#chipNhom .chip[aria-pressed=true]{background:var(--gold)!important;border-color:var(--gold)!important;color:#111!important;font-weight:800}
+#demMay{margin:8px 0 0;font-weight:700;color:#c9c9d2}
+#themMay{margin:16px auto 0;display:flex}
+#themMay[hidden]{display:none}
+</style>
 </head><body class="pg-kho">
 <div id="login" hidden><div class="panel"><h1 style="font-size:30px">Kho nhân vật</h1>
 <form id="lf"><label>Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
@@ -8,7 +16,12 @@
 <main id="app" hidden>
 <h1>Kho nhân vật</h1>
 
-<section class="panel"><h2 style="margin:4px 0 6px">Dàn vai và art các máy</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật thật của máy dựng: viết kịch bản theo máy ghi trên thẻ, dòng <b>VAI: tên = tên vai</b> (ví dụ <b>VAI: Minh = tổng tài</b>) là máy vẽ đúng người này diễn, đổi biểu cảm và cử chỉ theo thoại.</p><div id="gridMay"></div><p class="rong" id="rongMay" hidden>Chưa đọc được dàn vai máy.</p></section>
+<section class="panel"><h2 style="margin:4px 0 6px">Dàn vai và art các máy</h2><p style="margin:0 0 14px;opacity:.75">Nhân vật thật của máy dựng: viết kịch bản theo máy ghi trên thẻ, dòng <b>VAI: tên = tên vai</b> (ví dụ <b>VAI: Minh = tổng tài</b>) là máy vẽ đúng người này diễn, đổi biểu cảm và cử chỉ theo thoại.</p>
+<div class="bar"><input id="timMay" type="search" placeholder="Tìm theo tên… (gõ không dấu cũng khớp, ví dụ: tong tai)" aria-label="Tìm nhân vật theo tên"></div>
+<div id="chipNhom" role="group" aria-label="Lọc theo nhóm"></div>
+<p id="demMay" role="status"></p>
+<div id="gridMay"></div><p class="rong" id="rongMay" hidden>Chưa đọc được dàn vai máy.</p>
+<button id="themMay" hidden>Hiện thêm</button><div id="mocMay" aria-hidden="true"></div></section>
 
 <section class="panel"><h2 style="margin:4px 0 14px">Kho của mày</h2>
 
@@ -36,21 +49,54 @@ async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content
  if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
 const bao=(t,loi)=>{const e=$('trangThai');e.textContent=t;e.className=loi?'loi':''};
 let DS=[],MAY=[];
-async function tai(){const d=await api('/api/kho-nv');DS=d.items||[];MAY=d.may||[];veMay();ve()}
-function veMay(){const g=$('gridMay');g.innerHTML='';$('rongMay').hidden=MAY.length>0;
- const nhom=[...new Set(MAY.map(nv=>nv.nhom||'Dàn vai'))];
- for(const n of nhom){const h=document.createElement('h3');h.textContent=n;h.style.cssText='margin:18px 0 10px;font-size:15px;letter-spacing:.04em;opacity:.85';g.append(h);
-  const grid=document.createElement('div');grid.className='grid';g.append(grid);
-  for(const nv of MAY.filter(x=>(x.nhom||'Dàn vai')===n)){const c=document.createElement('article');c.className='card';
-   c.innerHTML=`<img src="/kho-may/anh/${nv.file}" alt="" loading="lazy"><div class="in"><h3></h3><div class="vai"></div><p class="note"></p></div>`;
-   c.querySelector('h3').textContent=nv.ten;
-   c.querySelector('.vai').textContent='Máy '+(nv.may||'Kịch tính');
-   c.querySelector('.note').textContent=nv.goi||'';
-   c.querySelector('img').onclick=()=>{$('sang').querySelector('img').src='/kho-may/anh/'+nv.file;$('sang').hidden=false};
-   grid.append(c)}}}
+async function tai(){const d=await api('/api/kho-nv');DS=d.items||[];MAY=d.may||[];
+ for(const nv of MAY)nv._kd=boDau(nv.ten);veChip();locMay();ve()}
+// kho dàn vai mấy trăm thẻ: tìm theo tên (không dấu cũng khớp), lọc theo nhóm,
+// chỉ render từng đợt 60 thẻ, ảnh loading=lazy — cuộn tới cuối hoặc bấm nút thì hiện đợt tiếp
+const DOT=60;
+const boDau=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D')
+ .toLowerCase().replace(/\s+/g,' ').trim();
+let nhomChon='',khopMay=[],daHien=0,gridCuoi=null,nhomCuoi=null;
+function veChip(){const dem=new Map();for(const nv of MAY){const n=nv.nhom||'Dàn vai';dem.set(n,(dem.get(n)||0)+1)}
+ if(nhomChon&&!dem.has(nhomChon))nhomChon='';
+ const hop=$('chipNhom');hop.innerHTML='';
+ for(const [n,so] of [['',MAY.length],...dem]){const b=document.createElement('button');
+  b.type='button';b.className='chip';b.textContent=(n||'Tất cả')+' · '+so;
+  b.setAttribute('aria-pressed',String(n===nhomChon));
+  b.onclick=()=>{nhomChon=n;for(const x of hop.children)x.setAttribute('aria-pressed',String(x===b));locMay()};
+  hop.append(b)}}
+function locMay(){const tu=boDau($('timMay').value).split(' ').filter(Boolean);
+ const thuTu=new Map();for(const nv of MAY){const n=nv.nhom||'Dàn vai';if(!thuTu.has(n))thuTu.set(n,thuTu.size)}
+ khopMay=MAY.filter(nv=>(!nhomChon||(nv.nhom||'Dàn vai')===nhomChon)&&tu.every(t=>(nv._kd||boDau(nv.ten)).includes(t)))
+  .sort((a,b)=>thuTu.get(a.nhom||'Dàn vai')-thuTu.get(b.nhom||'Dàn vai'));
+ $('gridMay').innerHTML='';daHien=0;gridCuoi=null;nhomCuoi=null;themDot()}
+function themDot(){const dot=khopMay.slice(daHien,daHien+DOT),g=$('gridMay');
+ for(const nv of dot){const n=nv.nhom||'Dàn vai';
+  if(n!==nhomCuoi){nhomCuoi=n;const h=document.createElement('h3');h.textContent=n;
+   h.style.cssText='margin:18px 0 10px;font-size:15px;letter-spacing:.04em;opacity:.85';g.append(h);
+   gridCuoi=document.createElement('div');gridCuoi.className='grid';g.append(gridCuoi)}
+  const c=document.createElement('article');c.className='card';
+  c.innerHTML=`<img src="/kho-may/anh/${nv.file}" alt="" loading="lazy" decoding="async"><div class="in"><h3></h3><div class="vai"></div><p class="note"></p></div>`;
+  c.querySelector('img').alt=nv.ten||'';
+  c.querySelector('h3').textContent=nv.ten;
+  c.querySelector('.vai').textContent='Máy '+(nv.may||'Kịch tính');
+  c.querySelector('.note').textContent=nv.goi||'';
+  c.querySelector('img').onclick=()=>{$('sang').querySelector('img').src='/kho-may/anh/'+nv.file;$('sang').hidden=false};
+  gridCuoi.append(c)}
+ daHien+=dot.length;capNhatDem()}
+function capNhatDem(){$('demMay').textContent=MAY.length
+  ?'Khớp '+khopMay.length+' / '+MAY.length+' thẻ · đang hiện '+daHien:'';
+ const rong=$('rongMay');rong.hidden=khopMay.length>0;
+ rong.textContent=MAY.length?'Không có thẻ nào khớp tên / nhóm đang chọn.':'Chưa đọc được dàn vai máy.';
+ const con=khopMay.length-daHien,b=$('themMay');b.hidden=con<=0;
+ if(con>0)b.textContent='Hiện thêm '+Math.min(DOT,con)+' thẻ (còn '+con+')'}
+$('timMay').addEventListener('input',locMay);
+$('themMay').onclick=themDot;
+if(window.IntersectionObserver)new IntersectionObserver(es=>{
+ if(es.some(e=>e.isIntersecting)&&daHien<khopMay.length)themDot()},{rootMargin:'600px'}).observe($('mocMay'));
 function ve(){const g=$('grid');g.innerHTML='';$('rong').hidden=DS.length>0;
  for(const nv of DS){const c=document.createElement('article');c.className='card';
-  c.innerHTML=`<img src="/kho-nv/anh/${nv.file||nv.anh}" alt=""><div class="in"><h3></h3><div class="vai"></div><p class="note"></p>
+  c.innerHTML=`<img src="/kho-nv/anh/${nv.file||nv.anh}" alt="" loading="lazy" decoding="async"><div class="in"><h3></h3><div class="vai"></div><p class="note"></p>
   <div class="row"><button class="sua">Sửa tên/vai</button><button class="del">Xóa</button></div></div>`;
   c.querySelector('h3').textContent=nv.ten;c.querySelector('.vai').textContent=nv.vai||'';
   c.querySelector('.note').textContent=nv.ghi_chu||'';

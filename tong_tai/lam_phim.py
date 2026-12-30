@@ -8,19 +8,21 @@ O = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 import dung_phim as D
 from playwright.sync_api import sync_playwright
 FF = D.FF; FPS = 30
-def mo(p, script):
+def mo(p, script, kho=None):
     a = ['--allow-file-access-from-files', '--force-color-profile=srgb']
     try: b = p.chromium.launch(args=a)
     except Exception: b = p.chromium.launch(args=a, channel='chrome')
     pg = b.new_page(); loi = []; pg.on('pageerror', lambda e: loi.append(str(e))); pg.goto(f'file://{O}/may.html')
     try: pg.evaluate('d=>themNoi(d)', json.load(open(os.path.join(O, '..', 'ke_chuyen', 'nen', '_them.json'), encoding='utf-8')))   # hình nền tự tải lên
     except FileNotFoundError: pass
+    ghep = [nv for nv in kho or [] if isinstance(nv, dict) and isinstance(nv.get('ghep'), dict) and nv['ghep'].get('he') == 'kich-tinh']
+    if ghep: pg.evaluate('d=>datGhepKho(d)', ghep)   # bản ghép từ kho: diễn đúng config thay vai gốc
     kb = pg.evaluate('s=>{window.kb=doc(s);return {ten:kb.ten,kieu:kb.kieu,nhac:kb.nhac,loi:kb.loi,bao:kb.bao,bai:kb.bai,canh:kb.canh.length}}', script); return b, pg, loi, kb
 anh = lambda pg, js, *a: base64.b64decode(pg.evaluate(js, *a).split(',')[1])
 def phan(tam, n, a, b):  # một tiến trình dựng một khúc hình
     d = json.load(open(f'{tam}/du_lieu.json', encoding='utf-8')); ng = int(n == 'ngang'); ra = f'{tam}/{n}_{a:06d}.mp4'
     with sync_playwright() as p:
-        br, pg, loi, _ = mo(p, d['script']); pg.evaluate('async ([d,e])=>{dung(kb,d);ENV=e;await nap(kb)}', [d['dai'], d['env']]); pg.evaluate('n=>{C.width=n?1920:1080;C.height=n?1080:1920}', ng)
+        br, pg, loi, _ = mo(p, d['script'], d.get('kho_nv')); pg.evaluate('async ([d,e])=>{dung(kb,d);ENV=e;await nap(kb)}', [d['dai'], d['env']]); pg.evaluate('n=>{C.width=n?1920:1080;C.height=n?1080:1920}', ng)
         f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '21', '-preset', 'veryfast', '-threads', '2', ra + '.t.mp4'], stdin=subprocess.PIPE)
         for i in range(a, b, 10):
             for u in pg.evaluate("([a,n,g])=>{const r=[];for(let i=a;i<n;i++){ve(i/30,g);r.push(C.toDataURL('image/jpeg',.92))}return r}", [i, min(b, i + 10), ng]): f.stdin.write(base64.b64decode(u.split(',')[1]))
@@ -28,10 +30,49 @@ def phan(tam, n, a, b):  # một tiến trình dựng một khúc hình
     os.rename(ra + '.t.mp4', ra)
 def nhanh(x, k):  # kể liền mạch: đọc nhanh hơn một chút, giữ nguyên cao độ
     y = subprocess.run([FF, '-v', 'error', '-f', 'f32le', '-ar', str(D.SR), '-ac', '1', '-i', '-', '-af', f'atempo={k}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stdout; return np.frombuffer(y, np.float32).copy()
+def chen_kho_nv(phim, bia, kho):
+    """Đè ảnh nhân vật từ kho (kho-may/ của máy hoặc kho-nhan-vat/ của Rae) lên phim: mỗi người một lượt 4 giây đầu phim,
+    trượt vào từ phải, mờ dần ở cuối lượt. Ảnh bìa cũng ghép nhân vật đầu tiên. (Theo anime/lam_phim.py chen_kho_nv.)
+    Lỗi ở bất kỳ bước nào cũng giữ nguyên phim/bìa gốc, không làm hỏng lệnh dựng."""
+    anh = []
+    for nv in kho or []:
+        if not isinstance(nv, dict): continue
+        if isinstance(nv.get('ghep'), dict) and nv['ghep'].get('he') == 'kich-tinh': continue   # đã diễn đúng config trong phim
+        f = os.path.basename(str(nv.get('file') or nv.get('anh') or ''))
+        duong = os.path.join(O, '..', {'may': 'kho-may'}.get(nv.get('nguon'), 'kho-nhan-vat'), f)
+        if f and os.path.exists(duong): anh.append(duong)
+    if not anh: return
+    tam_mp4 = phim + '.kho.mp4'
+    try:
+        inputs, loc, nhan = ['-i', phim], [], '0:v'
+        for i, a in enumerate(anh[:8]):
+            inputs += ['-loop', '1', '-i', a]
+            bat, tat = 0.5 + i * 4, 4.5 + i * 4
+            # cao 640px, trượt vào 0.6s đầu, mờ dần 0.4s cuối
+            loc.append(f"[{i+1}:v]scale=-2:640,"
+                       f"format=rgba,fade=t=in:st={bat}:d=0.4:alpha=1,fade=t=out:st={tat-0.4}:d=0.4:alpha=1[nv{i}]")
+            loc.append(f"[{nhan}][nv{i}]overlay=x='W-w-40+max(0,(0.6-(t-{bat}))/0.6)*300':y='H-h-260+10*sin(t*2)':"
+                       f"enable='between(t,{bat},{tat})'[v{i}]")
+            nhan = f'v{i}'
+        r = subprocess.run([FF, '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(loc),
+                            '-map', f'[{nhan}]', '-map', '0:a?', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast',
+                            '-c:a', 'copy', '-shortest', '-movflags', '+faststart', tam_mp4], capture_output=True, text=True)
+        if r.returncode == 0 and os.path.exists(tam_mp4): os.replace(tam_mp4, phim)
+        else: D.log('Chèn ảnh kho nhân vật lỗi, giữ phim gốc:', r.stderr[-300:])
+    except Exception as e:
+        D.log('Chèn ảnh kho nhân vật lỗi, giữ phim gốc:', e)
+    finally:
+        if os.path.exists(tam_mp4): os.remove(tam_mp4)
+    try:  # bìa: nhân vật đầu tiên đứng góc phải dưới
+        from PIL import Image
+        b = Image.open(bia).convert('RGB'); nv = Image.open(anh[0]).convert('RGB')
+        nv.thumbnail((int(b.width * .52), int(b.height * .62)))
+        b.paste(nv, (b.width - nv.width - 30, b.height - nv.height - 30)); b.save(bia, quality=92)
+    except Exception as e: D.log('Ghép bìa kho nhân vật lỗi:', e)
 def lam(job, out, gd=None, che='ca'):
     t0 = time.time(); os.makedirs(out, exist_ok=True); tam = f'{out}/_tam'; os.makedirs(tam, exist_ok=True); kt = []
     with sync_playwright() as p:
-        br, pg, loi, kb = mo(p, job['script']); D.log('Phim:', kb['ten'], len(kb['loi']), 'câu', 'Lưu ý:', kb['bao'], loi)
+        br, pg, loi, kb = mo(p, job['script'], job.get('kho_nv')); D.log('Phim:', kb['ten'], len(kb['loi']), 'câu', 'Lưu ý:', kb['bao'], loi)
         if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu thoại nào đúng dạng "Tên (nét mặt): lời". Hãy xem kịch bản mẫu.')
         if gd: giong = [D.doc_wav(f'{gd}/{i:02d}.wav') for i in range(len(kb['loi']))]
         else:
@@ -43,7 +84,7 @@ def lam(job, out, gd=None, che='ca'):
             giong, kt = D.doc_giong(kb['loi'], tam)
         if kb['kieu'] == 'ke': giong = [nhanh(x, 1.1) for x in giong]
         D.log(f'Giọng xong sau {time.time() - t0:.0f}s'); dai = [round(len(x) / D.SR, 3) for x in giong]; tl = pg.evaluate('d=>dung(kb,d)', dai)
-        w, env = D.tron_tieng(tl, giong, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam); json.dump({'script': job['script'], 'dai': dai, 'env': env}, open(f'{tam}/du_lieu.json', 'w', encoding='utf-8'), ensure_ascii=False)
+        w, env = D.tron_tieng(tl, giong, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam); json.dump({'script': job['script'], 'dai': dai, 'env': env, 'kho_nv': job.get('kho_nv') or []}, open(f'{tam}/du_lieu.json', 'w', encoding='utf-8'), ensure_ascii=False)
         ban = [n for n in ('doc', 'ngang') if che in ('ca', n)]; pg.evaluate('async()=>{await nap(kb)}')
         for n in ban: pg.evaluate('n=>{C.width=n?1920:1080;C.height=n?1080:1920}', int(n == 'ngang')); open(f'{out}/bia_{n}.jpg', 'wb').write(anh(pg, "n=>{bia(n);return C.toDataURL('image/jpeg',.92)}", int(n == 'ngang')))
         br.close(); assert not loi, loi
@@ -58,6 +99,7 @@ def lam(job, out, gd=None, che='ca'):
     for n in ban:
         ds = sorted(f for f in os.listdir(tam) if f.startswith(n + '_') and f.endswith('.mp4') and not f.endswith('.t.mp4')); open(f'{tam}/{n}.txt', 'w').write(''.join(f"file '{f}'\n" for f in ds)); tep[n] = ten + ('_ngang_16x9' if n == 'ngang' else '') + '.mp4'
         subprocess.run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tam}/{n}.txt', '-i', aac, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', f'{out}/{tep[n]}'], check=True)
+    for n in ban: chen_kho_nv(f'{out}/{tep[n]}', f'{out}/bia_{n}.jpg', job.get('kho_nv'))
     return {'ok': True, 'loai': 'kich_tinh', 'kieu': kb['kieu'], 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': tep.get('doc') or tep.get('ngang'), 'file_ngang': tep.get('ngang', ''), 'co_doc': 'doc' in tep, 'canh_bao': kb['bao'], 'bai': kb['bai'][:3000], 'doc_chua_ro': [k['cau'] for k in kt if k['diem'] < .8][:20], 'cau_mat_tieng': [k['cau'] for k in kt if k.get('mat_tieng')][:20], 'chua_kiem_giong': any(k.get('chua_kiem') for k in kt), 'phut_dung': round((time.time() - t0) / 60, 1), 'script': job['script']}
 if __name__ == '__main__':
     if sys.argv[1] == '--phan': phan(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])); sys.exit()

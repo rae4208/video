@@ -10,6 +10,13 @@
 <p class="sub">Tải mẫu giọng 5–15 giây, đặt tên. Khi dựng phim, chọn giọng nhân bản này ở ô Giọng kể. Mẫu rõ, ít tạp âm thì giọng nhân bản càng giống.</p>
 
 <section class="panel">
+<h2 style="margin:0 0 6px">Giọng Edge (miễn phí)</h2>
+<p class="sub" style="margin:0 0 12px">Nghe thử giọng Edge thật, máy chủ đọc câu mẫu tiếng Việt. Nếu máy chủ Edge lỗi, trình duyệt sẽ tự đọc thay bằng giọng tiếng Việt của máy và ghi rõ ở dòng trạng thái — giọng đọc thay đó không phải HoaiMy/NamMinh thật.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;margin:0"><button class="chinh" id="edgeNu" type="button">Nghe thử Edge nữ HoaiMy</button><button class="chinh" id="edgeNam" type="button">Nghe thử Edge nam NamMinh</button></p>
+<p id="edgeTt" role="status" style="font-weight:700"></p>
+</section>
+
+<section class="panel">
 <label>Tên giọng</label><input id="ten" placeholder="Ví dụ: giọng kể của tôi">
 <label>File ghi âm (wav, mp3, m4a, ogg, webm)</label><input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm">
 <p><button class="chinh" id="them">Thêm vào kho</button></p>
@@ -22,6 +29,38 @@
 const $=i=>document.getElementById(i);
 const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const d=await r.json().catch(()=>({}));if(r.status===401)throw Object.assign(Error('login'),{login:1});if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d};
 const tt=(s,loi)=>{const e=$('tt');e.textContent=s;e.className=loi?'loi':''};
+// Nghe thử Edge: ưu tiên mp3 giọng thật từ máy chủ (/api/giong/edge); lỗi thì trình duyệt đọc thay, ghi rõ nhãn.
+let edgeAudio=null;
+const edgeTt=s=>{$('edgeTt').textContent=s};
+async function docThayBangTrinhDuyet(cau,ten,lyDo){
+  if(!('speechSynthesis' in window)){edgeTt('Máy chủ Edge lỗi ('+lyDo+') và trình duyệt này không có giọng đọc thay.');return}
+  let vs=speechSynthesis.getVoices();
+  if(!vs.length)vs=await new Promise(r=>{const h=setTimeout(()=>r(speechSynthesis.getVoices()),600);speechSynthesis.onvoiceschanged=()=>{clearTimeout(h);r(speechSynthesis.getVoices())}});
+  const v=vs.find(x=>/^vi([-_]|$)/i.test(x.lang))||null;
+  const u=new SpeechSynthesisUtterance(cau);u.lang='vi-VN';if(v)u.voice=v;
+  edgeTt('Máy chủ Edge lỗi ('+lyDo+'), đang đọc thay bằng giọng trình duyệt'+(v?' ('+v.name+')':' (máy chưa có giọng tiếng Việt)')+' — không phải '+ten+' thật.');
+  speechSynthesis.speak(u);
+}
+async function ngheEdge(g,ten,cau){
+  if(edgeAudio){edgeAudio.pause();edgeAudio=null}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('edgeNu').disabled=$('edgeNam').disabled=true;
+  edgeTt('Đang tải giọng Edge '+ten+' thật từ máy chủ…');
+  try{
+    const r=await fetch('/api/giong/edge?g='+g);
+    if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||'lỗi '+r.status)}
+    const blob=await r.blob();
+    if(blob.size<1000)throw Error('máy chủ trả file tiếng rỗng');
+    const url=URL.createObjectURL(blob);
+    edgeAudio=new Audio(url);
+    edgeAudio.onended=()=>URL.revokeObjectURL(url);
+    await edgeAudio.play();
+    edgeTt('Đang phát giọng Edge '+ten+' thật.');
+  }catch(e){await docThayBangTrinhDuyet(cau,ten,e.message||e)}
+  finally{$('edgeNu').disabled=$('edgeNam').disabled=false}
+}
+$('edgeNu').onclick=()=>ngheEdge('nu','nữ HoaiMy','Xin chào, đây là giọng nữ HoaiMy. Chào mừng bạn đến với xưởng video của Rae.');
+$('edgeNam').onclick=()=>ngheEdge('nam','nam NamMinh','Xin chào, đây là giọng nam NamMinh. Chào mừng bạn đến với xưởng video của Rae.');
 async function tai(){
   const d=await api('/api/giong');const ds=$('ds');ds.replaceChildren();
   $('rong').hidden=!!(d.clones||[]).length;

@@ -339,6 +339,26 @@ async function phSaveUser(env, list, sha, message) {
 
 // ---------- KHO NHÂN VẬT của Rae: ảnh + index.json trong kho-nhan-vat/ của repo ----------
 const KHO_NV = 'kho-nhan-vat';
+// Config nhân vật ghép ở trang /ghep-nhan-vat: {he:'kich-tinh'|'nguoi-que', vai_goc, e, nu, giay, cfg:{...}}.
+// cfg là bảng phẳng tóc/mặt/đồ/phụ kiện/đồ cầm/màu của máy vẽ tương ứng; lọc chặt trước khi lưu/gửi dựng.
+function ghepSach(d) {
+  if (!d || typeof d !== 'object' || !['kich-tinh', 'nguoi-que'].includes(d.he)) return null;
+  const cfg = {};
+  if (d.cfg && typeof d.cfg === 'object' && !Array.isArray(d.cfg)) {
+    for (const [k, v] of Object.entries(d.cfg).slice(0, 48)) {
+      if (!/^[A-Za-z][A-Za-z0-9_]{0,20}$/.test(k)) continue;
+      if (typeof v === 'string' && /^[a-zA-Z0-9_#.-]{0,40}$/.test(v)) cfg[k] = v;
+      else if (typeof v === 'number' && Number.isFinite(v)) cfg[k] = Math.max(-10, Math.min(10, v));
+      else if (typeof v === 'boolean') cfg[k] = v ? 1 : 0;
+    }
+  }
+  if (!Object.keys(cfg).length) return null;
+  const out = { he: d.he, vai_goc: String(d.vai_goc || '').replace(/[^a-z0-9_]/g, '').slice(0, 40),
+    e: String(d.e || '').replace(/[^a-z]/g, '').slice(0, 12), cfg };
+  if (d.nu !== undefined) out.nu = d.nu ? 1 : 0;
+  if (/^#[0-9a-fA-F]{3,8}$/.test(String(d.giay || ''))) out.giay = String(d.giay);
+  return out;
+}
 async function khoNvList(env) {
   const r = await gh(env, `/contents/${KHO_NV}/index.json`);
   if (!r.ok) return { list: [], sha: null };
@@ -346,11 +366,13 @@ async function khoNvList(env) {
   try {
     const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
     const list = JSON.parse(txt);
-    return { list: (Array.isArray(list) ? list : []).map(nv => ({ ...nv, file: nv.file || nv.anh })), sha: j.sha };
+    return { list: (Array.isArray(list) ? list : []).map(nv => { const g = ghepSach(nv.ghep);
+      return { ...nv, file: nv.file || nv.anh, ...(g ? { ghep: g } : { ghep: undefined }) }; }), sha: j.sha };
   } catch (e) { return { list: [], sha: j.sha }; }
 }
 async function khoNvSave(env, list, sha, message) {
-  const sach = list.map(({ id, ten, vai, ghi_chu, file }) => ({ id, ten, vai: vai || '', ghi_chu: ghi_chu || '', anh: file }));
+  const sach = list.map(({ id, ten, vai, ghi_chu, file, ghep }) => { const g = ghepSach(ghep);
+    return { id, ten, vai: vai || '', ghi_chu: ghi_chu || '', anh: file, ...(g ? { ghep: g } : {}) }; });
   const r = await gh(env, `/contents/${KHO_NV}/index.json`, { method: 'PUT', body: JSON.stringify({ message, content: b64utf8(JSON.stringify(sach, null, 2) + '\n'), sha: sha || undefined }) });
   if (!r.ok) throw new Error('Không lưu được kho nhân vật: ' + r.status);
 }
@@ -363,6 +385,7 @@ function khoNvChon(d) { // lựa chọn nhân vật gửi kèm lệnh dựng phi
     file: String(x && (x.file || x.anh) || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 80),
     nguon: x && x.nguon === 'may' ? 'may' : 'cua-minh',
     vai_id: String(x && x.vai_id || '').replace(/[^a-z0-9_]/g, '').slice(0, 40),
+    ...(x && ghepSach(x.ghep) ? { ghep: ghepSach(x.ghep) } : {}),
   })).filter(x => x.id && /\.(jpe?g|png|webp)$/i.test(x.file));
 }
 async function khoMayList(env) { // dàn vai máy Kịch tính, kho-may/index.json
@@ -477,6 +500,194 @@ async function videoProxy(req, env, id, dl, loai = 'job') {
   return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
 }
 
+// ---------- nghe thử giọng Edge thật (HoaiMy/NamMinh) qua máy chủ ----------
+// Edge read-aloud không có key riêng: token dưới đây là hằng số công khai của tính năng
+// đọc to trong Edge (thư viện edge-tts cũng dùng), không phải secret của xưởng.
+// Từ 2025 dịch vụ bắt token Sec-MS-GEC v2 (hash tùy biến) — port từ edge_tts/drm.py,
+// đã đối chiếu khớp vector của bản Python. Chỉ đọc câu mẫu cố định, sau đăng nhập.
+const EDGE_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
+const EDGE_K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+const EDGE_INIT = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+const EDGE_STATE = [0xfd9fbea2,0x91243ce7,0xbe499094,0xcd2e1e0a,0x6c006f49,0x04bd35ab,0xfeb0a7e4,0x03effbd2];
+const EDGE_SCHED = [0xeb24bf9e,0x1558691f,0xa0c09ee2,0x0cfa32ba,0xa622ee8c,0xd1dd9491,0xc0dd25a0,0xf9e70ab6,0xf0c31573,0x7058ce4e,0x7188e606,0x00e5ab33,0xd258b060,0x72766564];
+const EDGE_CS64 = [[0xe82e91b1,0xb32700d0],[0x44de24c6,0x88dff51d],[0x3beb65bc,0x29514038],[0xc89c5933,0xb328cbdf],[0x8d1ec211,0xd405b4d5],[0x314ef5d5,0x26e55f3c],[0xe92491b1,0x607801c6],[0xf0a5b9d5,0x82b2c1fb],[0x06064cf3,0xfa51a3da],[0xda79fa60,0x207cc464],[0xbed20560,0x3c3c74f3],[0x89f9c9f8,0xd2d14b61],[0x35fa38c6,0xbb04a2c1],[0xcb49e3c6,0xc5626167]];
+const edgeRol16 = v => ((v << 16) | (v >>> 16)) >>> 0;
+const edgeSig0 = v => ((v >>> 7) ^ (v << 25) ^ (v >>> 18) ^ (v << 14) ^ (v >>> 3)) >>> 0;
+const edgeSig1 = v => ((v >>> 17) ^ (v << 15) ^ (v >>> 19) ^ (v << 13) ^ (v >>> 10)) >>> 0;
+const edgeRotr = (v, n) => ((v >>> n) | (v << (32 - n))) >>> 0;
+function edgeRounds(state, words, first) {
+  const cons = first === 14 ? EDGE_K.map((k, i) => i === 14 ? 0xc9dc06a7 : k) : EDGE_K;
+  let [a, b, c, d, e, f, g, h] = state;
+  for (let i = first; i < 64; i++) {
+    const t1 = (h + (edgeRotr(e, 6) ^ edgeRotr(e, 11) ^ edgeRotr(e, 25)) + ((e & f) ^ (~e & g)) + cons[i] + words[i]) >>> 0;
+    const t2 = ((edgeRotr(a, 2) ^ edgeRotr(a, 13) ^ edgeRotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+    h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+  }
+  return [a, b, c, d, e, f, g, h];
+}
+function edgeExpand(words, first) {
+  for (let i = first; i < 64; i++) words.push((edgeSig1(words[i - 2]) + words[i - 7] + edgeSig0(words[i - 15]) + words[i - 16]) >>> 0);
+}
+function edgeShaDigest(data) {
+  const words = new Array(14).fill(0);
+  words.push((data[0] << 16) | (data[1] << 8) | data[2]);
+  words.push(((data[3] << 24) | (data[4] << 16) | (data[5] << 8) | data[6]) >>> 0);
+  for (let i = 16; i < 30; i++) {
+    let v = EDGE_SCHED[i - 16];
+    if (i - 2 >= 14) v += i === 16 ? (edgeSig1(words[i - 2]) ^ 0x000b92c0) >>> 0 : edgeSig1(words[i - 2]);
+    if (i - 7 >= 14) v += words[i - 7];
+    if (i - 15 >= 14) v += i === 29 ? (edgeSig0(words[i - 15]) ^ 0x059c0b80) >>> 0 : edgeSig0(words[i - 15]);
+    words.push(v >>> 0);
+  }
+  words.push((edgeSig1(words[28]) + words[23] + edgeSig0(words[15]) + words[14] + 0xc9dc06a7 - EDGE_K[14]) >>> 0);
+  edgeExpand(words, 31);
+  const initWorking = edgeRounds(EDGE_STATE, words, 14);
+  let state = EDGE_INIT.map((x, i) => (x + initWorking[i]) >>> 0);
+  const length = 57 + data.length;
+  const zeros = (((55 - length) % 64) + 64) % 64;
+  const padded = new Uint8Array(data.length - 7 + 1 + zeros + 8);
+  padded.set(data.subarray(7));
+  padded[data.length - 7] = 0x80;
+  const dv = new DataView(padded.buffer);
+  dv.setUint32(padded.length - 4, (length * 8) >>> 0);
+  dv.setUint32(padded.length - 8, Math.floor(length * 8 / 2 ** 32));
+  for (let off = 0; off < padded.length; off += 64) {
+    const w = [];
+    for (let i = 0; i < 16; i++) w.push(dv.getUint32(off + i * 4));
+    edgeExpand(w, 16);
+    const working = edgeRounds(state, w, 0);
+    state = state.map((x, i) => (x + working[i]) >>> 0);
+  }
+  const out = new Uint8Array(32), od = new DataView(out.buffer);
+  state.forEach((x, i) => od.setUint32(i * 4, x));
+  return out;
+}
+function edgeCs64(data, digest) {
+  const dv = new DataView(digest.buffer, digest.byteOffset, digest.byteLength);
+  const keyA = (dv.getUint32(0, true) | 1) >>> 0, keyB = (dv.getUint32(4, true) | 1) >>> 0;
+  const factors = [Math.imul(keyA, 0x82893933) >>> 0, Math.imul(keyB, 0x82893933) >>> 0];
+  const terms = EDGE_CS64.map((c, i) => Math.imul(c[0], factors[i % 2]) >>> 0);
+  const offsets = EDGE_CS64.map(c => c[1]);
+  const buf = new Uint8Array(1 + data.length);
+  buf.set(data, 1);
+  const words = [];
+  for (let i = 0; i < buf.length; i += 4) {
+    let w = 0;
+    for (let j = 0; j < 4; j++) w = (w | ((buf[i + j] || 0) << (8 * j))) >>> 0;
+    words.push(w);
+  }
+  if (words.length % 2) words.push(0);
+  words.forEach((word, index) => {
+    let term = Math.imul(word, index % 2 === 0 ? keyA : keyB) >>> 0;
+    let offset = Math.imul(edgeRol16(word), index % 2 === 0 ? 0xef0569fb : 0xc31713db) >>> 0;
+    if (index === 0) { term = (term + Math.imul(0xf2f90b1a, factors[0])) >>> 0; offset = (offset + 0x0b1a0000) >>> 0; }
+    terms.push(term); offsets.push(offset);
+  });
+  let swapAcc = 0, swapLast = 0, state = 0, acc = 0;
+  for (let i = 0; i < terms.length; i += 2) {
+    const x = terms[i], y = terms[i + 1];
+    let t = edgeRol16((offsets[i] + x) >>> 0);
+    let q = Math.imul(t, 0x76f50f34) >>> 0;
+    swapAcc = (swapAcc + Math.imul(edgeRol16(q), 0xc3efea97) + q) >>> 0;
+    t = edgeRol16((offsets[i + 1] + y) >>> 0);
+    q = Math.imul(t, 0x1881ce3c) >>> 0;
+    swapLast = (Math.imul(edgeRol16(q), 0x35bd1ec9) + q) >>> 0;
+    swapAcc = (swapAcc + swapLast) >>> 0;
+    state = (Math.imul(state, keyA) + x) >>> 0;
+    state = Math.imul(edgeRol16(state), 0xcf98b111) >>> 0;
+    state = Math.imul(edgeRol16(state), 0x87085b9f) >>> 0;
+    state = Math.imul(edgeRol16(state), 0x12ceb96d) >>> 0;
+    state = Math.imul(edgeRol16(state), 0x257e1d83) >>> 0;
+    acc = (acc + state) >>> 0;
+    t = (Math.imul(state, keyB) + y) >>> 0;
+    t = Math.imul(edgeRol16(t), 0xa27416f5) >>> 0;
+    t = Math.imul(edgeRol16(t), 0xd38396ff) >>> 0;
+    state = Math.imul(edgeRol16(Math.imul(edgeRol16(t), 0x7c932b89) >>> 0), 0xbfa49f69) >>> 0;
+    acc = (acc + state) >>> 0;
+  }
+  return [(swapLast ^ state) >>> 0, (swapAcc ^ acc) >>> 0];
+}
+function edgeGecToken() {
+  let ticks = Date.now() / 1000 + 11644473600;
+  ticks -= ticks % 300;
+  ticks *= 1e7;
+  const data = enc.encode(String(Math.round(ticks)) + EDGE_TOKEN);
+  const digest = edgeShaDigest(data);
+  const [lo, hi] = edgeCs64(data, digest);
+  const cs = new Uint8Array(8), dv = new DataView(cs.buffer);
+  dv.setUint32(0, lo, true); dv.setUint32(4, hi, true);
+  const hex = bs => [...bs].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  return hex(cs) + '-' + hex(digest);
+}
+async function edgeNgheThu(g) {
+  const nu = g !== 'nam';
+  const voice = nu ? 'vi-VN-HoaiMyNeural' : 'vi-VN-NamMinhNeural';
+  const cau = nu ? 'Xin chào, đây là giọng nữ HoaiMy. Chào mừng bạn đến với xưởng video của Rae.'
+    : 'Xin chào, đây là giọng nam NamMinh. Chào mừng bạn đến với xưởng video của Rae.';
+  const url = 'https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1'
+    + '?TrustedClientToken=' + EDGE_TOKEN
+    + '&ConnectionId=' + crypto.randomUUID().replace(/-/g, '')
+    + '&Sec-MS-GEC=' + edgeGecToken()
+    + '&Sec-MS-GEC-Version=2-143.0.3650.75';
+  const muid = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const r = await fetch(url, {
+    headers: {
+      Upgrade: 'websocket',
+      Origin: 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0',
+      'Accept-Language': 'en-US,en;q=0.9',
+      Pragma: 'no-cache', 'Cache-Control': 'no-cache',
+      Cookie: 'muid=' + muid + ';',
+    },
+  });
+  const ws = r.webSocket;
+  if (!ws) throw new Error('dịch vụ Edge từ chối kết nối (' + r.status + ')');
+  ws.accept();
+  const ngay = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getUTCDay()] + ' '
+    + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][new Date().getUTCMonth()] + ' '
+    + String(new Date().getUTCDate()).padStart(2, '0') + ' ' + new Date().getUTCFullYear() + ' '
+    + new Date().toISOString().slice(11, 19) + ' GMT+0000 (Coordinated Universal Time)';
+  const mp3 = await new Promise((resolve, reject) => {
+    const chunks = [];
+    let tong = 0, xong = false;
+    const het = setTimeout(() => ketThuc(new Error('dịch vụ Edge chờ quá lâu')), 20000);
+    const ketThuc = loi => {
+      if (xong) return;
+      xong = true;
+      clearTimeout(het);
+      try { ws.close(); } catch (e) { /* đã đóng */ }
+      if (loi) reject(loi);
+      else if (!tong) reject(new Error('dịch vụ Edge không trả tiếng'));
+      else {
+        const out = new Uint8Array(tong);
+        let o = 0;
+        for (const c of chunks) { out.set(c, o); o += c.length; }
+        resolve(out);
+      }
+    };
+    ws.addEventListener('message', ev => {
+      if (typeof ev.data === 'string') {
+        if (ev.data.includes('Path:turn.end')) ketThuc();
+      } else {
+        const b = new Uint8Array(ev.data);
+        if (b.length < 2) return;
+        const hlen = (b[0] << 8) | b[1];
+        const head = new TextDecoder().decode(b.subarray(2, 2 + hlen));
+        if (head.includes('Path:audio')) { chunks.push(b.subarray(2 + hlen)); tong += b.length - 2 - hlen; }
+      }
+    });
+    ws.addEventListener('close', () => ketThuc(tong ? null : new Error('dịch vụ Edge đóng kết nối sớm')));
+    ws.addEventListener('error', () => ketThuc(new Error('kết nối dịch vụ Edge bị lỗi')));
+    ws.send('X-Timestamp:' + ngay + '\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n'
+      + '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
+    const ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
+      + "<voice name='" + voice + "'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>" + cau + '</prosody></voice></speak>';
+    ws.send('X-RequestId:' + crypto.randomUUID().replace(/-/g, '')
+      + '\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:' + ngay + 'Z\r\nPath:ssml\r\n\r\n' + ssml);
+  });
+  return mp3;
+}
+
 const trang = h => { const goc = h.replace(/\s*(<\/body>\s*)?<\/html>\s*$/, ''); return new Response(goc + CHUNG + SUA_CANH + '</body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }); };
 export default {
   async fetch(req, env) {
@@ -571,7 +782,8 @@ export default {
         const up = await gh(env, `/contents/${KHO_NV}/${file}`, { method: 'PUT', body: JSON.stringify({ message: 'Kho nhân vật: thêm ' + ten, content: b64 }) });
         if (!up.ok) return err('Không lưu được ảnh: ' + up.status, 500);
         const { list, sha } = await khoNvList(env);
-        const entry = { id, ten, vai: String(d.vai || '').slice(0, 80), ghi_chu: String(d.ghi_chu || '').slice(0, 200), file };
+        const entry = { id, ten, vai: String(d.vai || '').slice(0, 80), ghi_chu: String(d.ghi_chu || '').slice(0, 200), file,
+          ...(ghepSach(d.ghep) ? { ghep: ghepSach(d.ghep) } : {}) };
         await khoNvSave(env, [...list, entry], sha, 'Kho nhân vật: ghi ' + ten);
         return json({ ok: true, item: entry });
       }
@@ -1057,6 +1269,12 @@ export default {
         const r = await rawFile(env, `engine/assets/kho/${m[1]}.png`);
         if (!r.ok) return new Response('Không có hình', { status: 404 });
         return new Response(r.body, { headers: { 'content-type': 'image/png', 'cache-control': 'private, max-age=604800' } });
+      }
+      if (p === '/api/giong/edge' && req.method === 'GET') {
+        try {
+          const mp3 = await edgeNgheThu(url.searchParams.get('g') === 'nam' ? 'nam' : 'nu');
+          return new Response(mp3, { headers: { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=86400' } });
+        } catch (e) { return err('Không lấy được giọng Edge: ' + (e.message || e), 502); }
       }
       if (p === '/api/giong' && req.method === 'GET') {
         const [rels, dir] = await Promise.all([ghJson(env, '/releases?per_page=100'), ghJson(env, '/contents/engine/assets/giong')]);

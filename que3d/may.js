@@ -98,6 +98,20 @@ function dungDanhSach() {
       pha: i * 2.13,
     });
   });
+  // Bản ghép từ kho (trang Ghép nhân vật) chọn khi dựng: khớp tên nhân vật trong kịch bản
+  // (vai lúc chọn) hoặc tên bản ghép thì vẽ đúng config ghép thay phụ kiện vai gốc.
+  for (const nv of KB.kho_nv || []) {
+    const g = nv && nv.ghep;
+    if (!g || g.he !== 'nguoi-que' || !g.cfg || typeof g.cfg !== 'object') continue;
+    const tenKhop = [nv.vai, nv.ten].map(s => khongDau(String(s || '').trim())).filter(Boolean);
+    const d = DANH.find(n => tenKhop.includes(khongDau(n.ten.trim())));
+    if (!d) continue;
+    const cfg = {}; for (const [k, v] of Object.entries(g.cfg)) if (/^[A-Za-z][A-Za-z0-9_]{0,20}$/.test(k) && typeof v === 'string') cfg[k] = v;
+    if (!Object.keys(cfg).length) continue;
+    d.ghep = cfg; d.pk = '';
+    if (g.nu !== undefined) d.nu = !!g.nu;
+    if (/^#[0-9a-fA-F]{3,8}$/.test(String(g.giay || ''))) d.giay = g.giay;
+  }
 }
 
 // ---------- nền phẳng theo cảnh ----------

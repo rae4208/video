@@ -75,7 +75,7 @@
 <button type="button" id="copyVai">Copy dòng VAI:</button>
 <button type="button" class="chinh" id="luuKho">Lưu vào kho</button>
 </div>
-<p class="note">Dòng VAI: gọi vai gốc gần nhất để máy vẽ diễn trong phim. Bản ghép đã lưu nằm trong Kho nhân vật, chọn được khi dựng để chèn bìa và đầu phim.</p>
+<p class="note">Lưu vào kho xong, khi dựng phim mở mục <b>Nhân vật từ kho</b> và chọn bản ghép này, rồi ghi tên nhân vật trong kịch bản kèm dòng VAI: gọi vai gốc (nút Copy dòng VAI:). Máy sẽ vẽ đúng bản ghép — tóc, mặt, đồ, phụ kiện, đồ cầm tay, màu — thay vai gốc trong phim.</p>
 <p id="trangThai" role="status"></p>
 </section>
 </div>
@@ -229,13 +229,18 @@ $('luuKho').onclick=async()=>{const ten=$('tenVai').value.trim();
  if(!ten)return bao('Đặt tên vai đã.',1);
  $('luuKho').disabled=true;bao('Đang lưu vào kho…');
  try{let anh;
-  if(he==='kt')anh=$('xemKt').toDataURL('image/jpeg',.88);
+  if(he==='kt'){ktDoc();anh=$('xemKt').toDataURL('image/jpeg',.88)}
   else{const src=queWin().document.getElementById('c'),c=document.createElement('canvas');
    c.width=540;c.height=960;c.getContext('2d').drawImage(src,0,0,540,960);
    anh=c.toDataURL('image/jpeg',.88)}
   const goc=he==='kt'?sachTen(ktRoles.find(r=>r.ma===ktMa).ten):(queRoles.find(r=>r.ma===queMa)||{}).ten||'';
-  await api('/api/kho-nv/them',{ten,vai:(he==='kt'?'Ghép Kịch tính · ':'Ghép người que · ')+goc,anh});
-  bao('Xong, đã lưu "'+ten+'" vào kho. Mở Kho nhân vật để xem.')}
+  const ghep=he==='kt'
+   ?{he:'kich-tinh',vai_goc:ktMa,e:ktE,cfg:JSON.parse(JSON.stringify(ktCfg))}
+   :{he:'nguoi-que',vai_goc:queMa,e:$('queE').value,nu:$('queNu').value==='1'?1:0,giay:$('queGiay').value,cfg:queGhep()};
+  await api('/api/kho-nv/them',{ten,vai:(he==='kt'?'Ghép Kịch tính · ':'Ghép người que · ')+goc,anh,ghep});
+  bao('Xong, đã lưu "'+ten+'" vào kho kèm cấu hình ghép. Khi dựng '+(he==='kt'?'Kịch tính':'Người que (trang Anime, máy vẽ Người que)')
+   +', mở mục Nhân vật từ kho, chọn "'+ten+'", nhập tên nhân vật trong kịch bản và ghi dòng '+dongVai()
+   +' — máy sẽ vẽ đúng bản ghép này thay vai gốc.')}
  catch(e){bao(e.message,1)}finally{$('luuKho').disabled=false}};
 $('lf').onsubmit=async e=>{e.preventDefault();
  try{await api('/api/login',{pw:$('pw').value});$('login').hidden=true;$('app').hidden=false}

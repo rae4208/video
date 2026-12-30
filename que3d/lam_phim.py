@@ -85,8 +85,18 @@ def doc_kich_ban(script, job):
                 cu = (cu_cho.pop(ai) + ', ' + cu).strip(', ')
             cau.append({'ten': ai, 'loi': m.group(3).strip(), 'cu': cu, 'canh': canh}); continue
         cau.append({'ten': 'KỂ', 'loi': d, 'cu': '', 'canh': canh})
+    kho_ghep = {}
+    for nv in job.get('kho_nv') or []:
+        g = nv.get('ghep') if isinstance(nv, dict) else None
+        if isinstance(g, dict) and g.get('he') == 'nguoi-que':
+            for ten in (nv.get('vai'), nv.get('ten')):
+                if ten: kho_ghep[str(ten).strip().lower()] = g
     for c in cau:
-        c['giong'] = giong_cua(c['ten'], vai.get(c['ten'], ''), job)
+        mo = vai.get(c['ten'], '')
+        g = kho_ghep.get(c['ten'].strip().lower())
+        if g is not None and g.get('nu') is not None and not re.search(r'bụt|tiên|phật|ông già|lão|mẹ|bà', mo.lower()):
+            mo = 'chị' if g['nu'] else 'anh'   # giọng theo giới tính bản ghép, không theo vai gốc
+        c['giong'] = giong_cua(c['ten'], mo, job)
     return {'ten': ten, 'nhac': nhac, 'vai': vai, 'cau': cau}
 
 def tieng_gia(loi_doc, noi, T, tam):
@@ -171,7 +181,7 @@ def giong(job, tam):
         w, env = D.tron_tieng(tl, G, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam)
     subprocess.run([FF, '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100',
                     '-c:a', 'aac', '-b:a', '160k', f'{tam}/tieng.m4a'], check=True)
-    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job),
+    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job), 'kho_nv': job.get('kho_nv') or [],
                'cau': [{k: c[k] for k in ('t0', 't1', 'ten', 'loi', 'cu', 'canh') if k in c} | ({'ket': c['ket']} if 'ket' in c else {})
                        for c in kb['cau']]}
     N = int(round(T * FPS)); n = max(1, min(20, -(-N // int(KHUC * FPS))))
