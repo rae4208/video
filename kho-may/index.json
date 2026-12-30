@@ -1025,6 +1025,816 @@
    "may": "Kịch tính",
    "file": "thai_tu.jpg",
    "goi": "VAI: <tên> = thái tử"
+  },
+  {
+   "ma": "anime_nam",
+   "ten": "Chàng trai",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_nam.jpg",
+   "goi": "VAI: <tên> = chàng trai"
+  },
+  {
+   "ma": "anime_me",
+   "ten": "Mẹ quê",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_me.jpg",
+   "goi": "VAI: <tên> = mẹ quê"
+  },
+  {
+   "ma": "anime_chu_quan",
+   "ten": "Chủ quán",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_chu_quan.jpg",
+   "goi": "VAI: <tên> = chủ quán"
+  },
+  {
+   "ma": "anime_nam_lam",
+   "ten": "Chàng trai đi làm",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_nam_lam.jpg",
+   "goi": "VAI: <tên> = chàng trai đi làm"
+  },
+  {
+   "ma": "anime_ban_nam",
+   "ten": "Bạn nam",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ban_nam.jpg",
+   "goi": "VAI: <tên> = bạn nam"
+  },
+  {
+   "ma": "anime_ban_nam2",
+   "ten": "Bạn nam tóc vàng",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ban_nam2.jpg",
+   "goi": "VAI: <tên> = bạn nam tóc vàng"
+  },
+  {
+   "ma": "anime_ban_nu2",
+   "ten": "Bạn nữ tóc ngắn",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ban_nu2.jpg",
+   "goi": "VAI: <tên> = bạn nữ tóc ngắn"
+  },
+  {
+   "ma": "anime_nu",
+   "ten": "Cô gái",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_nu.jpg",
+   "goi": "VAI: <tên> = cô gái"
+  },
+  {
+   "ma": "anime_ban_nu",
+   "ten": "Bạn nữ",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ban_nu.jpg",
+   "goi": "VAI: <tên> = bạn nữ"
+  },
+  {
+   "ma": "anime_bo",
+   "ten": "Bố quê",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_bo.jpg",
+   "goi": "VAI: <tên> = bố quê"
+  },
+  {
+   "ma": "anime_ba",
+   "ten": "Bà",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ba.jpg",
+   "goi": "VAI: <tên> = bà"
+  },
+  {
+   "ma": "anime_ong",
+   "ten": "Ông",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ong.jpg",
+   "goi": "VAI: <tên> = ông"
+  },
+  {
+   "ma": "anime_co_hang_xom",
+   "ten": "Cô hàng xóm",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_co_hang_xom.jpg",
+   "goi": "VAI: <tên> = cô hàng xóm"
+  },
+  {
+   "ma": "anime_chu_hang_xom",
+   "ten": "Chú hàng xóm",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_chu_hang_xom.jpg",
+   "goi": "VAI: <tên> = chú hàng xóm"
+  },
+  {
+   "ma": "anime_ba_chu",
+   "ten": "Bà chủ nhà",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_ba_chu.jpg",
+   "goi": "VAI: <tên> = bà chủ nhà"
+  },
+  {
+   "ma": "anime_tu_van",
+   "ten": "Anh tư vấn",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_tu_van.jpg",
+   "goi": "VAI: <tên> = anh tư vấn"
+  },
+  {
+   "ma": "anime_co_giao",
+   "ten": "Cô giáo",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_co_giao.jpg",
+   "goi": "VAI: <tên> = cô giáo"
+  },
+  {
+   "ma": "anime_thay_giao",
+   "ten": "Thầy giáo",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_thay_giao.jpg",
+   "goi": "VAI: <tên> = thầy giáo"
+  },
+  {
+   "ma": "anime_tong_tai",
+   "ten": "Tổng tài",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_tong_tai.jpg",
+   "goi": "VAI: <tên> = tổng tài"
+  },
+  {
+   "ma": "anime_nu_tong_tai",
+   "ten": "Quý cô",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_nu_tong_tai.jpg",
+   "goi": "VAI: <tên> = quý cô"
+  },
+  {
+   "ma": "anime_bac_si",
+   "ten": "Bác sĩ",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_bac_si.jpg",
+   "goi": "VAI: <tên> = bác sĩ"
+  },
+  {
+   "ma": "anime_y_ta",
+   "ten": "Y tá",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_y_ta.jpg",
+   "goi": "VAI: <tên> = y tá"
+  },
+  {
+   "ma": "anime_bao_ve",
+   "ten": "Bảo vệ",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_bao_ve.jpg",
+   "goi": "VAI: <tên> = bảo vệ"
+  },
+  {
+   "ma": "anime_be_trai",
+   "ten": "Bé trai",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_be_trai.jpg",
+   "goi": "VAI: <tên> = bé trai"
+  },
+  {
+   "ma": "anime_be_gai",
+   "ten": "Bé gái",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_be_gai.jpg",
+   "goi": "VAI: <tên> = bé gái"
+  },
+  {
+   "ma": "anime_trai_ngheo",
+   "ten": "Chàng trai nghèo",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_trai_ngheo.jpg",
+   "goi": "VAI: <tên> = chàng trai nghèo"
+  },
+  {
+   "ma": "anime_co_tam",
+   "ten": "Cô Tấm",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_co_tam.jpg",
+   "goi": "VAI: <tên> = cô tấm"
+  },
+  {
+   "ma": "anime_co_cam",
+   "ten": "Cô Cám",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_co_cam.jpg",
+   "goi": "VAI: <tên> = cô cám"
+  },
+  {
+   "ma": "anime_di_ghe",
+   "ten": "Dì ghẻ",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_di_ghe.jpg",
+   "goi": "VAI: <tên> = dì ghẻ"
+  },
+  {
+   "ma": "anime_but",
+   "ten": "Ông Bụt",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_but.jpg",
+   "goi": "VAI: <tên> = ông bụt"
+  },
+  {
+   "ma": "anime_vua",
+   "ten": "Nhà vua",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_vua.jpg",
+   "goi": "VAI: <tên> = nhà vua"
+  },
+  {
+   "ma": "anime_hoang_hau",
+   "ten": "Hoàng hậu",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_hoang_hau.jpg",
+   "goi": "VAI: <tên> = hoàng hậu"
+  },
+  {
+   "ma": "anime_hoang_tu",
+   "ten": "Hoàng tử",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_hoang_tu.jpg",
+   "goi": "VAI: <tên> = hoàng tử"
+  },
+  {
+   "ma": "anime_cong_chua",
+   "ten": "Công chúa",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_cong_chua.jpg",
+   "goi": "VAI: <tên> = công chúa"
+  },
+  {
+   "ma": "anime_linh",
+   "ten": "Lính hầu",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_linh.jpg",
+   "goi": "VAI: <tên> = lính hầu"
+  },
+  {
+   "ma": "anime_phu_ong",
+   "ten": "Phú ông",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_phu_ong.jpg",
+   "goi": "VAI: <tên> = phú ông"
+  },
+  {
+   "ma": "anime_me_ngheo",
+   "ten": "Mẹ nghèo",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_me_ngheo.jpg",
+   "goi": "VAI: <tên> = mẹ nghèo"
+  },
+  {
+   "ma": "anime_yeu_quai",
+   "ten": "Yêu quái",
+   "nhom": "ANIME CỔ ĐIỂN",
+   "e": "cuoi",
+   "may": "Anime",
+   "file": "anime_yeu_quai.jpg",
+   "goi": "VAI: <tên> = yêu quái"
+  },
+  {
+   "ma": "canh_kt_biet_thu_trong",
+   "ten": "Biet thu trong",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_biet_thu_trong.jpg",
+   "goi": "CẢNH: biet thu trong"
+  },
+  {
+   "ma": "canh_kt_cong_biet_thu_mua",
+   "ten": "Cong biet thu mua",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_cong_biet_thu_mua.jpg",
+   "goi": "CẢNH: cong biet thu mua"
+  },
+  {
+   "ma": "canh_kt_cua_khach_san",
+   "ten": "Cua khach san",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_cua_khach_san.jpg",
+   "goi": "CẢNH: cua khach san"
+  },
+  {
+   "ma": "canh_kt_dai_dien",
+   "ten": "Dai dien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_dai_dien.jpg",
+   "goi": "CẢNH: dai dien"
+  },
+  {
+   "ma": "canh_kt_dao_quan",
+   "ten": "Dao quan",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_dao_quan.jpg",
+   "goi": "CẢNH: dao quan"
+  },
+  {
+   "ma": "canh_kt_ham_xe",
+   "ten": "Ham xe",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_ham_xe.jpg",
+   "goi": "CẢNH: ham xe"
+  },
+  {
+   "ma": "canh_kt_hieu_thuoc_nam",
+   "ten": "Hieu thuoc nam",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_hieu_thuoc_nam.jpg",
+   "goi": "CẢNH: hieu thuoc nam"
+  },
+  {
+   "ma": "canh_kt_khue_phong",
+   "ten": "Khue phong",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_khue_phong.jpg",
+   "goi": "CẢNH: khue phong"
+  },
+  {
+   "ma": "canh_kt_le_duong",
+   "ten": "Le duong",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_le_duong.jpg",
+   "goi": "CẢNH: le duong"
+  },
+  {
+   "ma": "canh_kt_ngu_hoa_vien",
+   "ten": "Ngu hoa vien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_ngu_hoa_vien.jpg",
+   "goi": "CẢNH: ngu hoa vien"
+  },
+  {
+   "ma": "canh_kt_nha_kho_hoang",
+   "ten": "Nha kho hoang",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_nha_kho_hoang.jpg",
+   "goi": "CẢNH: nha kho hoang"
+  },
+  {
+   "ma": "canh_kt_nha_lao_co",
+   "ten": "Nha lao co",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_nha_lao_co.jpg",
+   "goi": "CẢNH: nha lao co"
+  },
+  {
+   "ma": "canh_kt_pho_co",
+   "ten": "Pho co",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_pho_co.jpg",
+   "goi": "CẢNH: pho co"
+  },
+  {
+   "ma": "canh_kt_phong_benh_vip",
+   "ten": "Phong benh vip",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_phong_benh_vip.jpg",
+   "goi": "CẢNH: phong benh vip"
+  },
+  {
+   "ma": "canh_kt_phong_co_dau",
+   "ten": "Phong co dau",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_phong_co_dau.jpg",
+   "goi": "CẢNH: phong co dau"
+  },
+  {
+   "ma": "canh_kt_phong_hop",
+   "ten": "Phong hop",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_phong_hop.jpg",
+   "goi": "CẢNH: phong hop"
+  },
+  {
+   "ma": "canh_kt_phong_tong_tai",
+   "ten": "Phong tong tai",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_phong_tong_tai.jpg",
+   "goi": "CẢNH: phong tong tai"
+  },
+  {
+   "ma": "canh_kt_quan_ca_phe",
+   "ten": "Quan ca phe",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_quan_ca_phe.jpg",
+   "goi": "CẢNH: quan ca phe"
+  },
+  {
+   "ma": "canh_kt_san_hoang_cung",
+   "ten": "San hoang cung",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_san_hoang_cung.jpg",
+   "goi": "CẢNH: san hoang cung"
+  },
+  {
+   "ma": "canh_kt_sanh_tiec",
+   "ten": "Sanh tiec",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kịch tính",
+   "file": "canh_kt_sanh_tiec.jpg",
+   "goi": "CẢNH: sanh tiec"
+  },
+  {
+   "ma": "canh_kc_phong_khach",
+   "ten": "Phong khach",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_phong_khach.jpg",
+   "goi": "CẢNH: phong khach"
+  },
+  {
+   "ma": "canh_kc_phong_ngu",
+   "ten": "Phong ngu",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_phong_ngu.jpg",
+   "goi": "CẢNH: phong ngu"
+  },
+  {
+   "ma": "canh_kc_bep_nha",
+   "ten": "Bep nha",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_bep_nha.jpg",
+   "goi": "CẢNH: bep nha"
+  },
+  {
+   "ma": "canh_kc_cho",
+   "ten": "Cho",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_cho.jpg",
+   "goi": "CẢNH: cho"
+  },
+  {
+   "ma": "canh_kc_cong_vien",
+   "ten": "Cong vien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_cong_vien.jpg",
+   "goi": "CẢNH: cong vien"
+  },
+  {
+   "ma": "canh_kc_benh_vien",
+   "ten": "Benh vien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_benh_vien.jpg",
+   "goi": "CẢNH: benh vien"
+  },
+  {
+   "ma": "canh_kc_ngan_hang",
+   "ten": "Ngan hang",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_ngan_hang.jpg",
+   "goi": "CẢNH: ngan hang"
+  },
+  {
+   "ma": "canh_kc_quan_tra_sua",
+   "ten": "Quan tra sua",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_quan_tra_sua.jpg",
+   "goi": "CẢNH: quan tra sua"
+  },
+  {
+   "ma": "canh_kc_lang_que",
+   "ten": "Lang que",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_lang_que.jpg",
+   "goi": "CẢNH: lang que"
+  },
+  {
+   "ma": "canh_kc_ruong_lua",
+   "ten": "Ruong lua",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_ruong_lua.jpg",
+   "goi": "CẢNH: ruong lua"
+  },
+  {
+   "ma": "canh_kc_san_bay",
+   "ten": "San bay",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_san_bay.jpg",
+   "goi": "CẢNH: san bay"
+  },
+  {
+   "ma": "canh_kc_tau_dien",
+   "ten": "Tau dien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_tau_dien.jpg",
+   "goi": "CẢNH: tau dien"
+  },
+  {
+   "ma": "canh_kc_thu_vien",
+   "ten": "Thu vien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_thu_vien.jpg",
+   "goi": "CẢNH: thu vien"
+  },
+  {
+   "ma": "canh_kc_van_phong_trong",
+   "ten": "Van phong trong",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_van_phong_trong.jpg",
+   "goi": "CẢNH: van phong trong"
+  },
+  {
+   "ma": "canh_kc_pho_viet",
+   "ten": "Pho viet",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_pho_viet.jpg",
+   "goi": "CẢNH: pho viet"
+  },
+  {
+   "ma": "canh_kc_nha_que",
+   "ten": "Nha que",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_nha_que.jpg",
+   "goi": "CẢNH: nha que"
+  },
+  {
+   "ma": "canh_kc_cho_dem",
+   "ten": "Cho dem",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_cho_dem.jpg",
+   "goi": "CẢNH: cho dem"
+  },
+  {
+   "ma": "canh_kc_cua_hang",
+   "ten": "Cua hang",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_cua_hang.jpg",
+   "goi": "CẢNH: cua hang"
+  },
+  {
+   "ma": "canh_kc_buu_dien",
+   "ten": "Buu dien",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_buu_dien.jpg",
+   "goi": "CẢNH: buu dien"
+  },
+  {
+   "ma": "canh_kc_tram_xe_buyt",
+   "ten": "Tram xe buyt",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_tram_xe_buyt.jpg",
+   "goi": "CẢNH: tram xe buyt"
+  },
+  {
+   "ma": "canh_kc_xe_buyt",
+   "ten": "Xe buyt",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_xe_buyt.jpg",
+   "goi": "CẢNH: xe buyt"
+  },
+  {
+   "ma": "canh_kc_can_tin",
+   "ten": "Can tin",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_can_tin.jpg",
+   "goi": "CẢNH: can tin"
+  },
+  {
+   "ma": "canh_kc_doi_che",
+   "ten": "Doi che",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_doi_che.jpg",
+   "goi": "CẢNH: doi che"
+  },
+  {
+   "ma": "canh_kc_bien_dai",
+   "ten": "Bien dai",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Kể chuyện",
+   "file": "canh_kc_bien_dai.jpg",
+   "goi": "CẢNH: bien dai"
+  },
+  {
+   "ma": "ve_tay_bong_den_y_tuong",
+   "ten": "Bong den y tuong",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bong_den_y_tuong.jpg",
+   "goi": "CẢNH: bong den y tuong"
+  },
+  {
+   "ma": "ve_tay_chia_khoa_vang",
+   "ten": "Chia khoa vang",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_chia_khoa_vang.jpg",
+   "goi": "CẢNH: chia khoa vang"
+  },
+  {
+   "ma": "ve_tay_buon_ban",
+   "ten": "Buon ban",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_buon_ban.jpg",
+   "goi": "CẢNH: buon ban"
+  },
+  {
+   "ma": "ve_tay_ca_nha_vui_mung",
+   "ten": "Ca nha vui mung",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ca_nha_vui_mung.jpg",
+   "goi": "CẢNH: ca nha vui mung"
+  },
+  {
+   "ma": "ve_tay_can_cuoc_cong_dan",
+   "ten": "Can cuoc cong dan",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_can_cuoc_cong_dan.jpg",
+   "goi": "CẢNH: can cuoc cong dan"
+  },
+  {
+   "ma": "ve_tay_bam_may_tinh_chi_phi",
+   "ten": "Bam may tinh chi phi",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bam_may_tinh_chi_phi.jpg",
+   "goi": "CẢNH: bam may tinh chi phi"
+  },
+  {
+   "ma": "ve_tay_bi_om_nam_giuong",
+   "ten": "Bi om nam giuong",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bi_om_nam_giuong.jpg",
+   "goi": "CẢNH: bi om nam giuong"
+  },
+  {
+   "ma": "ve_tay_an_toi_cung_ban",
+   "ten": "An toi cung ban",
+   "nhom": "CẢNH NỀN · ĐẠO CỤ",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_an_toi_cung_ban.jpg",
+   "goi": "CẢNH: an toi cung ban"
   }
  ]
 }
