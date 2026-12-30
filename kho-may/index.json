@@ -964,31 +964,40 @@
    "goi": "VAI: <tên> = hoàng hậu"
   },
   {
-   "ma": "vuong_gia",
-   "ten": "Vương gia lạnh lùng",
-   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
-   "e": "lanh",
-   "may": "Kịch tính",
-   "file": "vuong_gia.jpg",
-   "goi": "VAI: <tên> = vương gia lạnh lùng"
-  },
-  {
-   "ma": "tieu_thu",
-   "ten": "Tiểu thư xuyên không",
-   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
-   "e": "soc",
-   "may": "Kịch tính",
-   "file": "tieu_thu.jpg",
-   "goi": "VAI: <tên> = tiểu thư xuyên không"
-  },
-  {
    "ma": "quy_phi",
-   "ten": "Quý phi độc ác",
+   "ten": "Quý phi",
    "nhom": "CỔ TRANG · XUYÊN KHÔNG",
    "e": "gian",
    "may": "Kịch tính",
    "file": "quy_phi.jpg",
-   "goi": "VAI: <tên> = quý phi độc ác"
+   "goi": "VAI: <tên> = quý phi"
+  },
+  {
+   "ma": "thai_tu",
+   "ten": "Thái tử",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "thai_tu.jpg",
+   "goi": "VAI: <tên> = thái tử"
+  },
+  {
+   "ma": "vuong_gia",
+   "ten": "Vương gia",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "vuong_gia.jpg",
+   "goi": "VAI: <tên> = vương gia"
+  },
+  {
+   "ma": "tieu_thu",
+   "ten": "Tiểu thư",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "soc",
+   "may": "Kịch tính",
+   "file": "tieu_thu.jpg",
+   "goi": "VAI: <tên> = tiểu thư"
   },
   {
    "ma": "cung_nu",
@@ -1018,13 +1027,157 @@
    "goi": "VAI: <tên> = tướng quân"
   },
   {
-   "ma": "thai_tu",
-   "ten": "Thái tử",
+   "ma": "hiep_khach_nam",
+   "ten": "Hiệp khách nam",
    "nhom": "CỔ TRANG · XUYÊN KHÔNG",
-   "e": "vua",
+   "e": "lanh",
    "may": "Kịch tính",
-   "file": "thai_tu.jpg",
-   "goi": "VAI: <tên> = thái tử"
+   "file": "hiep_khach_nam.jpg",
+   "goi": "VAI: <tên> = hiệp khách nam"
+  },
+  {
+   "ma": "hiep_khach_nu",
+   "ten": "Hiệp khách nữ",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "hiep_khach_nu.jpg",
+   "goi": "VAI: <tên> = hiệp khách nữ"
+  },
+  {
+   "ma": "dao_si",
+   "ten": "Đạo sĩ",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "dao_si.jpg",
+   "goi": "VAI: <tên> = đạo sĩ"
+  },
+  {
+   "ma": "hoa_thuong",
+   "ten": "Hòa thượng",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "hoa_thuong.jpg",
+   "goi": "VAI: <tên> = hòa thượng"
+  },
+  {
+   "ma": "ni_co",
+   "ten": "Ni cô",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "ni_co.jpg",
+   "goi": "VAI: <tên> = ni cô"
+  },
+  {
+   "ma": "nong_dan_xua_nam",
+   "ten": "Nông dân xưa nam",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "nong_dan_xua_nam.jpg",
+   "goi": "VAI: <tên> = nông dân xưa nam"
+  },
+  {
+   "ma": "nong_dan_xua_nu",
+   "ten": "Nông dân xưa nữ",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "nong_dan_xua_nu.jpg",
+   "goi": "VAI: <tên> = nông dân xưa nữ"
+  },
+  {
+   "ma": "ba_moi",
+   "ten": "Bà mối",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "ba_moi.jpg",
+   "goi": "VAI: <tên> = bà mối"
+  },
+  {
+   "ma": "quan_huyen",
+   "ten": "Quan huyện",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "quan_huyen.jpg",
+   "goi": "VAI: <tên> = quan huyện"
+  },
+  {
+   "ma": "nha_dich",
+   "ten": "Nha dịch",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "nha_dich.jpg",
+   "goi": "VAI: <tên> = nha dịch"
+  },
+  {
+   "ma": "tu_tai",
+   "ten": "Tú tài",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "tu_tai.jpg",
+   "goi": "VAI: <tên> = tú tài"
+  },
+  {
+   "ma": "ca_ky",
+   "ten": "Ca kỹ",
+   "nhom": "CỔ TRANG · XUYÊN KHÔNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "ca_ky.jpg",
+   "goi": "VAI: <tên> = ca kỹ"
+  },
+  {
+   "ma": "cho",
+   "ten": "Chó",
+   "nhom": "THÚ CƯNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "cho.jpg",
+   "goi": "VAI: <tên> = chó"
+  },
+  {
+   "ma": "meo",
+   "ten": "Mèo",
+   "nhom": "THÚ CƯNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "meo.jpg",
+   "goi": "VAI: <tên> = mèo"
+  },
+  {
+   "ma": "tho",
+   "ten": "Thỏ",
+   "nhom": "THÚ CƯNG",
+   "e": "yeu",
+   "may": "Kịch tính",
+   "file": "tho.jpg",
+   "goi": "VAI: <tên> = thỏ"
+  },
+  {
+   "ma": "chim",
+   "ten": "Chim",
+   "nhom": "THÚ CƯNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "chim.jpg",
+   "goi": "VAI: <tên> = chim"
+  },
+  {
+   "ma": "ngua",
+   "ten": "Ngựa",
+   "nhom": "THÚ CƯNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "ngua.jpg",
+   "goi": "VAI: <tên> = ngựa"
   },
   {
    "ma": "anime_nam",
@@ -6499,15 +6652,6 @@
    "goi": "VAI: <tên> = cô lao công"
   },
   {
-   "ma": "que_co_trang",
-   "ten": "Cổ trang người que",
-   "nhom": "NGƯỜI QUE",
-   "e": "",
-   "may": "Người que",
-   "file": "que_co_trang.jpg",
-   "goi": "VAI: <tên> = hoàng đế cổ trang"
-  },
-  {
    "ma": "que_sat_thu",
    "ten": "Sát thủ người que",
    "nhom": "NGƯỜI QUE",
@@ -6515,6 +6659,240 @@
    "may": "Người que",
    "file": "que_sat_thu.jpg",
    "goi": "VAI: <tên> = sát thủ"
+  },
+  {
+   "ma": "que_hoang_de",
+   "ten": "Hoàng đế người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoang_de.jpg",
+   "goi": "VAI: <tên> = hoàng đế"
+  },
+  {
+   "ma": "que_hoang_hau",
+   "ten": "Hoàng hậu người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoang_hau.jpg",
+   "goi": "VAI: <tên> = hoàng hậu"
+  },
+  {
+   "ma": "que_quy_phi",
+   "ten": "Quý phi người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_quy_phi.jpg",
+   "goi": "VAI: <tên> = quý phi"
+  },
+  {
+   "ma": "que_thai_tu",
+   "ten": "Thái tử người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_thai_tu.jpg",
+   "goi": "VAI: <tên> = thái tử"
+  },
+  {
+   "ma": "que_vuong_gia",
+   "ten": "Vương gia người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_vuong_gia.jpg",
+   "goi": "VAI: <tên> = vương gia"
+  },
+  {
+   "ma": "que_tieu_thu",
+   "ten": "Tiểu thư người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_tieu_thu.jpg",
+   "goi": "VAI: <tên> = tiểu thư"
+  },
+  {
+   "ma": "que_cung_nu",
+   "ten": "Cung nữ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_cung_nu.jpg",
+   "goi": "VAI: <tên> = cung nữ"
+  },
+  {
+   "ma": "que_thai_giam",
+   "ten": "Thái giám người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_thai_giam.jpg",
+   "goi": "VAI: <tên> = thái giám"
+  },
+  {
+   "ma": "que_tuong_quan",
+   "ten": "Tướng quân người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_tuong_quan.jpg",
+   "goi": "VAI: <tên> = tướng quân"
+  },
+  {
+   "ma": "que_hiep_khach_nam",
+   "ten": "Hiệp khách nam người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hiep_khach_nam.jpg",
+   "goi": "VAI: <tên> = hiệp khách nam"
+  },
+  {
+   "ma": "que_hiep_khach_nu",
+   "ten": "Hiệp khách nữ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hiep_khach_nu.jpg",
+   "goi": "VAI: <tên> = hiệp khách nữ"
+  },
+  {
+   "ma": "que_dao_si",
+   "ten": "Đạo sĩ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_dao_si.jpg",
+   "goi": "VAI: <tên> = đạo sĩ"
+  },
+  {
+   "ma": "que_hoa_thuong",
+   "ten": "Hòa thượng người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoa_thuong.jpg",
+   "goi": "VAI: <tên> = hòa thượng"
+  },
+  {
+   "ma": "que_ni_co",
+   "ten": "Ni cô người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_ni_co.jpg",
+   "goi": "VAI: <tên> = ni cô"
+  },
+  {
+   "ma": "que_nong_dan_xua_nam",
+   "ten": "Nông dân xưa nam người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_nong_dan_xua_nam.jpg",
+   "goi": "VAI: <tên> = nông dân xưa nam"
+  },
+  {
+   "ma": "que_nong_dan_xua_nu",
+   "ten": "Nông dân xưa nữ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_nong_dan_xua_nu.jpg",
+   "goi": "VAI: <tên> = nông dân xưa nữ"
+  },
+  {
+   "ma": "que_ba_moi",
+   "ten": "Bà mối người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_ba_moi.jpg",
+   "goi": "VAI: <tên> = bà mối"
+  },
+  {
+   "ma": "que_quan_huyen",
+   "ten": "Quan huyện người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_quan_huyen.jpg",
+   "goi": "VAI: <tên> = quan huyện"
+  },
+  {
+   "ma": "que_nha_dich",
+   "ten": "Nha dịch người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_nha_dich.jpg",
+   "goi": "VAI: <tên> = nha dịch"
+  },
+  {
+   "ma": "que_tu_tai",
+   "ten": "Tú tài người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_tu_tai.jpg",
+   "goi": "VAI: <tên> = tú tài"
+  },
+  {
+   "ma": "que_ca_ky",
+   "ten": "Ca kỹ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_ca_ky.jpg",
+   "goi": "VAI: <tên> = ca kỹ"
+  },
+  {
+   "ma": "que_cho",
+   "ten": "Chó người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_cho.jpg",
+   "goi": "VAI: <tên> = chó"
+  },
+  {
+   "ma": "que_meo",
+   "ten": "Mèo người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_meo.jpg",
+   "goi": "VAI: <tên> = mèo"
+  },
+  {
+   "ma": "que_tho",
+   "ten": "Thỏ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_tho.jpg",
+   "goi": "VAI: <tên> = thỏ"
+  },
+  {
+   "ma": "que_chim",
+   "ten": "Chim người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_chim.jpg",
+   "goi": "VAI: <tên> = chim"
+  },
+  {
+   "ma": "que_ngua",
+   "ten": "Ngựa người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_ngua.jpg",
+   "goi": "VAI: <tên> = ngựa"
   },
   {
    "ma": "que_cho_vang",

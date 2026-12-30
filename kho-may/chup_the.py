@@ -43,12 +43,15 @@ def main():
                         'goi': 'VAI: <tên> = ' + v['ten'].lower()})
         b.close()
     os.remove(os.path.join(O, '_the.html'))
-    # giữ nguyên thẻ ngoài máy Kịch tính (Anime, cảnh, vẽ tay, người que...)
+    # giữ nguyên thẻ ngoài dàn vai Kịch tính (Anime, cảnh kể chuyện/kịch tính,
+    # vẽ tay, người que...): thẻ cảnh canh_* cũng mang may='Kịch tính'
     cu = []
     p = os.path.join(O, 'index.json')
     if os.path.exists(p):
+        da_ve = {v['ma'] for v in out}
         cu = [x for x in json.load(open(p, encoding='utf-8')).get('nhan_vat', [])
-              if x.get('may') != 'Kịch tính']
+              if x.get('may') != 'Kịch tính'
+              or (x.get('ma', '').startswith('canh_') and x.get('ma') not in da_ve)]
     with open(p, 'w', encoding='utf-8') as f:
         json.dump({'nhan_vat': out + cu}, f, ensure_ascii=False, indent=1)
     print(len(out), 'the')

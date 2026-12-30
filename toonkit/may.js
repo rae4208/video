@@ -56,7 +56,7 @@ const PROP = [
   [/tim|yêu/i, 'heart'],
 ];
 
-window.datKB = async function (d) {
+window.datKB = async function (d) { window.PD=d.phu_de||{};
   KB = d;
   T.EP.size = [W, H]; T.EP.timing = {};
   T.EP.models = await (await fetch('./models/index.json')).json();
@@ -152,15 +152,15 @@ window.ve = function (t) {
     // karaoke dưới: từ đã đọc vàng, chưa đọc trắng
     const tu = cau.loi.split(/\s+/), tong = tu.reduce((a, w) => a + w.length + 1, 0);
     const tien = Math.min(1, Math.max(0, (t - cau.t0) / Math.max(.1, cau.t1 - cau.t0 - .45)));
-    let moc = 0; const mauTu = tu.map(w => { moc += (w.length + 1) / tong; return tien >= moc - (w.length + 1) / tong ? '#FFD23F' : '#FFFFFF'; });
-    const co = W * .047, dong = []; let hien = [];
+    let moc = 0; const mauTu = tu.map(w => { moc += (w.length + 1) / tong; return tien >= moc - (w.length + 1) / tong ? ((window.PD||{}).mau||'#FFD23F') : '#FFFFFF'; });
+    const co = W * .047 * ((window.PD||{}).co||1), dong = []; let hien = [];
     c.font = `800 ${co}px ${CHU}`;
     tu.forEach((w, i) => {
       if (c.measureText([...hien.map(x => x.w), w].join(' ')).width > W * .88 && hien.length) { dong.push(hien); hien = []; }
       hien.push({ w, mau: mauTu[i] });
     });
     if (hien.length) dong.push(hien);
-    const y0 = H * .905 - dong.length * co * .62;
+    const y0 = ((window.PD||{}).vt==='giua'?H*.5:H*.905) - dong.length * co * .62;
     c.fillStyle = 'rgba(18,14,26,.78)';
     c.beginPath(); c.roundRect(W * .04, y0 - co * .85, W * .92, dong.length * co * 1.24 + co * .7, W * .028); c.fill();
     if (cau.ten !== 'KỂ') chu(c, cau.ten, W / 2, y0 - co * 1.25, W * .034, '#FF8FA3');

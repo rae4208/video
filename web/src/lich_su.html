@@ -1,0 +1,10 @@
+<!doctype html><html lang=vi><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lịch sử phim</title></head>
+<body class=pg-kho><main><h1>Lịch sử phim</h1><p id=tt>Đang tải…</p><div id=ds></div></main>
+<script>
+const mb=n=>(n/1048576).toFixed(1)+' MB';
+fetch('/api/lich-su').then(r=>r.json()).then(d=>{
+ document.getElementById('tt').textContent=d.items.length+' phim đã dựng';
+ document.getElementById('ds').innerHTML=d.items.map(r=>'<section class=the><h3>'+r.ten+'</h3><p>'+new Date(r.ngay).toLocaleString('vi-VN')+'</p>'+r.assets.map(a=>'<p><a href="'+a.tai+'">⬇ '+a.ten+'</a> · '+mb(a.size)+'</p>').join('')+'<p><a href="'+r.link+'" target=_blank>Xem trên GitHub</a> <button onclick="xoa('+r.id+',this)">Xóa</button></p></section>').join('');
+}).catch(e=>document.getElementById('tt').textContent='Không tải được: '+e.message);
+async function xoa(id,btn){if(!confirm('Xóa phim này khỏi GitHub?'))return;if(!confirm('Chắc chắn xóa? Không khôi phục được.'))return;btn.disabled=true;const r=await fetch('/api/lich-su/xoa',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,xac_nhan:'xoa'})});if(r.ok)btn.closest('section').remove();else{alert('Xóa không được');btn.disabled=false}}
+</script></body></html>

@@ -152,7 +152,7 @@ function datNenAnh(src) {
 }
 window.nenSan = () => NEN_XONG;
 
-window.datKB = function (d) {
+window.datKB = function (d) { window.PD=d.phu_de||{};
   KB = d;
   datNenAnh(d.nen);
   let daHook = false;
@@ -356,7 +356,7 @@ function veCau(c, t, alpha, dx, dy, tyLe) {
         (dangDoc ? 1.07 + 0.05 * Math.exp(-Math.max(0, t - tu.t) * 5) : 1);
       x.scale(phong, phong);
       if (p <= 0) {                          // từ chưa đọc: bóng mờ giữ chỗ
-        x.globalAlpha = alpha * 0.11; x.fillStyle = KEM;
+        x.globalAlpha = alpha * 0.11; x.fillStyle = (window.PD||{}).mau || KEM;
       } else if (tu.khoa) {
         x.globalAlpha = alpha; x.fillStyle = dangDoc ? RUOU_SANG : RUOU;
         x.shadowColor = 'rgba(229,72,77,.85)'; x.shadowBlur = (dangDoc ? 20 : 0) * S;
@@ -366,7 +366,7 @@ function veCau(c, t, alpha, dx, dy, tyLe) {
       } else if (tu.so) {
         x.globalAlpha = alpha; x.fillStyle = VANG;
       } else {
-        x.globalAlpha = alpha * (0.55 + 0.45 * p); x.fillStyle = KEM;
+        x.globalAlpha = alpha * (0.55 + 0.45 * p); x.fillStyle = (window.PD||{}).mau || KEM;
       }
       x.fillText(muc.w, 0, 0);
       if (tu.khoa && p > 0) {                // gạch chân đỏ rượu quét theo từ
@@ -387,7 +387,7 @@ function veLang(c, t, alpha) {
   tenNguoiNoi(c, tamY - 130 * S, alpha);
   x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
   if (c.cu) {
-    x.globalAlpha = alpha * 0.9; x.fillStyle = KEM;
+    x.globalAlpha = alpha * 0.9; x.fillStyle = (window.PD||{}).mau || KEM;
     x.font = 'italic 700 ' + (52 * S) + 'px ' + THAN;
     x.fillText(c.cu, W / 2, tamY);
   }
@@ -451,7 +451,7 @@ function veTenPhim(t, alpha) {
   x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = '800 ' + co + 'px ' + THAN;
   dong.forEach((d, i) => {
-    x.globalAlpha = alpha; x.fillStyle = KEM;
+    x.globalAlpha = alpha; x.fillStyle = (window.PD||{}).mau || KEM;
     x.shadowColor = 'rgba(255,215,106,.5)'; x.shadowBlur = 24 * S;
     x.fillText(d, W / 2, tamY - cao / 2 + caoDong * (i + 0.5));
   });

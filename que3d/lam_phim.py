@@ -39,9 +39,13 @@ def giong_cua(ten, mo_ta, job):
         return 'Phạm Tuyên'
     if re.search(r'mẹ|bà già|bà\b', s):
         return 'Đoan Trang'
-    if re.search(r'phú ông|quan|vua|chủ|tổng tài|giám đốc', s):
+    if re.search(r'phú ông|quan|vua|chủ|tổng tài|giám đốc|hoàng đế|vương gia|thái tử|'
+                 r'tướng quân|thái giám|đạo sĩ|hòa thượng|tú tài|nha dịch|hiệp khách nam|'
+                 r'nông dân xưa nam|\bchó\b|\bngựa\b', s):
         return 'Quốc Tuấn'
-    if re.search(r'cô|chị|nàng|công chúa|vợ|tấm|cám|thị|em gái|con gái|thư ký', s):
+    if re.search(r'cô|chị|nàng|công chúa|vợ|tấm|cám|thị|em gái|con gái|thư ký|'
+                 r'hoàng hậu|quý phi|cung nữ|tiểu thư|ni cô|ca kỹ|hiệp khách nữ|'
+                 r'nông dân xưa nữ|\bmèo\b|\bthỏ\b|\bchim\b', s):
         return 'Trúc Ly'
     return 'Hải Đăng'
 
@@ -181,7 +185,7 @@ def giong(job, tam):
         w, env = D.tron_tieng(tl, G, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam)
     subprocess.run([FF, '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100',
                     '-c:a', 'aac', '-b:a', '160k', f'{tam}/tieng.m4a'], check=True)
-    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job), 'kho_nv': job.get('kho_nv') or [],
+    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job), 'phu_de': job.get('phu_de'), 'kho_nv': job.get('kho_nv') or [],
                'cau': [{k: c[k] for k in ('t0', 't1', 'ten', 'loi', 'cu', 'canh') if k in c} | ({'ket': c['ket']} if 'ket' in c else {})
                        for c in kb['cau']]}
     N = int(round(T * FPS)); n = max(1, min(20, -(-N // int(KHUC * FPS))))

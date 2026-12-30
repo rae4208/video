@@ -9,7 +9,8 @@ import SUA_CANH from './sua_canh.html';
 import KHO_NV_PAGE from './kho_nhan_vat.html';
 import GHEP_NV_PAGE from './ghep_nhan_vat.html';
 import KHO_GIONG_PAGE from './kho_giong.html';
-import KHO_ANH_PAGE from './kho_anh_nen.html'; // kho ảnh nền Openverse/Pexels // kho nhân vật của Rae     // bảng sửa từng cảnh
+import KHO_ANH_PAGE from './kho_anh_nen.html';
+import LICH_SU_PAGE from './lich_su.html'; // kho ảnh nền Openverse/Pexels // kho nhân vật của Rae     // bảng sửa từng cảnh
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
 
 const WF = 'render.yml';
@@ -39,6 +40,7 @@ async function authed(req, env) {
   return !!env.APP_PASSWORD && cookieVal(req, 'hdvt') === await sha256(env.APP_PASSWORD + '|hdvetay');
 }
 
+function phuDeChon(d){if(!d||typeof d!=='object')return null;const mau=/^#[0-9a-fA-F]{6}$/.test(d.mau||'')?d.mau:'';const co=[0.8,1,1.25].includes(+d.co)?+d.co:1;const vt=d.vt==='giua'?'giua':'duoi';return{mau,co,vt}}
 function gh(env, path, opt = {}) {
   return fetch(`https://api.github.com/repos/${env.REPO}${path}`, {
     ...opt,
@@ -717,6 +719,17 @@ export default {
     if (p === '/ghep-nhan-vat' || p === '/ghep-nhan-vat/') {
       return trang(GHEP_NV_PAGE);
     }
+    if (p === '/lich-su' || p === '/lich-su/') { return trang(LICH_SU_PAGE); }
+    if (p === '/api/lich-su' && req.method === 'GET') {
+      const rel = await ghJson(env, '/releases?per_page=50') || [];
+      return json({ items: rel.map(r => ({ id: r.id, ten: r.name || r.tag_name, tag: r.tag_name, ngay: r.created_at, link: r.html_url, assets: (r.assets || []).filter(a => /\.mp4$/i.test(a.name)).map(a => ({ ten: a.name, size: a.size, tai: a.browser_download_url })) })) });
+    }
+    if (p === '/api/lich-su/xoa' && req.method === 'POST') {
+      const d = await req.json().catch(() => ({}));
+      if (!d.id || d.xac_nhan !== 'xoa') return json({ loi: 'Chưa xác nhận' }, 400);
+      const r = await gh(env, '/releases/' + Number(d.id), { method: 'DELETE' });
+      return json({ ok: r.ok }, r.ok ? 200 : 502);
+    }
     if (p === '/kho-giong' || p === '/kho-giong/') {
       return trang(KHO_GIONG_PAGE);
     }
@@ -988,7 +1001,7 @@ export default {
         if (script.length > 40000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const may = MAY_WF[d.may] ? d.may : 'codien';
-        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), may, kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen) });
+        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), may, kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen), phu_de: phuDeChon(d.phu_de) });
         const r = await gh(env, `/actions/workflows/${MAY_WF[may] || AM_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });
@@ -1058,7 +1071,7 @@ export default {
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 45000) return err('Kịch bản quá dài (tối đa khoảng 20 phút). Hãy chia thành nhiều tập.');
         const id = (d.che === 'duhoc' ? 'dh' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen) });
+        const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen), phu_de: phuDeChon(d.phu_de) });
         const r = await gh(env, `/actions/workflows/${KT_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });

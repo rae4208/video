@@ -154,7 +154,7 @@ def giong(job, tam):
     w, env = D.tron_tieng(tl, G, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam)
     subprocess.run([FF, '-v', 'error', '-y', '-i', w, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100',
                     '-c:a', 'aac', '-b:a', '160k', f'{tam}/tieng.m4a'], check=True)
-    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job),
+    du_lieu = {'ten': kb['ten'], 'T': T, 'vai': kb['vai'], 'env': env, 'nen': anh_nen(job), 'phu_de': job.get('phu_de'),
                'cau': [{k: c[k] for k in ('t0', 't1', 'ten', 'loi', 'cu', 'canh') if k in c} | ({'ket': c['ket']} if 'ket' in c else {})
                        for c in kb['cau']]}
     N = int(round(T * FPS)); n = max(1, min(20, -(-N // int(KHUC * FPS))))
