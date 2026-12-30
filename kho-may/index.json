@@ -190,13 +190,31 @@
    "goi": "VAI: <tên> = chị kế toán"
   },
   {
+   "ma": "anh_ke_toan",
+   "ten": "Anh kế toán",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "anh_ke_toan.jpg",
+   "goi": "VAI: <tên> = anh kế toán"
+  },
+  {
    "ma": "nhan_su",
-   "ten": "Nhân sự HR",
+   "ten": "Chị nhân sự HR",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "nhan_su.jpg",
-   "goi": "VAI: <tên> = nhân sự hr"
+   "goi": "VAI: <tên> = chị nhân sự hr"
+  },
+  {
+   "ma": "anh_nhan_su",
+   "ten": "Anh nhân sự HR",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "anh_nhan_su.jpg",
+   "goi": "VAI: <tên> = anh nhân sự hr"
   },
   {
    "ma": "co_ban_banh",
@@ -208,6 +226,15 @@
    "goi": "VAI: <tên> = cô bán bánh"
   },
   {
+   "ma": "chu_ban_banh",
+   "ten": "Chú bán bánh",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "chu_ban_banh.jpg",
+   "goi": "VAI: <tên> = chú bán bánh"
+  },
+  {
    "ma": "shipper",
    "ten": "Anh shipper",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
@@ -217,13 +244,31 @@
    "goi": "VAI: <tên> = anh shipper"
   },
   {
+   "ma": "chi_shipper",
+   "ten": "Chị shipper",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "chi_shipper.jpg",
+   "goi": "VAI: <tên> = chị shipper"
+  },
+  {
    "ma": "duoc_si",
-   "ten": "Dược sĩ",
+   "ten": "Chị dược sĩ",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "n",
    "may": "Kịch tính",
    "file": "duoc_si.jpg",
-   "goi": "VAI: <tên> = dược sĩ"
+   "goi": "VAI: <tên> = chị dược sĩ"
+  },
+  {
+   "ma": "anh_duoc_si",
+   "ten": "Anh dược sĩ",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "anh_duoc_si.jpg",
+   "goi": "VAI: <tên> = anh dược sĩ"
   },
   {
    "ma": "co_giao",
@@ -235,49 +280,103 @@
    "goi": "VAI: <tên> = cô giáo"
   },
   {
+   "ma": "thay_giao",
+   "ten": "Thầy giáo",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "thay_giao.jpg",
+   "goi": "VAI: <tên> = thầy giáo"
+  },
+  {
    "ma": "hoc_sinh",
-   "ten": "Học sinh",
+   "ten": "Nữ học sinh",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "hoc_sinh.jpg",
-   "goi": "VAI: <tên> = học sinh"
+   "goi": "VAI: <tên> = nữ học sinh"
+  },
+  {
+   "ma": "hoc_sinh_nam",
+   "ten": "Nam học sinh",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "hoc_sinh_nam.jpg",
+   "goi": "VAI: <tên> = nam học sinh"
   },
   {
    "ma": "tai_xe_taxi",
-   "ten": "Tài xế taxi",
+   "ten": "Anh tài xế taxi",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "n",
    "may": "Kịch tính",
    "file": "tai_xe_taxi.jpg",
-   "goi": "VAI: <tên> = tài xế taxi"
+   "goi": "VAI: <tên> = anh tài xế taxi"
+  },
+  {
+   "ma": "chi_tai_xe_taxi",
+   "ten": "Chị tài xế taxi",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "chi_tai_xe_taxi.jpg",
+   "goi": "VAI: <tên> = chị tài xế taxi"
   },
   {
    "ma": "tho_sua_xe",
-   "ten": "Thợ sửa xe",
+   "ten": "Anh thợ sửa xe",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "gian",
    "may": "Kịch tính",
    "file": "tho_sua_xe.jpg",
-   "goi": "VAI: <tên> = thợ sửa xe"
+   "goi": "VAI: <tên> = anh thợ sửa xe"
+  },
+  {
+   "ma": "chi_tho_sua_xe",
+   "ten": "Chị thợ sửa xe",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "chi_tho_sua_xe.jpg",
+   "goi": "VAI: <tên> = chị thợ sửa xe"
   },
   {
    "ma": "dau_bep",
-   "ten": "Đầu bếp",
+   "ten": "Anh đầu bếp",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "dau_bep.jpg",
-   "goi": "VAI: <tên> = đầu bếp"
+   "goi": "VAI: <tên> = anh đầu bếp"
+  },
+  {
+   "ma": "chi_dau_bep",
+   "ten": "Chị đầu bếp",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "chi_dau_bep.jpg",
+   "goi": "VAI: <tên> = chị đầu bếp"
   },
   {
    "ma": "phuc_vu_cafe",
-   "ten": "Phục vụ quán cà phê",
+   "ten": "Chị phục vụ quán cà phê",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "phuc_vu_cafe.jpg",
-   "goi": "VAI: <tên> = phục vụ quán cà phê"
+   "goi": "VAI: <tên> = chị phục vụ quán cà phê"
+  },
+  {
+   "ma": "anh_phuc_vu_cafe",
+   "ten": "Anh phục vụ quán cà phê",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "anh_phuc_vu_cafe.jpg",
+   "goi": "VAI: <tên> = anh phục vụ quán cà phê"
   },
   {
    "ma": "ba_tap_hoa",
@@ -289,6 +388,15 @@
    "goi": "VAI: <tên> = bà bán tạp hóa"
   },
   {
+   "ma": "ong_tap_hoa",
+   "ten": "Ông bán tạp hóa",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "ong_tap_hoa.jpg",
+   "goi": "VAI: <tên> = ông bán tạp hóa"
+  },
+  {
    "ma": "co_lao_cong",
    "ten": "Cô lao công",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
@@ -298,31 +406,67 @@
    "goi": "VAI: <tên> = cô lao công"
   },
   {
+   "ma": "chu_lao_cong",
+   "ten": "Chú lao công",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "thuong",
+   "may": "Kịch tính",
+   "file": "chu_lao_cong.jpg",
+   "goi": "VAI: <tên> = chú lao công"
+  },
+  {
    "ma": "cong_nhan",
-   "ten": "Công nhân",
+   "ten": "Anh công nhân",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "n",
    "may": "Kịch tính",
    "file": "cong_nhan.jpg",
-   "goi": "VAI: <tên> = công nhân"
+   "goi": "VAI: <tên> = anh công nhân"
+  },
+  {
+   "ma": "chi_cong_nhan",
+   "ten": "Chị công nhân",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "chi_cong_nhan.jpg",
+   "goi": "VAI: <tên> = chị công nhân"
   },
   {
    "ma": "nong_dan",
-   "ten": "Nông dân",
+   "ten": "Cô nông dân",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "nong_dan.jpg",
-   "goi": "VAI: <tên> = nông dân"
+   "goi": "VAI: <tên> = cô nông dân"
+  },
+  {
+   "ma": "chu_nong_dan",
+   "ten": "Chú nông dân",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "chu_nong_dan.jpg",
+   "goi": "VAI: <tên> = chú nông dân"
   },
   {
    "ma": "ngu_dan",
-   "ten": "Ngư dân",
+   "ten": "Chú ngư dân",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "ngu_dan.jpg",
-   "goi": "VAI: <tên> = ngư dân"
+   "goi": "VAI: <tên> = chú ngư dân"
+  },
+  {
+   "ma": "co_ngu_dan",
+   "ten": "Cô ngư dân",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "co_ngu_dan.jpg",
+   "goi": "VAI: <tên> = cô ngư dân"
   },
   {
    "ma": "tho_may",
@@ -334,6 +478,15 @@
    "goi": "VAI: <tên> = cô thợ may"
   },
   {
+   "ma": "anh_tho_may",
+   "ten": "Anh thợ may",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "n",
+   "may": "Kịch tính",
+   "file": "anh_tho_may.jpg",
+   "goi": "VAI: <tên> = anh thợ may"
+  },
+  {
    "ma": "tho_cat_toc",
    "ten": "Anh thợ cắt tóc",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
@@ -343,49 +496,103 @@
    "goi": "VAI: <tên> = anh thợ cắt tóc"
   },
   {
+   "ma": "chi_tho_cat_toc",
+   "ten": "Chị thợ cắt tóc",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "vua",
+   "may": "Kịch tính",
+   "file": "chi_tho_cat_toc.jpg",
+   "goi": "VAI: <tên> = chị thợ cắt tóc"
+  },
+  {
    "ma": "nhan_vien_ngan_hang",
-   "ten": "Nhân viên ngân hàng",
+   "ten": "Chị nhân viên ngân hàng",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "nhan_vien_ngan_hang.jpg",
-   "goi": "VAI: <tên> = nhân viên ngân hàng"
+   "goi": "VAI: <tên> = chị nhân viên ngân hàng"
+  },
+  {
+   "ma": "anh_nhan_vien_ngan_hang",
+   "ten": "Anh nhân viên ngân hàng",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "anh_nhan_vien_ngan_hang.jpg",
+   "goi": "VAI: <tên> = anh nhân viên ngân hàng"
   },
   {
    "ma": "luat_su",
-   "ten": "Luật sư",
+   "ten": "Anh luật sư",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "lanh",
    "may": "Kịch tính",
    "file": "luat_su.jpg",
-   "goi": "VAI: <tên> = luật sư"
+   "goi": "VAI: <tên> = anh luật sư"
+  },
+  {
+   "ma": "chi_luat_su",
+   "ten": "Chị luật sư",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "lanh",
+   "may": "Kịch tính",
+   "file": "chi_luat_su.jpg",
+   "goi": "VAI: <tên> = chị luật sư"
   },
   {
    "ma": "canh_sat",
-   "ten": "Cảnh sát",
+   "ten": "Anh cảnh sát",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "gian",
    "may": "Kịch tính",
    "file": "canh_sat.jpg",
-   "goi": "VAI: <tên> = cảnh sát"
+   "goi": "VAI: <tên> = anh cảnh sát"
+  },
+  {
+   "ma": "chi_canh_sat",
+   "ten": "Chị cảnh sát",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "chi_canh_sat.jpg",
+   "goi": "VAI: <tên> = chị cảnh sát"
   },
   {
    "ma": "cuu_hoa",
-   "ten": "Lính cứu hỏa",
+   "ten": "Anh lính cứu hỏa",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "gian",
    "may": "Kịch tính",
    "file": "cuu_hoa.jpg",
-   "goi": "VAI: <tên> = lính cứu hỏa"
+   "goi": "VAI: <tên> = anh lính cứu hỏa"
+  },
+  {
+   "ma": "chi_cuu_hoa",
+   "ten": "Chị lính cứu hỏa",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "gian",
+   "may": "Kịch tính",
+   "file": "chi_cuu_hoa.jpg",
+   "goi": "VAI: <tên> = chị lính cứu hỏa"
   },
   {
    "ma": "streamer",
-   "ten": "Streamer",
+   "ten": "Chị streamer",
    "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
    "e": "cuoi",
    "may": "Kịch tính",
    "file": "streamer.jpg",
-   "goi": "VAI: <tên> = streamer"
+   "goi": "VAI: <tên> = chị streamer"
+  },
+  {
+   "ma": "anh_streamer",
+   "ten": "Anh streamer",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "cuoi",
+   "may": "Kịch tính",
+   "file": "anh_streamer.jpg",
+   "goi": "VAI: <tên> = anh streamer"
   },
   {
    "ma": "me_bim",
@@ -395,6 +602,15 @@
    "may": "Kịch tính",
    "file": "me_bim.jpg",
    "goi": "VAI: <tên> = mẹ bỉm"
+  },
+  {
+   "ma": "bo_bim",
+   "ten": "Bố bỉm",
+   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
+   "e": "yeu",
+   "may": "Kịch tính",
+   "file": "bo_bim.jpg",
+   "goi": "VAI: <tên> = bố bỉm"
   },
   {
    "ma": "be_trai",
