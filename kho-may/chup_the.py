@@ -43,8 +43,14 @@ def main():
                         'goi': 'VAI: <tên> = ' + v['ten'].lower()})
         b.close()
     os.remove(os.path.join(O, '_the.html'))
-    with open(os.path.join(O, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump({'nhan_vat': out}, f, ensure_ascii=False, indent=1)
+    # giữ nguyên thẻ ngoài máy Kịch tính (Anime, cảnh, vẽ tay, người que...)
+    cu = []
+    p = os.path.join(O, 'index.json')
+    if os.path.exists(p):
+        cu = [x for x in json.load(open(p, encoding='utf-8')).get('nhan_vat', [])
+              if x.get('may') != 'Kịch tính']
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump({'nhan_vat': out + cu}, f, ensure_ascii=False, indent=1)
     print(len(out), 'the')
 
 if __name__ == '__main__':
