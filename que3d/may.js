@@ -48,15 +48,39 @@ function khop(goc, dich, d1, d2, gap) {
 // ---------- dàn vai: phụ kiện + màu giày nhận diện ----------
 const MAU_GIAY = ['#2456a6', '#d63a5c', '#7a4fa3', '#1f9d7a', '#e08a1e', '#2a8fc9'];
 function phuKien(mo) {
-  if (/tong tai|ceo|giam doc|chu tich|sep|doanh nhan|thieu gia/.test(mo)) return 'tongtai';
-  if (/ve si|bao ve|can ve/.test(mo)) return 'vesi';
+  // vai quan hệ/nghề cụ thể xét trước "tổng tài" (vợ/thư ký của tổng tài...)
+  if (/me bim|bo bim|bim sua/.test(mo)) return 'bim';
+  if (/tap hoa/.test(mo)) return 'bataphoa';
+  if (/lao cong|quet rac|ve sinh duong/.test(mo)) return 'laocong';
+  if (/ban banh|tiem banh|lam banh/.test(mo)) return 'banbanh';
+  if (/shipper|shiper|giao hang/.test(mo)) return 'shipper';
+  if (/ke toan/.test(mo)) return 'ketoan';
+  if (/nhan su|tuyen dung/.test(mo)) return 'nhansu';
+  if (/hoc sinh|sinh vien/.test(mo)) return 'hocsinh';
+  if (/giao vien|co giao|thay giao|giao su/.test(mo)) return 'giaovien';
+  if (/dau bep|phu bep|bep truong/.test(mo)) return 'daubep';
+  if (/canh sat|cong an/.test(mo)) return 'canhsat';
+  if (/cuu hoa|chua chay/.test(mo)) return 'cuuhoa';
+  if (/cong nhan|tho xay|ky su cong trinh/.test(mo)) return 'congnhan';
+  if (/nong dan|lam ruong|trong lua/.test(mo)) return 'nongdan';
+  if (/streamer|livestream|live stream|youtuber|tiktoker/.test(mo)) return 'streamer';
+  if (/luat su/.test(mo)) return 'luatsu';
+  if (/ngan hang|giao dich vien/.test(mo)) return 'nganhang';
+  if (/taxi|tai xe/.test(mo)) return 'taxi';
+  if (/sua xe|tho sua|garage/.test(mo)) return 'suaxe';
+  if (/tho may|may do/.test(mo)) return 'thomay';
+  if (/cat toc|tho toc|salon toc/.test(mo)) return 'cattoc';
   if (/me chong|ba noi|ba ngoai|me gia|lao phu/.test(mo)) return 'mechong';
   if (/tra xanh|nguoi thu ba|tieu tam|ke thu ba/.test(mo)) return 'traxanh';
-  if (/hon the|co dau|vo sap cuoi|thieu phu nhan|\bvo\b|ba chu/.test(mo)) return 'honthe';
-  if (/thu ky|tro ly|nhan vien|van phong/.test(mo)) return 'thuky';
+  if (/hon the|co dau|vo sap cuoi|thieu phu nhan|vo|ba chu/.test(mo)) return 'honthe';
+  if (/thu ky|tro ly/.test(mo)) return 'thuky';
+  if (/nu tong tai|nu ceo|nu giam doc|nu chu tich|nu doanh nhan/.test(mo)) return 'nutongtai';
+  if (/tong tai|ceo|giam doc|chu tich|sep|doanh nhan|thieu gia/.test(mo)) return 'tongtai';
+  if (/ve si|bao ve|can ve/.test(mo)) return 'vesi';
   if (/hoang de|vuong gia|thai tu|cong chua|hoang hau|quy phi|cung nu|co trang|xuyen khong/.test(mo)) return 'cotrang';
-  if (/bac si|y ta|than y/.test(mo)) return 'bacsi';
+  if (/bac si|y ta|than y|duoc si/.test(mo)) return 'bacsi';
   if (/sat thu|chien than|dai ca|mafia/.test(mo)) return 'satthu';
+  if (/nhan vien|van phong/.test(mo)) return 'thuky';
   return '';
 }
 function dungDanhSach() {
@@ -68,7 +92,7 @@ function dungDanhSach() {
     const mo = khongDau(t + ' ' + (vai[t] || ''));
     DANH.push({
       ten: t, mo: vai[t] || '', i,
-      nu: /\b(co|chi|nang|vo|me|ba|gai|nu|thu ky|tieu thu|cong chua|hon the|tra xanh)\b/.test(mo),
+      nu: /\b(co|chi|nang|vo|me|ba|gai|nu|thu ky|tieu thu|cong chua|hon the|tra xanh|phu nhan|em gai|chi gai|ba chu|co dau)\b/.test(mo),
       pk: phuKien(mo),
       giay: MAU_GIAY[i % MAU_GIAY.length],
       pha: i * 2.13,
@@ -210,7 +234,8 @@ function khuuyuIK(vai, tay, tren, duoi, gap) { // elbow() gốc, kẹp tầm v�
 }
 
 // phụ kiện theo vai, vẽ trong hệ tọa độ mặt gốc (tâm đầu 0,0; rx73 ry70)
-function veGear(nv, face, pill, oval, netU, u, vai, trunk) {
+// hands: điểm tay màn hình để gắn đồ cầm tay (máy tính, khay bánh, cờ lê...)
+function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
   const pk = nv.pk, mau = nv.giay;
   const poly = (diem, fill, wVien) => {
     x.beginPath(); diem.forEach((d, i) => i ? x.lineTo(d[0], d[1]) : x.moveTo(d[0], d[1]));
@@ -223,17 +248,66 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk) {
     for (let i = 56; i >= 0; i--) arc.push(face(63 * Math.cos(i * Math.PI / 56), -16 - 57 * Math.sin(i * Math.PI / 56)));
     poly(arc, fill, 5);
   };
-  if (pk === 'tongtai') {
-    cungToc(MUC);
+  const tocNu = (fill) => { // tóc dài hai bên mặt
+    cungToc(fill || '#4a3226');
+    for (const ben of [-1, 1]) pill(face(ben * 69, 24), 17, 78, 8, fill || '#4a3226', 5);
+  };
+  const tocNam = () => {
+    const tuft = [[-23, -62], [-35, -87], [-3, -75], [18, -94], [21, -62]].map(d => face(d[0], d[1]));
+    poly(tuft, MUC, 5);
+  };
+  const toc = () => nv.nu ? tocNu() : tocNam();
+  const kinh = (mauKinh) => {
     for (const ben of [-1, 1]) pill(face(ben * 30 + 6, 4), 52, 42, 12, 'rgba(212,247,255,.55)', 6);
-    netU([face(-2, 0), face(14, 0)], 6);
-    poly([trunk(-13, -58), trunk(13, -58), trunk(9, -6), trunk(0, 8), trunk(-9, -6)], '#d63a5c', 5); // cà vạt
+    netU([face(-2, 0), face(14, 0)], 6, mauKinh);
+  };
+  const caVat = (fill, nho) => poly([trunk(-13, -58), trunk(13, -58), trunk(9, nho ? -22 : -6), trunk(0, nho ? -12 : 8), trunk(-9, nho ? -22 : -6)], fill, 5);
+  const theNhanVien = () => {
+    netU([trunk(-24, -66), trunk(0, -38), trunk(24, -66)], 5, '#2456a6');
+    pill(trunk(0, -24), 40, 30, 5, '#ffffff', 5);
+    pill(trunk(0, -24), 40, 10, 4, '#2456a6', 3);
+  };
+  const tapDe = (fill) => {
+    poly([trunk(-27, -60), trunk(27, -60), trunk(34, 14), trunk(-34, 14)], fill, 5);
+    netU([trunk(-27, -60), trunk(-34, -78)], 5); netU([trunk(27, -60), trunk(34, -78)], 5);
+  };
+  const aoPhanQuang = (fill) => {
+    pill(trunk(0, -48), 76, 20, 8, fill, 5);
+    pill(trunk(0, -18), 76, 14, 6, '#e8edf2', 4);
+  };
+  const muDome = (fill, vanh) => { // mũ bảo hiểm / bảo hộ / kepi: chỏm + vành
+    const arc = [];
+    for (let i = 0; i <= 40; i++) arc.push(face(76 * Math.cos(i * Math.PI / 40), -18 - 94 * Math.sin(i * Math.PI / 40)));
+    poly(arc, fill, 6);
+    pill(face(6, -16), vanh || 158, 16, 8, fill, 5);
+  };
+  const muLuoi = (fill, nguoc) => {
+    const arc = [];
+    for (let i = 0; i <= 40; i++) arc.push(face(70 * Math.cos(i * Math.PI / 40), -24 - 80 * Math.sin(i * Math.PI / 40)));
+    poly(arc, fill, 6);
+    pill(face(nguoc ? -72 : 78, -22), 62, 14, 7, fill, 5);
+  };
+  // đồ cầm tay tại tay phải (hands[1]), tọa độ lệch theo đơn vị gốc
+  const tay = hands && hands[1] ? hands[1] : trunk(59, -6);
+  const T = (dx, dy) => [tay[0] + dx * u, tay[1] + dy * u];
+  const keo = () => {
+    netU([T(-6, -34), T(22, 22)], 6, '#8a97a8'); netU([T(24, -30), T(-14, 24)], 6, '#8a97a8');
+    oval(T(-18, 30), 10, 13, 'rgba(255,255,255,.0)', 5); oval(T(26, 28), 10, 13, 'rgba(255,255,255,.0)', 5);
+  };
+
+  if (pk === 'tongtai') {
+    cungToc(MUC); kinh(); caVat('#d63a5c');
+  } else if (pk === 'nutongtai') {
+    oval(face(0, -88), 30, 26, '#2a1c14', 6); // búi cao
+    cungToc('#2a1c14'); kinh(); caVat('#d63a5c', true);
+    for (const ben of [-1, 1]) pill(face(ben * 72, 24), 14, 26, 7, '#ffcf43', 4);
   } else if (pk === 'thuky') {
-    cungToc('#5a3a2a');
+    tocNu('#5a3a2a');
     for (const ben of [-1, 1]) oval(face(52 + ben * 20, -62), 24, 15, '#2456a6', 5);
     oval(face(52, -62), 11, 11, '#ffcf43', 4);
+    theNhanVien();
   } else if (pk === 'honthe') {
-    cungToc('#3a2a20');
+    tocNu('#3a2a20');
     for (const ben of [-1, 1]) pill(face(ben * 72, 22), 16, 30, 8, '#ffcf43', 4); // hoa tai
     netU([trunk(-30, -66), trunk(-16, -48), trunk(0, -42), trunk(16, -48), trunk(30, -66)], 5, '#e0a81e'); // vòng cổ
     oval(trunk(0, -36), 10, 12, '#d63a5c', 4);
@@ -242,9 +316,9 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk) {
     cungToc('#9aa3ad');
     for (const ben of [-1, 1]) oval(face(ben * 30 + 6, 4), 27, 25, 'rgba(212,247,255,.45)', 5);
     netU([face(-2, 0), face(14, 0)], 5);
-    for (let i = -2; i <= 2; i++) oval(trunk(i * 15, -52 + Math.abs(i) * -4 + 12), 6, 6, '#fff3d6', 3); // chuỗi ngọc
+    for (let i = -2; i <= 2; i++) oval(trunk(i * 15, -40 - Math.abs(i) * 4), 6, 6, '#fff3d6', 3); // chuỗi ngọc
   } else if (pk === 'traxanh') {
-    cungToc('#6a3a24');
+    tocNu('#6a3a24');
     for (const ben of [-1, 1]) oval(face(ben * 38, -72), 40, 24, '#ff7fa5', 6); // nơ hồng to
     oval(face(0, -72), 15, 15, '#d63a5c', 5);
   } else if (pk === 'vesi') {
@@ -257,21 +331,141 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk) {
     netU([face(-92, -56), face(92, -56)], 7, '#e0a81e'); // trâm ngang
     oval(face(0, -74), 13, 13, '#ffcf43', 4);
   } else if (pk === 'bacsi') {
-    cungToc('#2a2a33');
+    toc();
     oval(face(6, -52), 17, 17, '#d4f7ff', 5); // gương soi trán
     netU([trunk(-28, -64), trunk(0, -34), trunk(28, -64)], 6, '#1f9d7a'); // ống nghe
     oval(trunk(30, -26), 11, 11, '#c0c8d4', 4);
   } else if (pk === 'satthu') {
     cungToc(MUC);
     pill(face(6, 42), 128, 52, 24, '#33404f', 6); // khăn che nửa mặt
+  } else if (pk === 'ketoan') {
+    tocNu('#3a2a20'); kinh();
+    pill(T(6, 6), 62, 76, 8, '#33404f', 6); // máy tính
+    pill(T(6, -16), 46, 24, 4, '#bfe8d8', 4);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) oval(T(-12 + c * 18, 6 + r * 16), 5, 5, '#e8edf2');
+  } else if (pk === 'nhansu') {
+    toc(); theNhanVien();
+    pill(T(8, 4), 64, 82, 6, '#2456a6', 6); // hồ sơ
+    pill(T(8, 8), 48, 62, 4, '#ffffff', 4);
+    netU([T(-8, -8), T(24, -8)], 5, '#8a97a8'); netU([T(-8, 8), T(24, 8)], 5, '#8a97a8');
+  } else if (pk === 'banbanh') {
+    tocNu('#6a3a24'); tapDe('#ff7fa5');
+    pill(T(0, 18), 104, 14, 7, '#c0c8d4', 5); // khay
+    for (const dx of [-34, 0, 34]) { oval(T(dx, 2), 20, 15, '#f0b35e', 5); oval(T(dx, -6), 7, 6, '#d63a5c', 3); }
+  } else if (pk === 'shipper') {
+    muDome('#1f9d7a');
+    netU([face(-70, -10), face(-64, 34), face(-30, 58)], 5); // quai mũ
+    aoPhanQuang('#1f9d7a');
+    pill(T(10, 10), 84, 72, 6, '#c98a5a', 6); // hộp hàng
+    netU([T(10, -26), T(10, 46)], 6, '#8a5a3a'); netU([T(-32, 10), T(52, 10)], 6, '#8a5a3a');
+  } else if (pk === 'giaovien') {
+    toc(); kinh();
+    pill(T(6, 6), 66, 84, 6, '#b03a2e', 6); // sách
+    pill(T(12, 6), 50, 70, 4, '#ffffff', 4);
+    netU([T(-2, -14), T(26, -14)], 5, '#8a97a8'); netU([T(-2, 2), T(26, 2)], 5, '#8a97a8');
+  } else if (pk === 'hocsinh') {
+    if (nv.nu) { tocNu('#2a1c14');
+      for (const ben of [-1, 1]) oval(face(ben * 62, -58), 15, 15, '#d63a5c', 4);
+    } else tocNam();
+    poly([trunk(-30, -64), trunk(30, -64), trunk(0, -16)], '#d63a5c', 5); // khăn quàng đỏ
+    pill(T(8, 16), 70, 62, 12, '#2456a6', 6); // cặp sách
+    pill(T(8, 2), 44, 26, 8, '#ffcf43', 4);
+  } else if (pk === 'daubep') {
+    pill(face(0, -78), 104, 62, 16, '#ffffff', 6); // mũ đầu bếp
+    oval(face(0, -112), 46, 26, '#ffffff', 6);
+    tapDe('#ffffff');
+    netU([T(0, 30), T(14, -30)], 7, '#8a97a8'); oval(T(18, -42), 14, 18, '#c0c8d4', 5); // vá
+  } else if (pk === 'canhsat') {
+    muDome('#2456a6', 150);
+    pill(face(44, -14), 72, 14, 7, MUC, 5); // lưỡi trai kepi
+    oval(face(0, -58), 13, 13, '#ffcf43', 4); // huy hiệu mũ
+    oval(trunk(-30, -44), 12, 12, '#ffcf43', 4); // sao ngực
+    netU([T(0, 34), T(26, -34)], 11, '#33404f'); // dùi cui
+  } else if (pk === 'cuuhoa') {
+    muDome('#d63a5c', 176); // mũ đỏ vành rộng
+    aoPhanQuang('#e08a1e');
+    pill(T(8, 12), 44, 84, 14, '#d63a5c', 6); // bình cứu hỏa
+    netU([T(8, -30), T(30, -48)], 7, '#33404f');
+    pill(T(8, 6), 44, 20, 4, '#ffffff', 3);
+  } else if (pk === 'congnhan') {
+    muDome('#ffcf43', 160); // mũ bảo hộ vàng
+    aoPhanQuang('#e08a1e');
+    netU([T(0, 36), T(10, -18)], 9, '#8a5a3a'); // búa
+    pill(T(16, -28), 52, 24, 6, '#8a97a8', 5);
+  } else if (pk === 'nongdan') {
+    poly([face(-104, -30), face(104, -30), face(0, -124)], '#e8c87a', 6); // nón lá
+    netU([face(-58, -66), face(58, -66)], 4, '#c9a24a'); netU([face(0, -124), face(-52, -32)], 4, '#c9a24a'); netU([face(0, -124), face(52, -32)], 4, '#c9a24a');
+    pill(T(6, 24), 76, 52, 10, '#c98a5a', 6); // giỏ
+    for (const dx of [-22, 0, 22]) netU([T(dx, 2), T(dx - 6, -34)], 6, '#e0a81e'); // lúa
+  } else if (pk === 'streamer') {
+    if (nv.nu) cungToc('#4a3226'); else tocNam();
+    const arc = [];
+    for (let i = 0; i <= 40; i++) arc.push(face(80 * Math.cos(i * Math.PI / 40), -6 - 80 * Math.sin(i * Math.PI / 40)));
+    netU(arc, 10, '#7a4fa3'); // vòng tai nghe
+    for (const ben of [-1, 1]) pill(face(ben * 78, 10), 30, 52, 12, '#7a4fa3', 5);
+    netU([face(78, 34), face(56, 66)], 6, '#33404f'); oval(face(50, 70), 10, 10, '#33404f', 4); // mic gắn
+    pill(T(4, 16), 26, 62, 12, '#33404f', 5); oval(T(4, -24), 20, 20, '#8a97a8', 5); // micro cầm tay
+  } else if (pk === 'luatsu') {
+    toc(); caVat('#2456a6');
+    pill(T(8, 22), 92, 66, 8, '#6a4530', 6); // cặp táp
+    netU([T(-14, -10), T(-14, -26), T(30, -26), T(30, -10)], 7, '#6a4530');
+    pill(T(8, 22), 24, 16, 4, '#ffcf43', 4);
+  } else if (pk === 'nganhang') {
+    tocNu('#2a1c14');
+    poly([trunk(-26, -64), trunk(26, -64), trunk(0, -30)], '#1f9d7a', 5); // khăn quàng cổ
+    theNhanVien();
+    pill(T(8, 2), 76, 48, 8, '#ffcf43', 6); // thẻ vàng
+    netU([T(-24, -8), T(40, -8)], 7, '#8a5a3a');
+  } else if (pk === 'taxi') {
+    muLuoi('#ffcf43');
+    pill(face(6, -52), 52, 24, 6, '#ffffff', 4); // biển trên mũ
+    const ring = [];
+    for (let i = 0; i <= 36; i++) ring.push(T(10 + 38 * Math.cos(i * Math.PI / 18), 6 + 38 * Math.sin(i * Math.PI / 18)));
+    netU(ring, 9, '#33404f'); // vô lăng
+    netU([T(-28, 6), T(48, 6)], 7, '#33404f');
+  } else if (pk === 'suaxe') {
+    muLuoi('#33404f', true); // mũ ngược
+    oval(face(-44, 34), 11, 8, 'rgba(25,36,57,.55)'); // vết dầu
+    aoPhanQuang('#5a6a7a');
+    netU([T(0, 36), T(16, -22)], 10, '#8a97a8'); // cờ lê
+    oval(T(20, -34), 17, 17, 'rgba(255,255,255,.0)', 9);
+  } else if (pk === 'thomay') {
+    tocNu('#5a3a2a');
+    netU([trunk(-30, -66), trunk(-12, -30), trunk(12, -30), trunk(30, -66)], 9, '#ffcf43'); // thước dây
+    for (let i = -2; i <= 2; i++) netU([trunk(i * 11, -36), trunk(i * 11, -28)], 3, '#8a5a3a');
+    keo();
+  } else if (pk === 'cattoc') {
+    toc();
+    keo();
+    pill(T(-34, 6), 16, 66, 6, '#d63a5c', 5); // lược
+    for (let i = 0; i < 5; i++) netU([T(-42, -18 + i * 13), T(-54, -18 + i * 13)], 5, '#d63a5c');
+  } else if (pk === 'bim') {
+    if (nv.nu) tocNu('#4a3226'); else tocNam();
+    pill(trunk(16, -26), 74, 58, 24, nv.nu ? '#ff7fa5' : '#2a8fc9', 5); // thân em bé bế trước ngực
+    oval(trunk(16, -66), 27, 25, GIAY, 5); // đầu em bé
+    oval(trunk(8, -68), 3.5, 5, MUC); oval(trunk(24, -68), 3.5, 5, MUC);
+    netU([trunk(10, -54), trunk(22, -54)], 4);
+    oval(trunk(16, -92), 8, 8, '#ffcf43', 3); // chỏm tóc bé
+  } else if (pk === 'bataphoa') {
+    oval(face(0, -84), 32, 28, '#9aa3ad', 6);
+    cungToc('#9aa3ad'); kinh(); tapDe('#1f9d7a');
+    pill(T(6, 26), 84, 56, 10, '#c98a5a', 6); // giỏ hàng
+    netU([T(-28, 2), T(6, -30), T(40, 2)], 7, '#8a5a3a');
+    oval(T(-16, 6), 14, 14, '#d63a5c', 4); oval(T(18, 4), 14, 14, '#3a9d63', 4);
+  } else if (pk === 'laocong') {
+    cungToc('#2a8fc9');
+    for (const ben of [-1, 1]) pill(face(ben * 70, 22), 16, 76, 8, '#2a8fc9', 5); // khăn trùm
+    aoPhanQuang('#3a9d63');
+    netU([T(-6, 44), T(30, -64)], 9, '#8a5a3a'); // cán chổi
+    for (let i = -2; i <= 2; i++) netU([T(30 + i * 4, -64), T(30 + i * 13, -104)], 7, '#e0a81e');
   } else if (nv.nu) {
-    cungToc('#4a3226');
+    tocNu();
     pill(face(56, -56), 30, 16, 8, mau, 4); // kẹp tóc
   } else {
-    const tuft = [[-23, -62], [-35, -87], [-3, -75], [18, -94], [21, -62]].map(d => face(d[0], d[1]));
-    poly(tuft, MUC, 5); // chỏm tóc
+    tocNam();
   }
 }
+
 
 // draw_actor() gốc: x/ground tâm đứng, lean radian, dip dịch hông, hands/feet
 // điểm màn hình trái-phải, gaze hướng mắt, blink, mouth smile/oh/neutral.
@@ -314,7 +508,7 @@ function veActor(nv, px, ground, u, o) {
   elbows.forEach((mid, i) => netU([shoulder, mid, hands[i]], 10));
   const face = (dx, dy) => [head[0] + u * dx, head[1] + u * dy];
   oval(head, 73, 70, GIAY, 8);
-  veGear(nv, face, pill, oval, netU, u, shoulder, trunk);
+  veGear(nv, face, pill, oval, netU, u, shoulder, trunk, hands);
   const [gx, gy] = o.gaze || [0, 0];
   for (const sign of [-1, 1]) {
     const ex = sign * 25 + 6 + gx * 7, ey = 5 + gy * 7;
@@ -519,4 +713,56 @@ window.ve = t => {
   else vePhuDe(hien, nguoiNoi);
   veTieuDe(t);
   return cv.toDataURL('image/jpeg', 0.88);
+};
+
+// ---------- dàn vai người que (nguồn duy nhất cho thẻ kho) ----------
+// [mã, tên thẻ, mô tả gọi vai trong kịch bản, nữ, màu giày]
+const DAN_QUE = [
+  ['que_tong_tai', 'Tổng tài người que', 'tổng tài', 0, '#2456a6'],
+  ['que_nu_tong_tai', 'Nữ tổng tài người que', 'nữ tổng tài', 1, '#d63a5c'],
+  ['que_thu_ky', 'Thư ký người que', 'thư ký', 1, '#2456a6'],
+  ['que_hon_the', 'Hôn thê người que', 'hôn thê', 1, '#e08a1e'],
+  ['que_tra_xanh', 'Trà xanh người que', 'trà xanh', 1, '#ff7fa5'],
+  ['que_me_chong', 'Mẹ chồng người que', 'mẹ chồng', 1, '#7a4fa3'],
+  ['que_ve_si', 'Vệ sĩ người que', 'vệ sĩ', 0, '#192439'],
+  ['que_ke_toan', 'Chị kế toán người que', 'chị kế toán', 1, '#2a8fc9'],
+  ['que_nhan_su', 'Chị nhân sự người que', 'chị nhân sự', 1, '#1f9d7a'],
+  ['que_ban_banh', 'Cô bán bánh người que', 'cô bán bánh', 1, '#d63a5c'],
+  ['que_shipper', 'Anh shipper người que', 'anh shipper', 0, '#1f9d7a'],
+  ['que_bac_si', 'Bác sĩ người que', 'bác sĩ', 0, '#2a8fc9'],
+  ['que_co_giao', 'Cô giáo người que', 'cô giáo', 1, '#e08a1e'],
+  ['que_thay_giao', 'Thầy giáo người que', 'thầy giáo', 0, '#2456a6'],
+  ['que_hoc_sinh_nu', 'Học sinh nữ người que', 'học sinh nữ', 1, '#d63a5c'],
+  ['que_hoc_sinh_nam', 'Học sinh nam người que', 'học sinh nam', 0, '#2456a6'],
+  ['que_dau_bep', 'Đầu bếp người que', 'đầu bếp', 0, '#e8edf2'],
+  ['que_canh_sat', 'Cảnh sát người que', 'cảnh sát', 0, '#2456a6'],
+  ['que_cuu_hoa', 'Lính cứu hỏa người que', 'lính cứu hỏa', 0, '#d63a5c'],
+  ['que_cong_nhan', 'Công nhân người que', 'công nhân', 0, '#e08a1e'],
+  ['que_nong_dan', 'Nông dân người que', 'nông dân', 0, '#1f9d7a'],
+  ['que_streamer', 'Streamer người que', 'streamer', 1, '#7a4fa3'],
+  ['que_luat_su', 'Luật sư người que', 'luật sư', 0, '#6a4530'],
+  ['que_ngan_hang', 'Nhân viên ngân hàng người que', 'chị nhân viên ngân hàng', 1, '#1f9d7a'],
+  ['que_taxi', 'Tài xế taxi người que', 'tài xế taxi', 0, '#e0a81e'],
+  ['que_sua_xe', 'Thợ sửa xe người que', 'thợ sửa xe', 0, '#5a6a7a'],
+  ['que_tho_may', 'Cô thợ may người que', 'cô thợ may', 1, '#ff7fa5'],
+  ['que_cat_toc', 'Thợ cắt tóc người que', 'thợ cắt tóc', 0, '#d63a5c'],
+  ['que_me_bim', 'Mẹ bỉm người que', 'mẹ bỉm', 1, '#ff7fa5'],
+  ['que_bo_bim', 'Bố bỉm người que', 'bố bỉm', 0, '#2a8fc9'],
+  ['que_ba_tap_hoa', 'Bà bán tạp hóa người que', 'bà bán tạp hóa', 1, '#1f9d7a'],
+  ['que_lao_cong', 'Cô lao công người que', 'cô lao công', 1, '#3a9d63'],
+  ['que_co_trang', 'Cổ trang người que', 'hoàng đế cổ trang', 0, '#b03a2e'],
+  ['que_sat_thu', 'Sát thủ người que', 'sát thủ', 0, '#33404f'],
+];
+window.danQue = () => DAN_QUE.map(([ma, ten, mo, nu, giay]) => ({ ma, ten, mo, nu: !!nu, giay, pk: phuKien(khongDau(mo)) }));
+// vẽ một thẻ kho người que: nền phẳng + vòng tròn + nhân vật đứng giữa
+window.veTheQue = (mo, nu, giay) => {
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.fillStyle = '#fdf3e3'; x.fillRect(0, 0, W, H);
+  tronVe(W / 2, H * 0.47, W * 0.40, '#fbe3c2');
+  const chan = H * 0.92;
+  x.fillStyle = '#f0d3a8'; x.fillRect(0, chan, W, H - chan);
+  x.fillStyle = MUC; x.fillRect(0, chan, W, 4 * U);
+  const nv = { pk: phuKien(khongDau(mo)), nu: !!nu, giay: giay || MAU_GIAY[0] };
+  veActor(nv, W / 2, chan, (H * 0.80) / 372, { t: 0.4, mouth: 'smile', gaze: [0.4, 0] });
+  return cv.toDataURL('image/jpeg', 0.9);
 };

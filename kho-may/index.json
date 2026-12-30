@@ -6211,166 +6211,328 @@
    "goi": "HÌNH: yeu cau tung truong"
   },
   {
-   "ma": "que_nam",
-   "ten": "Chàng trai người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_tong_tai",
+   "ten": "Tổng tài người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_nam.jpg",
-   "goi": "VAI: <tên> = chàng trai người que"
+   "may": "Người que",
+   "file": "que_tong_tai.jpg",
+   "goi": "VAI: <tên> = tổng tài"
   },
   {
-   "ma": "que_me",
-   "ten": "Mẹ người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_nu_tong_tai",
+   "ten": "Nữ tổng tài người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_me.jpg",
-   "goi": "VAI: <tên> = mẹ người que"
+   "may": "Người que",
+   "file": "que_nu_tong_tai.jpg",
+   "goi": "VAI: <tên> = nữ tổng tài"
   },
   {
-   "ma": "que_bo",
-   "ten": "Bố người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_thu_ky",
+   "ten": "Thư ký người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_bo.jpg",
-   "goi": "VAI: <tên> = bố người que"
+   "may": "Người que",
+   "file": "que_thu_ky.jpg",
+   "goi": "VAI: <tên> = thư ký"
   },
   {
-   "ma": "que_ba",
-   "ten": "Bà người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_hon_the",
+   "ten": "Hôn thê người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_ba.jpg",
-   "goi": "VAI: <tên> = bà người que"
+   "may": "Người que",
+   "file": "que_hon_the.jpg",
+   "goi": "VAI: <tên> = hôn thê"
   },
   {
-   "ma": "que_ong",
-   "ten": "Ông người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_tra_xanh",
+   "ten": "Trà xanh người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_ong.jpg",
-   "goi": "VAI: <tên> = ông người que"
+   "may": "Người que",
+   "file": "que_tra_xanh.jpg",
+   "goi": "VAI: <tên> = trà xanh"
   },
   {
-   "ma": "que_co",
-   "ten": "Cô hàng xóm người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_me_chong",
+   "ten": "Mẹ chồng người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_co.jpg",
-   "goi": "VAI: <tên> = cô hàng xóm người que"
+   "may": "Người que",
+   "file": "que_me_chong.jpg",
+   "goi": "VAI: <tên> = mẹ chồng"
   },
   {
-   "ma": "que_em_gai",
-   "ten": "Em gái người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_ve_si",
+   "ten": "Vệ sĩ người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_em_gai.jpg",
-   "goi": "VAI: <tên> = em gái người que"
+   "may": "Người que",
+   "file": "que_ve_si.jpg",
+   "goi": "VAI: <tên> = vệ sĩ"
   },
   {
-   "ma": "que_ban_nam",
-   "ten": "Bạn nam người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_ke_toan",
+   "ten": "Chị kế toán người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_ban_nam.jpg",
-   "goi": "VAI: <tên> = bạn nam người que"
+   "may": "Người que",
+   "file": "que_ke_toan.jpg",
+   "goi": "VAI: <tên> = chị kế toán"
   },
   {
-   "ma": "que_ban_nu",
-   "ten": "Bạn nữ người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_nhan_su",
+   "ten": "Chị nhân sự người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_ban_nu.jpg",
-   "goi": "VAI: <tên> = bạn nữ người que"
+   "may": "Người que",
+   "file": "que_nhan_su.jpg",
+   "goi": "VAI: <tên> = chị nhân sự"
   },
   {
-   "ma": "que_tu_van",
-   "ten": "Anh nhân viên người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_ban_banh",
+   "ten": "Cô bán bánh người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_tu_van.jpg",
-   "goi": "VAI: <tên> = anh nhân viên người que"
+   "may": "Người que",
+   "file": "que_ban_banh.jpg",
+   "goi": "VAI: <tên> = cô bán bánh"
   },
   {
-   "ma": "que_tu_van_nu",
-   "ten": "Chị nhân viên người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_shipper",
+   "ten": "Anh shipper người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_tu_van_nu.jpg",
-   "goi": "VAI: <tên> = chị nhân viên người que"
+   "may": "Người que",
+   "file": "que_shipper.jpg",
+   "goi": "VAI: <tên> = anh shipper"
   },
   {
-   "ma": "que_thay",
-   "ten": "Thầy giáo người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_bac_si",
+   "ten": "Bác sĩ người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_thay.jpg",
-   "goi": "VAI: <tên> = thầy giáo người que"
+   "may": "Người que",
+   "file": "que_bac_si.jpg",
+   "goi": "VAI: <tên> = bác sĩ"
   },
   {
    "ma": "que_co_giao",
    "ten": "Cô giáo người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
+   "may": "Người que",
    "file": "que_co_giao.jpg",
-   "goi": "VAI: <tên> = cô giáo người que"
+   "goi": "VAI: <tên> = cô giáo"
   },
   {
-   "ma": "que_chu",
-   "ten": "Ông chủ người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "ma": "que_thay_giao",
+   "ten": "Thầy giáo người que",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
-   "file": "que_chu.jpg",
-   "goi": "VAI: <tên> = ông chủ người que"
+   "may": "Người que",
+   "file": "que_thay_giao.jpg",
+   "goi": "VAI: <tên> = thầy giáo"
+  },
+  {
+   "ma": "que_hoc_sinh_nu",
+   "ten": "Học sinh nữ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoc_sinh_nu.jpg",
+   "goi": "VAI: <tên> = học sinh nữ"
+  },
+  {
+   "ma": "que_hoc_sinh_nam",
+   "ten": "Học sinh nam người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoc_sinh_nam.jpg",
+   "goi": "VAI: <tên> = học sinh nam"
+  },
+  {
+   "ma": "que_dau_bep",
+   "ten": "Đầu bếp người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_dau_bep.jpg",
+   "goi": "VAI: <tên> = đầu bếp"
+  },
+  {
+   "ma": "que_canh_sat",
+   "ten": "Cảnh sát người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_canh_sat.jpg",
+   "goi": "VAI: <tên> = cảnh sát"
+  },
+  {
+   "ma": "que_cuu_hoa",
+   "ten": "Lính cứu hỏa người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_cuu_hoa.jpg",
+   "goi": "VAI: <tên> = lính cứu hỏa"
+  },
+  {
+   "ma": "que_cong_nhan",
+   "ten": "Công nhân người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_cong_nhan.jpg",
+   "goi": "VAI: <tên> = công nhân"
+  },
+  {
+   "ma": "que_nong_dan",
+   "ten": "Nông dân người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_nong_dan.jpg",
+   "goi": "VAI: <tên> = nông dân"
+  },
+  {
+   "ma": "que_streamer",
+   "ten": "Streamer người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_streamer.jpg",
+   "goi": "VAI: <tên> = streamer"
+  },
+  {
+   "ma": "que_luat_su",
+   "ten": "Luật sư người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_luat_su.jpg",
+   "goi": "VAI: <tên> = luật sư"
+  },
+  {
+   "ma": "que_ngan_hang",
+   "ten": "Nhân viên ngân hàng người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_ngan_hang.jpg",
+   "goi": "VAI: <tên> = chị nhân viên ngân hàng"
+  },
+  {
+   "ma": "que_taxi",
+   "ten": "Tài xế taxi người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_taxi.jpg",
+   "goi": "VAI: <tên> = tài xế taxi"
+  },
+  {
+   "ma": "que_sua_xe",
+   "ten": "Thợ sửa xe người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_sua_xe.jpg",
+   "goi": "VAI: <tên> = thợ sửa xe"
+  },
+  {
+   "ma": "que_tho_may",
+   "ten": "Cô thợ may người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_tho_may.jpg",
+   "goi": "VAI: <tên> = cô thợ may"
+  },
+  {
+   "ma": "que_cat_toc",
+   "ten": "Thợ cắt tóc người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_cat_toc.jpg",
+   "goi": "VAI: <tên> = thợ cắt tóc"
+  },
+  {
+   "ma": "que_me_bim",
+   "ten": "Mẹ bỉm người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_me_bim.jpg",
+   "goi": "VAI: <tên> = mẹ bỉm"
+  },
+  {
+   "ma": "que_bo_bim",
+   "ten": "Bố bỉm người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_bo_bim.jpg",
+   "goi": "VAI: <tên> = bố bỉm"
+  },
+  {
+   "ma": "que_ba_tap_hoa",
+   "ten": "Bà bán tạp hóa người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_ba_tap_hoa.jpg",
+   "goi": "VAI: <tên> = bà bán tạp hóa"
+  },
+  {
+   "ma": "que_lao_cong",
+   "ten": "Cô lao công người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_lao_cong.jpg",
+   "goi": "VAI: <tên> = cô lao công"
+  },
+  {
+   "ma": "que_co_trang",
+   "ten": "Cổ trang người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_co_trang.jpg",
+   "goi": "VAI: <tên> = hoàng đế cổ trang"
+  },
+  {
+   "ma": "que_sat_thu",
+   "ten": "Sát thủ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_sat_thu.jpg",
+   "goi": "VAI: <tên> = sát thủ"
   },
   {
    "ma": "que_cho_vang",
    "ten": "Chó vàng người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
+   "may": "Người que",
    "file": "que_cho_vang.jpg",
    "goi": "VAI: <tên> = chó vàng người que"
   },
   {
    "ma": "que_cho_muc",
    "ten": "Chó đen người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
+   "nhom": "NGƯỜI QUE",
    "e": "",
-   "may": "Kể chuyện",
+   "may": "Người que",
    "file": "que_cho_muc.jpg",
    "goi": "VAI: <tên> = chó đen người que"
-  },
-  {
-   "ma": "que_nhan_vien",
-   "ten": "Nhân viên người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "que_nhan_vien.jpg",
-   "goi": "VAI: <tên> = nhân viên người que"
-  },
-  {
-   "ma": "que_giang_ho",
-   "ten": "Giang hồ người que",
-   "nhom": "NGƯỜI QUE KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "que_giang_ho.jpg",
-   "goi": "VAI: <tên> = giang hồ người que"
   },
   {
    "ma": "canh_anime_ao_sen",
