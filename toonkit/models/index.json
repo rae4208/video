@@ -1,0 +1,349 @@
+[
+ {
+  "id": "armchair",
+  "kind": "props",
+  "size": [
+   1.33,
+   1.04,
+   1.12
+  ],
+  "parts": [],
+  "low": 0.08
+ },
+ {
+  "id": "bedroom",
+  "kind": "environments",
+  "size": [
+   6.54,
+   5.53,
+   3.13
+  ],
+  "parts": [
+   "anchor_bed_lie",
+   "anchor_bed_sit",
+   "anchor_floor",
+   "anchor_orb",
+   "bedroom",
+   "blanket",
+   "clock",
+   "curtain"
+  ],
+  "low": -0.01
+ },
+ {
+  "id": "boss",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.79,
+   1.73
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "briefcase",
+  "kind": "props",
+  "size": [
+   0.37,
+   0.1,
+   0.29
+  ],
+  "parts": [],
+  "low": -0.28
+ },
+ {
+  "id": "cafe",
+  "kind": "environments",
+  "size": [
+   18.0,
+   13.01,
+   4.27
+  ],
+  "parts": [
+   "anchor_left",
+   "anchor_orb_left",
+   "anchor_right",
+   "cafe",
+   "cup_l",
+   "cup_r"
+  ],
+  "low": -0.04
+ },
+ {
+  "id": "cake",
+  "kind": "props",
+  "size": [
+   0.59,
+   0.59,
+   0.44
+  ],
+  "parts": [],
+  "low": 0.0
+ },
+ {
+  "id": "cup",
+  "kind": "props",
+  "size": [
+   0.16,
+   0.15,
+   0.09
+  ],
+  "parts": [
+   "mug",
+   "saucer"
+  ],
+  "low": 0.0
+ },
+ {
+  "id": "doug",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.76,
+   1.76
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "friend_beanie",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.77,
+   1.83
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "friend_red",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.77,
+   1.8
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "gift",
+  "kind": "props",
+  "size": [
+   0.25,
+   0.25,
+   0.28
+  ],
+  "parts": [],
+  "low": 0.0
+ },
+ {
+  "id": "girl",
+  "kind": "characters",
+  "size": [
+   0.84,
+   0.79,
+   1.72
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "heart",
+  "kind": "props",
+  "size": [
+   0.3,
+   0.1,
+   0.27
+  ],
+  "parts": [],
+  "low": -0.16
+ },
+ {
+  "id": "hero",
+  "kind": "characters",
+  "size": [
+   0.84,
+   0.76,
+   1.7
+  ],
+  "parts": [],
+  "low": -0.02
+ },
+ {
+  "id": "hoodie_kid",
+  "kind": "characters",
+  "size": [
+   0.84,
+   0.79,
+   1.7
+  ],
+  "low": -0.02,
+  "parts": []
+ },
+ {
+  "id": "kitchen",
+  "kind": "environments",
+  "size": [
+   6.64,
+   4.63,
+   3.12
+  ],
+  "parts": [
+   "anchor_child",
+   "anchor_mom_sit",
+   "anchor_stove",
+   "bowl",
+   "kitchen",
+   "pot"
+  ],
+  "low": -0.01
+ },
+ {
+  "id": "kofi",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.75,
+   1.74
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "laptop",
+  "kind": "props",
+  "size": [
+   0.38,
+   0.34,
+   0.26
+  ],
+  "parts": [],
+  "low": 0.0
+ },
+ {
+  "id": "lin",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.83,
+   1.72
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "living",
+  "kind": "environments",
+  "size": [
+   6.94,
+   5.83,
+   3.12
+  ],
+  "parts": [
+   "anchor_couch",
+   "anchor_couch_orb",
+   "anchor_floor",
+   "living",
+   "remote"
+  ],
+  "low": -0.01
+ },
+ {
+  "id": "maya",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.77,
+   1.72
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "mom",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.78,
+   1.85
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "office",
+  "kind": "environments",
+  "size": [
+   12.66,
+   10.53,
+   4.32
+  ],
+  "parts": [
+   "anchor_boss",
+   "anchor_desk_1",
+   "anchor_desk_2",
+   "anchor_door",
+   "anchor_orb",
+   "office"
+  ],
+  "low": -1.21
+ },
+ {
+  "id": "omar",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.74,
+   1.69
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "phone",
+  "kind": "props",
+  "size": [
+   0.17,
+   0.03,
+   0.33
+  ],
+  "parts": [],
+  "low": -0.17
+ },
+ {
+  "id": "raj",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.79,
+   1.71
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "rosa",
+  "kind": "characters",
+  "size": [
+   0.91,
+   0.82,
+   1.75
+  ],
+  "parts": [],
+  "low": -0.01
+ },
+ {
+  "id": "tess",
+  "kind": "characters",
+  "size": [
+   0.83,
+   0.78,
+   1.71
+  ],
+  "parts": [],
+  "low": -0.01
+ }
+]

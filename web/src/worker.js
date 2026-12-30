@@ -16,7 +16,7 @@ const KC_WF = 'ke-chuyen.yml';        // phim người que
 const PH_WF = 'phim-hay.yml';         // phim hoạt hình 2D, máy dựng ở kho kenhgt247/Phim-hay
 const AM_WF = 'anime.yml';            // phim anime vẽ bằng code, máy dựng ở anime/
 const THREE_WF = 'three.yml';         // phim 3D Three.js, máy dựng ở three/ (cùng định dạng kịch bản, cùng release am-)
-const MAY_WF = { three: THREE_WF, motion: 'motion.yml', que3d: 'que3d.yml', tranh: 'tranh.yml' }; // máy vẽ thêm: chữ động, người que 3D
+const MAY_WF = { three: THREE_WF, motion: 'motion.yml', que3d: 'que3d.yml', tranh: 'tranh.yml', toonkit: 'toonkit.yml' }; // máy vẽ thêm: chữ động, người que 3D
 const KT_WF = 'kich-tinh.yml';        // phim kịch tính (tổng tài, thần y, xuyên không), máy dựng ở tong_tai/
 const enc = new TextEncoder();
 
