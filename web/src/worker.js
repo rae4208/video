@@ -165,6 +165,23 @@ const TAC_VU = {
   'lenh': { maxTokens: 12000 },
   'bai-dang': { maxTokens: 2500 },
 };
+
+// Danh sách kho hình gửi Claude: nhãn + từ khoá, bỏ hình trường học trừ khi chủ đề đúng,
+// và dặn rõ không khớp vật thể thì để trống thay vì chèn bừa.
+function khoHinhPrompt(kho, chuDe) {
+  const kd = t => String(t || '').toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[̀-ͯ]/g, '');
+  const truongOk = /truong hoc|hoc sinh|sinh vien|hoc tieng|lop hoc/.test(kd(chuDe));
+  const ban = /hoc_sinh|sinh_vien|truong|lop_hoc|chung_chi|ho_so_xa_nha|phong_o_chung|nuoc_xa|xa_nha|tien_hoc|tien_thuong|vao_hoc|len_may_bay|hoc_tieng|giao_vien|bang_diem|bang_tot_nghiep|the_cu_tru|ho_chieu|giay_to|tu_van|le_phi|don_dang_ky|thu_moi|thu_tuc/;
+  const list = kho.names.filter(n => !ban.test(n)).map(n => {
+    const m = kho.meta[n] || {};
+    const kw = (m.tu_khoa || []).join(', ');
+    return `${n}: ${m.ten || n.replace(/_/g, ' ')}${kw ? ' [' + kw + ']' : ''}`;
+  }).join('\n');
+  return `\n\nKHO HÌNH (mỗi Ô nội dung ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; Ô cuối @logo; không lặp hình):
+LUẬT CHỌN HÌNH (bắt buộc): hình phải đúng vật thể/hành động CHÍNH của Ô — Ô nói điện thoại/màn hình/máy gập thì hình phải có điện thoại/màn hình, nói tiền/giá thì hình phải có tiền, nói cưới thì hình cưới. Chỉ được chọn tên có trong danh sách dưới. KHÔNG có hình đúng vật thể thì KHÔNG ghi @tên_hình nào cho Ô đó, để trống còn hơn chèn hình sai. Không chọn hình học sinh/trường học cho chủ đề khác, không chọn hình SIM cho Ô nói điện thoại, không chọn hình cân/so sánh chỉ vì Ô có chữ "hai".
+` + list;
+}
+
 async function claudeTask(env, d) {
   const task = String(d.task || 'viet-kich-ban');
   const loai = DINH_DANG[d.loai] ? d.loai : 'anime';
@@ -183,16 +200,13 @@ async function claudeTask(env, d) {
   if (task === 'viet-kich-ban' && d.system && d.user) { // trang Vẽ tay gửi sẵn system/user riêng
     system = String(d.system).slice(0, 20000); user = String(d.user).slice(0, 20000);
     const kho = await khoData(env);
-    const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
-    system += `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
-      '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
+    system += khoHinhPrompt(kho, user) + '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
   } else if (task === 'viet-kich-ban') {
     user = (lenh || `Viết kịch bản phim ${loai}${d.doDai ? ', độ dài khoảng ' + String(d.doDai).slice(0, 30) : ''}.`)
       + (chuDe ? `\n\nCHỦ ĐỀ: ${chuDe}` : '') + (ghiChu ? `\nGHI CHÚ: ${ghiChu}` : '');
     if (loai === 've-tay') { // giữ luồng cũ: kèm kho hình để chọn @ten_hinh
       const kho = await khoData(env);
-      const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
-      system += `\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list;
+      system += khoHinhPrompt(kho, chuDe + ' ' + user);
     }
   } else if (task === 'hook') {
     if (kichBan.trim().length < 20) { const e = new Error('Chưa có kịch bản để sửa hook.'); e.status = 400; throw e; }
@@ -218,7 +232,7 @@ async function claudeTask(env, d) {
 // ---------- danh sách video: chỉ hiện video làm trong 2 ngày gần đây, video cũ tự ẩn (không xoá). Thêm ?het=1 để xem hết. ----------
 // Dùng published_at (lúc dựng xong). created_at của GitHub là ngày của bản mã nguồn, không phải ngày làm video.
 const GIU_NGAY = 2;
-const sachTieuDe = t => String(t || '').replace(/Du Học Hải Dương|Bùi Văn Bắc/g, 'Rae').replace(/Bắc · Chuyện du học/g, 'Rae · Kể chuyện đời thường').replace(/Chuyện du học/g, 'Kể chuyện đời thường').replace(/du học/gi, 'đời thường');
+const sachTieuDe = t => String(t || '').trim();
 async function dsPhim(env, url, dau, mon) {
   const het = url.searchParams.get('het') === '1', han = Date.now() - GIU_NGAY * 864e5, items = []; let an = 0;
   for (let trang = 1; trang <= (het ? 5 : 1); trang++) {
@@ -276,15 +290,15 @@ let KHO_MEMO = null;
 async function khoData(env) {
   if (KHO_MEMO && Date.now() - KHO_MEMO.t < 300000) return KHO_MEMO.d;
   const [list, kw] = await Promise.all([ghJson(env, '/contents/engine/assets/kho'), rawFile(env, 'engine/assets/kho/_tu_khoa.json')]);
-  const names = (list || []).map(f => f.name).filter(n => n.endsWith('.png')).map(n => n.slice(0, -4)).filter(n => !/visa|topik|du_hoc/i.test(n));
-  const dirs = (await ghJson(env, '/contents/engine/assets/truong') || []).filter(f => f.type === 'dir').map(f => f.name);
-  const truong = {};
+  const names = (list || []).map(f => f.name).filter(n => n.endsWith('.png')).map(n => n.slice(0, -4));
+  const dirs = (await ghJson(env, '/contents/engine/assets/anh_rieng') || []).filter(f => f.type === 'dir').map(f => f.name);
+  const rieng = {};
   await Promise.all(dirs.map(async id => {
-    const files = await ghJson(env, `/contents/engine/assets/truong/${id}`) || [];
-    truong[id] = files.map(f => f.name).filter(n => /\.(jpe?g|png|webp)$/i.test(n));
+    const files = await ghJson(env, `/contents/engine/assets/anh_rieng/${id}`) || [];
+    rieng[id] = files.map(f => f.name).filter(n => /\.(jpe?g|png|webp)$/i.test(n));
   }));
-  const meta = kw.ok ? await kw.json() : {}; for (const k of Object.keys(meta)) if (/visa|topik|du_hoc/i.test(k)) delete meta[k];
-  const d = { names, meta, truong };
+  const meta = kw.ok ? await kw.json() : {};
+  const d = { names, meta, rieng };
   KHO_MEMO = { t: Date.now(), d };
   return d;
 }
@@ -692,7 +706,12 @@ async function edgeNgheThu(g) {
   return mp3;
 }
 
-const trang = h => { const goc = h.replace(/\s*(<\/body>\s*)?<\/html>\s*$/, ''); return new Response(goc + CHUNG + SUA_CANH + '</body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }); };
+
+// Tên kênh mặc định Rae; giá trị cũ của máy gốc tự thay khi gửi/lưu.
+const sachKenh = k => { const v = String(k ?? '').trim().slice(0, 60); return !v || /b\u00f9i v\u0103n b\u1eafc|du h\u1ecdc|h\u1ea3i d\u01b0\u01a1ng/i.test(v) ? 'Rae' : v; };
+const DON_KENH = `<script>try{for(const k of Object.keys(localStorage)){const v=localStorage.getItem(k);if(v&&/b\u00f9i v\u0103n b\u1eafc|du h\u1ecdc|h\u1ea3i d\u01b0\u01a1ng/i.test(v))localStorage.setItem(k,v.replace(/b\u00f9i v\u0103n b\u1eafc/gi,'Rae').replace(/chuy\u1ec7n du h\u1ecdc/gi,'Kể chuyện đời thường').replace(/du h\u1ecdc/gi,'đời thường').replace(/h\u1ea3i d\u01b0\u01a1ng/gi,'Rae'));}}catch(e){}</` + `script>`;
+
+const trang = h => { const goc = h.replace(/\s*(<\/body>\s*)?<\/html>\s*$/, ''); return new Response(DON_KENH + goc + CHUNG + SUA_CANH + '</body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }); };
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -926,7 +945,7 @@ export default {
       }
       if (p === '/api/ph/tao' && req.method === 'POST') {
         const d = await req.json();
-        const script = String(d.script || '');
+        const script = String(d.script || '').replace(/\[mang túi\]/g, '[k\u00e9o vali]');
         if (script.trim().length < 10) return err('Kịch bản quá ngắn.');
         if (script.length > 45000) return err('Kịch bản quá dài.');
         const giong = {};
@@ -935,7 +954,7 @@ export default {
         const job = JSON.stringify({
           id, script, voice: d.voice === 'piper' ? 'piper' : 'vieneu', khung: ['doc', 'ngang', 'ca_hai'].includes(d.khung) ? d.khung : 'doc',
           hd: d.hd !== false, music: ['tắt', 'ấm áp', 'căng thẳng', 'bí ẩn', 'buồn'].includes(d.music) ? d.music : 'ấm áp',
-          intro: !!d.intro, subs: d.subs !== false, kenh: String(d.kenh ?? '').slice(0, 60), giong,
+          intro: !!d.intro, subs: d.subs !== false, kenh: sachKenh(d.kenh), giong,
         });
         if (job.length > 60000) return err('Kịch bản quá dài.');
         const r = await gh(env, `/actions/workflows/${PH_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job, ph_ref: env.PH_REF || 'main' } }) });
@@ -1003,7 +1022,7 @@ export default {
         if (script.length > 40000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const may = MAY_WF[d.may] ? d.may : 'codien';
-        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), may, kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen), phu_de: phuDeChon(d.phu_de) });
+        const job = JSON.stringify({ id, script, che: ['ke', 'nhieu_vai', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), may, kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen), phu_de: phuDeChon(d.phu_de) });
         const r = await gh(env, `/actions/workflows/${MAY_WF[may] || AM_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });
@@ -1013,7 +1032,7 @@ export default {
         const d = await req.json(), script = String(d.script || '');
         if (script.trim().length < 20 || script.length > 40000) return err('Kịch bản quá ngắn hoặc quá dài.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke' });
+        const job = JSON.stringify({ script, che: ['ke', 'nhieu_vai', 'cotich'].includes(d.che) ? d.che : 'ke' });
         const r = await gh(env, '/actions/workflows/xem-thu.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh vẽ thử (' + r.status + ').', 502);
         return json({ ok: true, id });
@@ -1072,7 +1091,7 @@ export default {
         const d = await req.json(), script = String(d.script || '');
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 45000) return err('Kịch bản quá dài (tối đa khoảng 20 phút). Hãy chia thành nhiều tập.');
-        const id = (d.che === 'duhoc' ? 'dh' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const id = (d.che === 'nhieu_vai' ? 'nv' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').replace(/[^\w:.-]/g, '').slice(0, 80), kho_nv: khoNvChon(d.kho_nv), nen: nenChon(d.nen), phu_de: phuDeChon(d.phu_de) });
         const r = await gh(env, `/actions/workflows/${KT_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
@@ -1093,8 +1112,8 @@ export default {
         return json({ ok: true });
       }
       // ---------- KỂ CHUYỆN (phim người que) ----------
-      if (p === '/kc/may_dien.js' || p === '/kc/mau.txt' || p === '/kc/mau_yt.txt' || p === '/kc/mau_chuyen.txt' || p === '/kc/mau_phim.txt' || p === '/kc/mau_phim_han.txt' || p === '/kc/cau_lenh_nen.txt' || p === '/kc/tay.ttf' || p === '/kc/chu.ttf' || /^\/kc\/than-(500|700|800)\.otf$/.test(p)) {
-        const [f, ct, age] = { '/kc/may_dien.js': ['ke_chuyen/may_dien.js', 'text/javascript; charset=utf-8', 300], '/kc/mau.txt': ['ke_chuyen/MAU_NHIEU_VAI.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_yt.txt': ['ke_chuyen/LANG_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_chuyen.txt': ['ke_chuyen/PHO_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim_han.txt': ['ke_chuyen/MAU_PHIM_HAN.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim.txt': ['ke_chuyen/MAU_NHIEU_VAI.txt', 'text/plain; charset=utf-8', 300], '/kc/cau_lenh_nen.txt': ['ke_chuyen/CAU_LENH_NEN.txt', 'text/plain; charset=utf-8', 300], '/kc/tay.ttf': ['engine/assets/PatrickHand-Regular.ttf', 'font/ttf', 604800], '/kc/chu.ttf': ['engine/assets/fonts/Montserrat.ttf', 'font/ttf', 604800] }[p] || ['ke_chuyen/chu/' + p.slice(4), 'font/otf', 604800];
+      if (p === '/kc/may_dien.js' || p === '/kc/mau.txt' || p === '/kc/mau_yt.txt' || p === '/kc/mau_chuyen.txt' || p === '/kc/mau_phim.txt' || p === '/kc/mau_phim_lanh.txt' || p === '/kc/cau_lenh_nen.txt' || p === '/kc/tay.ttf' || p === '/kc/chu.ttf' || /^\/kc\/than-(500|700|800)\.otf$/.test(p)) {
+        const [f, ct, age] = { '/kc/may_dien.js': ['ke_chuyen/may_dien.js', 'text/javascript; charset=utf-8', 300], '/kc/mau.txt': ['ke_chuyen/MAU_NHIEU_VAI.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_yt.txt': ['ke_chuyen/LANG_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_chuyen.txt': ['ke_chuyen/PHO_TAP_1.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim_lanh.txt': ['ke_chuyen/MAU_PHIM_LANH.txt', 'text/plain; charset=utf-8', 300], '/kc/mau_phim.txt': ['ke_chuyen/MAU_NHIEU_VAI.txt', 'text/plain; charset=utf-8', 300], '/kc/cau_lenh_nen.txt': ['ke_chuyen/CAU_LENH_NEN.txt', 'text/plain; charset=utf-8', 300], '/kc/tay.ttf': ['engine/assets/PatrickHand-Regular.ttf', 'font/ttf', 604800], '/kc/chu.ttf': ['engine/assets/fonts/Montserrat.ttf', 'font/ttf', 604800] }[p] || ['ke_chuyen/chu/' + p.slice(4), 'font/otf', 604800];
         const r = await rawFile(env, f);
         if (!r.ok) return new Response('Không có', { status: 404 });
         return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=' + age } });
@@ -1136,7 +1155,7 @@ export default {
         if (script.length > 45000) return err('Kịch bản quá dài (tối đa khoảng 20 phút).');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const job = JSON.stringify({ id, script, nhac: String(nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: Math.max(0, Math.min(100, Number(nhac_vol ?? 50) || 0)),
-          kenh: String(kenh ?? '').slice(0, 60), ghichu: String(ghichu ?? '').slice(0, 80), che: ['yt','doi','sankhau','phim'].includes(che) ? che : 'duhoc', khung: ['doc', 'ngang', 'ca_hai'].includes(khung) ? khung : 'ca_hai',
+          kenh: sachKenh(kenh), ghichu: String(ghichu ?? '').slice(0, 80), che: ['yt','doi','sankhau','phim'].includes(che) ? che : 'nhieu_vai', khung: ['doc', 'ngang', 'ca_hai'].includes(khung) ? khung : 'ca_hai',
           bia: bia ? { k: Number(bia.k) || 0, d1: String(bia.d1 ?? '').slice(0, 60), d2: String(bia.d2 ?? '').slice(0, 60) } : undefined });
         const r = await gh(env, `/actions/workflows/${KC_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
@@ -1146,7 +1165,7 @@ export default {
       if (k) return json(await status(env, k[1], 'kc', KC_WF));
       k = p.match(/^\/kc\/v\/([a-z0-9]+)(?:\/(tai|bia|ngang|ngang_tai))?$/);
       if (k) return videoProxy(req, env, k[1], k[2] === 'tai' ? '1' : k[2] || '', 'kc');
-      if (p === '/api/kc/ds') return json(await dsPhim(env, new URL(req.url), 'kc-', i => ({ ngang: !!i.file_ngang, khung: i.khung || (i.file_ngang ? 'ca_hai' : 'doc'), che: i.che || 'duhoc', chuong: i.chuong || [] })));
+      if (p === '/api/kc/ds') return json(await dsPhim(env, new URL(req.url), 'kc-', i => ({ ngang: !!i.file_ngang, khung: i.khung || (i.file_ngang ? 'ca_hai' : 'doc'), che: i.che || 'nhieu_vai', chuong: i.chuong || [] })));
       if (p === '/api/kc/xoa' && req.method === 'POST') {
         const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
         const rel = id && await ghJson(env, `/releases/tags/kc-${id}`);
@@ -1157,23 +1176,18 @@ export default {
         return json({ ok: true });
       }
       if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY, link: !!env.SUPADATA_KEY });
-      let m = p.match(/^\/img\/a\/truong\/([a-z0-9_]+)\/([a-z0-9_]+\.(jpe?g|png|webp))$/i);
+      let m = p.match(/^\/img\/a\/anh_rieng\/([a-z0-9_]+)\/([a-z0-9_]+\.(jpe?g|png|webp))$/i);
       if (m) {
-        const r = await rawFile(env, `engine/assets/truong/${m[1]}/${m[2]}`);
+        const r = await rawFile(env, `engine/assets/anh_rieng/${m[1]}/${m[2]}`);
         if (!r.ok) return new Response('Không có ảnh', { status: 404 });
         return new Response(r.body, { headers: { 'content-type': m[3].toLowerCase() === 'png' ? 'image/png' : 'image/jpeg', 'cache-control': 'private, max-age=604800' } });
       }
-      m = p.match(/^\/api\/truong\/([a-z0-9_]+)$/);
-      if (m && req.method === 'GET') {
-        const r = await rawFile(env, `truong_data/${m[1]}.json`);
-        return json(r.ok ? await r.json() : {});
-      }
-      if (p === '/api/truong-anh' && req.method === 'POST') {
-        const { school, name, b64 } = await req.json();
-        const sid = String(school || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
+      if (p === '/api/anh-rieng' && req.method === 'POST') {
+        const { boAnh, name, b64 } = await req.json();
+        const sid = String(boAnh || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
         const nm = String(name || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
         if (!sid || !nm || !b64) return err('Thiếu mã, tên ảnh hoặc ảnh.');
-        const path = `engine/assets/truong/${sid}/${nm}.jpg`;
+        const path = `engine/assets/anh_rieng/${sid}/${nm}.jpg`;
         const old = await ghJson(env, `/contents/${path}`);
         const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Ảnh ${sid}: ${nm}`, content: b64, sha: old && old.sha }) });
         if (!r.ok) return err('Không lưu được ảnh: ' + r.status, 500);
@@ -1340,8 +1354,7 @@ export default {
         if (!system || !user) return err('Thiếu nội dung.');
         try {
           const kho = await khoData(env);
-          const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
-          const sys = String(system).slice(0, 20000) + `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
+          const sys = String(system).slice(0, 20000) + khoHinhPrompt(kho, String(user)) +
             '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
           return json(await claudeCall(env, { system: sys, user: String(user).slice(0, 20000), maxTokens: 12000, traCuu: true }));
         } catch (e) { return err(e.message || String(e), e.status || 502); }

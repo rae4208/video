@@ -235,24 +235,6 @@
    "goi": "VAI: <tên> = chàng rể ở rể"
   },
   {
-   "ma": "ve_si_truong",
-   "ten": "Vệ sĩ trưởng",
-   "nhom": "TỔNG TÀI · DRAMA",
-   "e": "lanh",
-   "may": "Kịch tính",
-   "file": "ve_si_truong.jpg",
-   "goi": "VAI: <tên> = vệ sĩ trưởng"
-  },
-  {
-   "ma": "thu_ky_truong",
-   "ten": "Thư ký trưởng",
-   "nhom": "TỔNG TÀI · DRAMA",
-   "e": "lanh",
-   "may": "Kịch tính",
-   "file": "thu_ky_truong.jpg",
-   "goi": "VAI: <tên> = thư ký trưởng"
-  },
-  {
    "ma": "nu_tong_tai_quyen",
    "ten": "Nữ tổng tài quyền lực",
    "nhom": "TỔNG TÀI · DRAMA",
@@ -386,15 +368,6 @@
    "may": "Kịch tính",
    "file": "ban_than_tong_tai.jpg",
    "goi": "VAI: <tên> = bạn thân tổng tài"
-  },
-  {
-   "ma": "doi_thu_thuong_truong",
-   "ten": "Đối thủ thương trường",
-   "nhom": "TỔNG TÀI · DRAMA",
-   "e": "lanh",
-   "may": "Kịch tính",
-   "file": "doi_thu_thuong_truong.jpg",
-   "goi": "VAI: <tên> = đối thủ thương trường"
   },
   {
    "ma": "luat_su_gia_toc",
@@ -539,24 +512,6 @@
    "may": "Kịch tính",
    "file": "thay_giao.jpg",
    "goi": "VAI: <tên> = thầy giáo"
-  },
-  {
-   "ma": "hoc_sinh",
-   "ten": "Nữ học sinh",
-   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
-   "e": "cuoi",
-   "may": "Kịch tính",
-   "file": "hoc_sinh.jpg",
-   "goi": "VAI: <tên> = nữ học sinh"
-  },
-  {
-   "ma": "hoc_sinh_nam",
-   "ten": "Nam học sinh",
-   "nhom": "HIỆN ĐẠI · ĐỜI THƯỜNG",
-   "e": "cuoi",
-   "may": "Kịch tính",
-   "file": "hoc_sinh_nam.jpg",
-   "goi": "VAI: <tên> = nam học sinh"
   },
   {
    "ma": "tai_xe_taxi",
@@ -1315,15 +1270,6 @@
    "goi": "VAI: <tên> = bà chủ nhà"
   },
   {
-   "ma": "anime_tu_van",
-   "ten": "Anh nhân viên",
-   "nhom": "ANIME CỔ ĐIỂN",
-   "e": "cuoi",
-   "may": "Anime",
-   "file": "anime_tu_van.jpg",
-   "goi": "VAI: <tên> = anh nhân viên"
-  },
-  {
    "ma": "anime_co_giao",
    "ten": "Cô giáo",
    "nhom": "ANIME CỔ ĐIỂN",
@@ -1909,12 +1855,12 @@
    "goi": "CẢNH: doi che"
   },
   {
-   "ma": "canh_kc_bien_dai",
+   "ma": "canh_kc_bien_lon",
    "ten": "Bien dai",
    "nhom": "CẢNH NỀN · ĐẠO CỤ",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_bien_dai.jpg",
+   "file": "canh_kc_bien_lon.jpg",
    "goi": "CẢNH: bien dai"
   },
   {
@@ -2026,354 +1972,291 @@
    "goi": "CẢNH: cau vuot"
   },
   {
-   "ma": "canh_kc_cong_dai_hoc",
-   "ten": "Cong dai hoc",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_cong_dai_hoc.jpg",
-   "goi": "CẢNH: cong dai hoc"
-  },
-  {
-   "ma": "canh_kc_cong_truong",
-   "ten": "Cong truong",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_cong_truong.jpg",
-   "goi": "CẢNH: cong truong"
-  },
-  {
-   "ma": "canh_kc_dai_bac_101",
+   "ma": "canh_kc_thap_cao",
    "ten": "Bac 101",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_dai_bac_101.jpg",
+   "file": "canh_kc_thap_cao.jpg",
    "goi": "CẢNH: bac 101"
   },
   {
-   "ma": "canh_kc_dai_su_quan",
+   "ma": "canh_kc_phong_phong_van",
    "ten": "Su quan",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_dai_su_quan.jpg",
+   "file": "canh_kc_phong_phong_van.jpg",
    "goi": "CẢNH: su quan"
   },
   {
-   "ma": "canh_kc_den_dai",
+   "ma": "canh_kc_den_lon",
    "ten": "Den",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_den_dai.jpg",
+   "file": "canh_kc_den_lon.jpg",
    "goi": "CẢNH: den"
   },
   {
-   "ma": "canh_kc_ga_dai_bac",
+   "ma": "canh_kc_ga_tau_lon",
    "ten": "Ga thanh pho",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_ga_dai_bac.jpg",
+   "file": "canh_kc_ga_tau_lon.jpg",
    "goi": "CẢNH: ga thanh pho"
   },
   {
-   "ma": "canh_kc_han_benh_vien",
+   "ma": "canh_kc_benh_vien_b",
    "ten": "Benh vien",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_benh_vien.jpg",
+   "file": "canh_kc_benh_vien_b.jpg",
    "goi": "CẢNH: benh vien"
   },
   {
-   "ma": "canh_kc_han_bep_quan",
+   "ma": "canh_kc_bep_quan_b",
    "ten": "Bep quan",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_bep_quan.jpg",
+   "file": "canh_kc_bep_quan_b.jpg",
    "goi": "CẢNH: bep quan"
   },
   {
-   "ma": "canh_kc_han_cho",
+   "ma": "canh_kc_cho_b",
    "ten": "Cho",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_cho.jpg",
+   "file": "canh_kc_cho_b.jpg",
    "goi": "CẢNH: cho"
   },
   {
-   "ma": "canh_kc_han_cong_dai_hoc",
-   "ten": "Cong dai hoc",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_han_cong_dai_hoc.jpg",
-   "goi": "CẢNH: cong dai hoc"
-  },
-  {
-   "ma": "canh_kc_han_cong_truong",
-   "ten": "Cong truong",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_han_cong_truong.jpg",
-   "goi": "CẢNH: cong truong"
-  },
-  {
-   "ma": "canh_kc_han_cua_hang",
+   "ma": "canh_kc_cua_hang_b",
    "ten": "Cua hang",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_cua_hang.jpg",
+   "file": "canh_kc_cua_hang_b.jpg",
    "goi": "CẢNH: cua hang"
   },
   {
-   "ma": "canh_kc_han_cung_dien",
+   "ma": "canh_kc_cung_dien_b",
    "ten": "Cung dien",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_cung_dien.jpg",
+   "file": "canh_kc_cung_dien_b.jpg",
    "goi": "CẢNH: cung dien"
   },
   {
-   "ma": "canh_kc_han_di_tru",
+   "ma": "canh_kc_di_tru_b",
    "ten": "Di tru",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_di_tru.jpg",
+   "file": "canh_kc_di_tru_b.jpg",
    "goi": "CẢNH: di tru"
   },
   {
-   "ma": "canh_kc_han_goshiwon",
+   "ma": "canh_kc_phong_sieu_nho",
    "ten": "Phong nho",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_goshiwon.jpg",
+   "file": "canh_kc_phong_sieu_nho.jpg",
    "goi": "CẢNH: phong nho"
   },
   {
-   "ma": "canh_kc_han_kho_hang",
+   "ma": "canh_kc_kho_hang_b",
    "ten": "Kho hang",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_kho_hang.jpg",
+   "file": "canh_kc_kho_hang_b.jpg",
    "goi": "CẢNH: kho hang"
   },
   {
-   "ma": "canh_kc_han_ky_tuc_xa",
-   "ten": "Phong tro",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_han_ky_tuc_xa.jpg",
-   "goi": "CẢNH: phong tro"
-  },
-  {
-   "ma": "canh_kc_han_lang_co",
+   "ma": "canh_kc_lang_co_b",
    "ten": "Lang co",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_lang_co.jpg",
+   "file": "canh_kc_lang_co_b.jpg",
    "goi": "CẢNH: lang co"
   },
   {
-   "ma": "canh_kc_han_leu_an_dem",
+   "ma": "canh_kc_leu_an_dem_b",
    "ten": "Leu an dem",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_leu_an_dem.jpg",
+   "file": "canh_kc_leu_an_dem_b.jpg",
    "goi": "CẢNH: leu an dem"
   },
   {
-   "ma": "canh_kc_han_lop_hoc",
-   "ten": "Lop hoc",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_han_lop_hoc.jpg",
-   "goi": "CẢNH: lop hoc"
-  },
-  {
-   "ma": "canh_kc_han_ngan_hang",
+   "ma": "canh_kc_ngan_hang_b",
    "ten": "Ngan hang",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_ngan_hang.jpg",
+   "file": "canh_kc_ngan_hang_b.jpg",
    "goi": "CẢNH: ngan hang"
   },
   {
-   "ma": "canh_kc_han_ngo_doc",
+   "ma": "canh_kc_ngo_doc_b",
    "ten": "Ngo doc",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_ngo_doc.jpg",
+   "file": "canh_kc_ngo_doc_b.jpg",
    "goi": "CẢNH: ngo doc"
   },
   {
-   "ma": "canh_kc_han_nha_kinh",
+   "ma": "canh_kc_nha_kinh_b",
    "ten": "Nha kinh",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_nha_kinh.jpg",
+   "file": "canh_kc_nha_kinh_b.jpg",
    "goi": "CẢNH: nha kinh"
   },
   {
-   "ma": "canh_kc_han_pho_dem",
+   "ma": "canh_kc_pho_dem_b",
    "ten": "Pho dem",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_pho_dem.jpg",
+   "file": "canh_kc_pho_dem_b.jpg",
    "goi": "CẢNH: pho dem"
   },
   {
-   "ma": "canh_kc_han_pho_ngay",
+   "ma": "canh_kc_pho_ngay_b",
    "ten": "Pho ngay",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_pho_ngay.jpg",
+   "file": "canh_kc_pho_ngay_b.jpg",
    "goi": "CẢNH: pho ngay"
   },
   {
-   "ma": "canh_kc_han_pho_tuyet",
+   "ma": "canh_kc_pho_tuyet_b",
    "ten": "Pho tuyet",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_pho_tuyet.jpg",
+   "file": "canh_kc_pho_tuyet_b.jpg",
    "goi": "CẢNH: pho tuyet"
   },
   {
-   "ma": "canh_kc_han_phong_tro",
+   "ma": "canh_kc_phong_tro_b",
    "ten": "Phong tro",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_phong_tro.jpg",
+   "file": "canh_kc_phong_tro_b.jpg",
    "goi": "CẢNH: phong tro"
   },
   {
-   "ma": "canh_kc_han_quan_thit",
+   "ma": "canh_kc_quan_thit_b",
    "ten": "Quan thit",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_quan_thit.jpg",
+   "file": "canh_kc_quan_thit_b.jpg",
    "goi": "CẢNH: quan thit"
   },
   {
-   "ma": "canh_kc_han_san_bay",
+   "ma": "canh_kc_san_bay_b",
    "ten": "San bay",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_san_bay.jpg",
+   "file": "canh_kc_san_bay_b.jpg",
    "goi": "CẢNH: san bay"
   },
   {
-   "ma": "canh_kc_han_san_ga",
+   "ma": "canh_kc_san_ga_b",
    "ten": "San ga",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_san_ga.jpg",
+   "file": "canh_kc_san_ga_b.jpg",
    "goi": "CẢNH: san ga"
   },
   {
-   "ma": "canh_kc_han_san_thuong",
+   "ma": "canh_kc_san_thuong_b",
    "ten": "San thuong",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_san_thuong.jpg",
+   "file": "canh_kc_san_thuong_b.jpg",
    "goi": "CẢNH: san thuong"
   },
   {
-   "ma": "canh_kc_han_san_truong",
-   "ten": "San truong",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_han_san_truong.jpg",
-   "goi": "CẢNH: san truong"
-  },
-  {
-   "ma": "canh_kc_han_song",
+   "ma": "canh_kc_song_b",
    "ten": "Song",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_song.jpg",
+   "file": "canh_kc_song_b.jpg",
    "goi": "CẢNH: song"
   },
   {
-   "ma": "canh_kc_han_tau_dien",
+   "ma": "canh_kc_tau_dien_b",
    "ten": "Tau dien",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_tau_dien.jpg",
+   "file": "canh_kc_tau_dien_b.jpg",
    "goi": "CẢNH: tau dien"
   },
   {
-   "ma": "canh_kc_han_thu_vien",
+   "ma": "canh_kc_thu_vien_b",
    "ten": "Thu vien",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_thu_vien.jpg",
+   "file": "canh_kc_thu_vien_b.jpg",
    "goi": "CẢNH: thu vien"
   },
   {
-   "ma": "canh_kc_han_tiem_giat",
+   "ma": "canh_kc_tiem_giat_b",
    "ten": "Tiem giat",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_tiem_giat.jpg",
+   "file": "canh_kc_tiem_giat_b.jpg",
    "goi": "CẢNH: tiem giat"
   },
   {
-   "ma": "canh_kc_han_tram_xe_buyt",
+   "ma": "canh_kc_tram_xe_buyt_b",
    "ten": "Tram xe buyt",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_tram_xe_buyt.jpg",
+   "file": "canh_kc_tram_xe_buyt_b.jpg",
    "goi": "CẢNH: tram xe buyt"
   },
   {
-   "ma": "canh_kc_han_xuong",
+   "ma": "canh_kc_xuong_b",
    "ten": "Xuong",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_han_xuong.jpg",
+   "file": "canh_kc_xuong_b.jpg",
    "goi": "CẢNH: xuong"
   },
   {
-   "ma": "canh_kc_hanh_lang_ktx",
+   "ma": "canh_kc_hanh_lang_phong_o",
    "ten": "Hanh lang phong tro",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_hanh_lang_ktx.jpg",
+   "file": "canh_kc_hanh_lang_phong_o.jpg",
    "goi": "CẢNH: hanh lang phong tro"
   },
   {
@@ -2395,24 +2278,6 @@
    "goi": "CẢNH: kho hang"
   },
   {
-   "ma": "canh_kc_ky_tuc_xa",
-   "ten": "Phong tro",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_ky_tuc_xa.jpg",
-   "goi": "CẢNH: phong tro"
-  },
-  {
-   "ma": "canh_kc_lop_hoc",
-   "ten": "Lop hoc",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_lop_hoc.jpg",
-   "goi": "CẢNH: lop hoc"
-  },
-  {
    "ma": "canh_kc_lop_tieng_viet",
    "ten": "Lop tieng viet",
    "nhom": "CẢNH KỂ CHUYỆN",
@@ -2422,12 +2287,12 @@
    "goi": "CẢNH: lop tieng viet"
   },
   {
-   "ma": "canh_kc_ngo_dai",
+   "ma": "canh_kc_ngo_nho",
    "ten": "Ngo",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_ngo_dai.jpg",
+   "file": "canh_kc_ngo_nho.jpg",
    "goi": "CẢNH: ngo"
   },
   {
@@ -2449,21 +2314,21 @@
    "goi": "CẢNH: nong trai"
   },
   {
-   "ma": "canh_kc_pho_dai",
+   "ma": "canh_kc_pho_dem_lon",
    "ten": "Pho",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_pho_dai.jpg",
+   "file": "canh_kc_pho_dem_lon.jpg",
    "goi": "CẢNH: pho"
   },
   {
-   "ma": "canh_kc_pho_dai_ngay",
+   "ma": "canh_kc_pho_ngay_lon",
    "ten": "Pho dai ngay",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_pho_dai_ngay.jpg",
+   "file": "canh_kc_pho_ngay_lon.jpg",
    "goi": "CẢNH: pho dai ngay"
   },
   {
@@ -2476,30 +2341,30 @@
    "goi": "CẢNH: pho mua bao"
   },
   {
-   "ma": "canh_kc_phong_tro_dai",
+   "ma": "canh_kc_phong_tro_nho",
    "ten": "Phong tro",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_phong_tro_dai.jpg",
+   "file": "canh_kc_phong_tro_nho.jpg",
    "goi": "CẢNH: phong tro"
   },
   {
-   "ma": "canh_kc_phong_tro_dai_dem",
+   "ma": "canh_kc_phong_tro_dem",
    "ten": "Phong tro dai dem",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_phong_tro_dai_dem.jpg",
+   "file": "canh_kc_phong_tro_dem.jpg",
    "goi": "CẢNH: phong tro dai dem"
   },
   {
-   "ma": "canh_kc_quan_an_dai",
+   "ma": "canh_kc_quan_an_nho",
    "ten": "Quan an",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_quan_an_dai.jpg",
+   "file": "canh_kc_quan_an_nho.jpg",
    "goi": "CẢNH: quan an"
   },
   {
@@ -2528,15 +2393,6 @@
    "may": "Kể chuyện",
    "file": "canh_kc_san_thuong.jpg",
    "goi": "CẢNH: san thuong"
-  },
-  {
-   "ma": "canh_kc_san_truong",
-   "ten": "San truong",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_san_truong.jpg",
-   "goi": "CẢNH: san truong"
   },
   {
    "ma": "canh_kc_so_di_dan",
@@ -2575,15 +2431,6 @@
    "goi": "CẢNH: tiem giat"
   },
   {
-   "ma": "canh_kc_truong_cap3",
-   "ten": "Truong cap3",
-   "nhom": "CẢNH KỂ CHUYỆN",
-   "e": "",
-   "may": "Kể chuyện",
-   "file": "canh_kc_truong_cap3.jpg",
-   "goi": "CẢNH: truong cap3"
-  },
-  {
    "ma": "canh_kc_xom_tro",
    "ten": "Xom tro",
    "nhom": "CẢNH KỂ CHUYỆN",
@@ -2593,12 +2440,12 @@
    "goi": "CẢNH: xom tro"
   },
   {
-   "ma": "canh_kc_xuong_dai_loan",
+   "ma": "canh_kc_xuong_may",
    "ten": "Xuong",
    "nhom": "CẢNH KỂ CHUYỆN",
    "e": "",
    "may": "Kể chuyện",
-   "file": "canh_kc_xuong_dai_loan.jpg",
+   "file": "canh_kc_xuong_may.jpg",
    "goi": "CẢNH: xuong"
   },
   {
@@ -2656,15 +2503,6 @@
    "goi": "HÌNH: ap luc hoc tap"
   },
   {
-   "ma": "ve_tay_ban_do_han_quoc_dai_loan",
-   "ten": "Ban do",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ban_do_han_quoc_dai_loan.jpg",
-   "goi": "HÌNH: ban do"
-  },
-  {
    "ma": "ve_tay_ban_hoc_bua_bon",
    "ten": "Ban hoc bua bon",
    "nhom": "HÌNH VẼ TAY",
@@ -2681,33 +2519,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_ban_hoc_gon_gang.jpg",
    "goi": "HÌNH: ban hoc gon gang"
-  },
-  {
-   "ma": "ve_tay_bang_diem",
-   "ten": "Bang diem",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_bang_diem.jpg",
-   "goi": "HÌNH: bang diem"
-  },
-  {
-   "ma": "ve_tay_bang_diem_cao_vui_mung",
-   "ten": "Bang diem cao vui mung",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_bang_diem_cao_vui_mung.jpg",
-   "goi": "HÌNH: bang diem cao vui mung"
-  },
-  {
-   "ma": "ve_tay_bang_tot_nghiep",
-   "ten": "Bang tot nghiep",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_bang_tot_nghiep.jpg",
-   "goi": "HÌNH: bang tot nghiep"
   },
   {
    "ma": "ve_tay_bi_quyt_luong",
@@ -2753,15 +2564,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_bo_hoc_di_lam.jpg",
    "goi": "HÌNH: bo hoc di lam"
-  },
-  {
-   "ma": "ve_tay_bo_me_lo_hoc_phi",
-   "ten": "Bo me lo chi phi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_bo_me_lo_hoc_phi.jpg",
-   "goi": "HÌNH: bo me lo chi phi"
   },
   {
    "ma": "ve_tay_bo_me_sang_tham_con",
@@ -2845,15 +2647,6 @@
    "goi": "HÌNH: can nhac ky"
   },
   {
-   "ma": "ve_tay_cat_ho_chieu_trong_ket",
-   "ten": "Cat ho chieu trong ket",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_cat_ho_chieu_trong_ket.jpg",
-   "goi": "HÌNH: cat ho chieu trong ket"
-  },
-  {
    "ma": "ve_tay_cau_lac_bo_am_nhac",
    "ten": "Cau lac bo am nhac",
    "nhom": "HÌNH VẼ TAY",
@@ -2890,15 +2683,6 @@
    "goi": "HÌNH: chi phi cao hon"
   },
   {
-   "ma": "ve_tay_chi_phi_du_hoc",
-   "ten": "Chi phi hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chi_phi_du_hoc.jpg",
-   "goi": "HÌNH: chi phi hoc"
-  },
-  {
    "ma": "ve_tay_chia_tay_san_bay",
    "ten": "Chia tay san bay",
    "nhom": "HÌNH VẼ TAY",
@@ -2906,33 +2690,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_chia_tay_san_bay.jpg",
    "goi": "HÌNH: chia tay san bay"
-  },
-  {
-   "ma": "ve_tay_cho_dem_dai_loan",
-   "ten": "Cho dem",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_cho_dem_dai_loan.jpg",
-   "goi": "HÌNH: cho dem"
-  },
-  {
-   "ma": "ve_tay_cho_ket_qua_visa",
-   "ten": "Cho ket qua giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_cho_ket_qua_visa.jpg",
-   "goi": "HÌNH: cho ket qua giay to"
-  },
-  {
-   "ma": "ve_tay_cho_ket_qua_visa_lo_lang",
-   "ten": "Cho ket qua giay to lo lang",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_cho_ket_qua_visa_lo_lang.jpg",
-   "goi": "HÌNH: cho ket qua giay to lo lang"
   },
   {
    "ma": "ve_tay_cho_truyen_thong",
@@ -2944,24 +2701,6 @@
    "goi": "HÌNH: cho truyen thong"
   },
   {
-   "ma": "ve_tay_chon_han_quoc_dai_loan",
-   "ten": "Chon",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chon_han_quoc_dai_loan.jpg",
-   "goi": "HÌNH: chon"
-  },
-  {
-   "ma": "ve_tay_chon_truong_theo_nganh",
-   "ten": "Chon truong theo nganh",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chon_truong_theo_nganh.jpg",
-   "goi": "HÌNH: chon truong theo nganh"
-  },
-  {
    "ma": "ve_tay_chu_dong_nop_them",
    "ten": "Chu dong nop them",
    "nhom": "HÌNH VẼ TAY",
@@ -2971,15 +2710,6 @@
    "goi": "HÌNH: chu dong nop them"
   },
   {
-   "ma": "ve_tay_chua_tung_o_dai_loan",
-   "ten": "Chua tung o",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chua_tung_o_dai_loan.jpg",
-   "goi": "HÌNH: chua tung o"
-  },
-  {
    "ma": "ve_tay_chuan_bi_vali",
    "ten": "Chuan bi vali",
    "nhom": "HÌNH VẼ TAY",
@@ -2987,24 +2717,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_chuan_bi_vali.jpg",
    "goi": "HÌNH: chuan bi vali"
-  },
-  {
-   "ma": "ve_tay_chung_chi_tocfl",
-   "ten": "Chung chi tocfl",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chung_chi_tocfl.jpg",
-   "goi": "HÌNH: chung chi tocfl"
-  },
-  {
-   "ma": "ve_tay_chung_chi_topik",
-   "ten": "Chung chi chung chi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chung_chi_topik.jpg",
-   "goi": "HÌNH: chung chi chung chi"
   },
   {
    "ma": "ve_tay_chup_anh_ky_niem",
@@ -3034,15 +2746,6 @@
    "goi": "HÌNH: chuyen nganh hoc"
   },
   {
-   "ma": "ve_tay_chuyen_truong_mang_thung_do",
-   "ten": "Chuyen truong mang thung do",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_chuyen_truong_mang_thung_do.jpg",
-   "goi": "HÌNH: chuyen truong mang thung do"
-  },
-  {
    "ma": "ve_tay_co_hoi_viec_lam",
    "ten": "Co hoi viec lam",
    "nhom": "HÌNH VẼ TAY",
@@ -3070,15 +2773,6 @@
    "goi": "HÌNH: cong nghe o to"
   },
   {
-   "ma": "ve_tay_cong_truong_dai_hoc",
-   "ten": "Cong truong dai hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_cong_truong_dai_hoc.jpg",
-   "goi": "HÌNH: cong truong dai hoc"
-  },
-  {
    "ma": "ve_tay_cua_an_ninh_san_bay",
    "ten": "Cua an ninh san bay",
    "nhom": "HÌNH VẼ TAY",
@@ -3088,12 +2782,12 @@
    "goi": "HÌNH: cua an ninh san bay"
   },
   {
-   "ma": "ve_tay_cua_hang_my_pham_han",
+   "ma": "ve_tay_cua_hang_my_pham",
    "ten": "Cua hang my pham",
    "nhom": "HÌNH VẼ TAY",
    "e": "",
    "may": "Vẽ tay",
-   "file": "ve_tay_cua_hang_my_pham_han.jpg",
+   "file": "ve_tay_cua_hang_my_pham.jpg",
    "goi": "HÌNH: cua hang my pham"
   },
   {
@@ -3113,15 +2807,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_cui_chao_le_phep.jpg",
    "goi": "HÌNH: cui chao le phep"
-  },
-  {
-   "ma": "ve_tay_cung_dien_han_quoc",
-   "ten": "Cung dien",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_cung_dien_han_quoc.jpg",
-   "goi": "HÌNH: cung dien"
   },
   {
    "ma": "ve_tay_danh_sach_kiem_tra_ho_so",
@@ -3286,15 +2971,6 @@
    "goi": "HÌNH: diem chuyen can"
   },
   {
-   "ma": "ve_tay_dien_don_visa_online",
-   "ten": "Dien don giay to online",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_dien_don_visa_online.jpg",
-   "goi": "HÌNH: dien don giay to online"
-  },
-  {
    "ma": "ve_tay_dinh_huong_truoc_khi_bay",
    "ten": "Dinh huong truoc khi bay",
    "nhom": "HÌNH VẼ TAY",
@@ -3313,24 +2989,6 @@
    "goi": "HÌNH: do bao ho lao dong"
   },
   {
-   "ma": "ve_tay_do_truong_xep",
-   "ten": "Do truong xep",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_do_truong_xep.jpg",
-   "goi": "HÌNH: do truong xep"
-  },
-  {
-   "ma": "ve_tay_do_visa",
-   "ten": "Do giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_do_visa.jpg",
-   "goi": "HÌNH: do giay to"
-  },
-  {
    "ma": "ve_tay_doi_tien_o_quay",
    "ten": "Doi tien o quay",
    "nhom": "HÌNH VẼ TAY",
@@ -3340,15 +2998,6 @@
    "goi": "HÌNH: doi tien o quay"
   },
   {
-   "ma": "ve_tay_don_dang_ky_nhap_hoc",
-   "ten": "Don dang ky nhap hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_don_dang_ky_nhap_hoc.jpg",
-   "goi": "HÌNH: don dang ky nhap hoc"
-  },
-  {
    "ma": "ve_tay_don_dep_phong",
    "ten": "Don dep phong",
    "nhom": "HÌNH VẼ TAY",
@@ -3356,15 +3005,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_don_dep_phong.jpg",
    "goi": "HÌNH: don dep phong"
-  },
-  {
-   "ma": "ve_tay_don_hoc_sinh_tai_san_bay",
-   "ten": "Don hoc sinh tai san bay",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_don_hoc_sinh_tai_san_bay.jpg",
-   "goi": "HÌNH: don hoc sinh tai san bay"
   },
   {
    "ma": "ve_tay_don_phong_khach_san",
@@ -3383,15 +3023,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_don_tet_li_xi.jpg",
    "goi": "HÌNH: don tet li xi"
-  },
-  {
-   "ma": "ve_tay_don_tet_xa_nha",
-   "ten": "Don tet xa nha",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_don_tet_xa_nha.jpg",
-   "goi": "HÌNH: don tet xa nha"
   },
   {
    "ma": "ve_tay_dong_dau_nhap_canh",
@@ -3430,24 +3061,6 @@
    "goi": "HÌNH: dong ho cat sap het"
   },
   {
-   "ma": "ve_tay_dong_hoc_phi",
-   "ten": "Dong chi phi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_dong_hoc_phi.jpg",
-   "goi": "HÌNH: dong chi phi"
-  },
-  {
-   "ma": "ve_tay_dong_le_phi_do_la",
-   "ten": "Dong le phi do la",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_dong_le_phi_do_la.jpg",
-   "goi": "HÌNH: dong le phi do la"
-  },
-  {
    "ma": "ve_tay_du_lich_cuoi_tuan",
    "ten": "Du lich cuoi tuan",
    "nhom": "HÌNH VẼ TAY",
@@ -3475,15 +3088,6 @@
    "goi": "HÌNH: dung chay theo danh tieng"
   },
   {
-   "ma": "ve_tay_dung_chi_chon_truong",
-   "ten": "Dung chi chon truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_dung_chi_chon_truong.jpg",
-   "goi": "HÌNH: dung chi chon truong"
-  },
-  {
    "ma": "ve_tay_ghi_chep_vao_vo",
    "ten": "Ghi chep vao vo",
    "nhom": "HÌNH VẼ TAY",
@@ -3491,15 +3095,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_ghi_chep_vao_vo.jpg",
    "goi": "HÌNH: ghi chep vao vo"
-  },
-  {
-   "ma": "ve_tay_gia_dinh_ban_du_hoc",
-   "ten": "Gia dinh ban hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_gia_dinh_ban_du_hoc.jpg",
-   "goi": "HÌNH: gia dinh ban hoc"
   },
   {
    "ma": "ve_tay_gia_dinh_chuyen_tien",
@@ -3527,15 +3122,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_gia_dinh_ung_ho.jpg",
    "goi": "HÌNH: gia dinh ung ho"
-  },
-  {
-   "ma": "ve_tay_gia_han_the_cu_tru",
-   "ten": "Gia han the cu tru",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_gia_han_the_cu_tru.jpg",
-   "goi": "HÌNH: gia han the cu tru"
   },
   {
    "ma": "ve_tay_giang_duong",
@@ -3581,15 +3167,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_giao_su_giang_bai.jpg",
    "goi": "HÌNH: giao su giang bai"
-  },
-  {
-   "ma": "ve_tay_giao_vien_ban_ngu",
-   "ten": "Giao vien ban ngu",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_giao_vien_ban_ngu.jpg",
-   "goi": "HÌNH: giao vien ban ngu"
   },
   {
    "ma": "ve_tay_giat_do_may_giat_chung",
@@ -3745,15 +3322,6 @@
    "goi": "HÌNH: he nay co loi gi"
   },
   {
-   "ma": "ve_tay_ho_chieu",
-   "ten": "Ho chieu",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ho_chieu.jpg",
-   "goi": "HÌNH: ho chieu"
-  },
-  {
    "ma": "ve_tay_ho_nhat_nguyet",
    "ten": "Ho nhat nguyet",
    "nhom": "HÌNH VẼ TAY",
@@ -3781,24 +3349,6 @@
    "goi": "HÌNH: ho so con thieu"
   },
   {
-   "ma": "ve_tay_ho_so_du_hoc",
-   "ten": "Ho so hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ho_so_du_hoc.jpg",
-   "goi": "HÌNH: ho so hoc"
-  },
-  {
-   "ma": "ve_tay_hoa_anh_dao_han_quoc",
-   "ten": "Hoa anh dao",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoa_anh_dao_han_quoc.jpg",
-   "goi": "HÌNH: hoa anh dao"
-  },
-  {
    "ma": "ve_tay_hoc_ba",
    "ten": "Hoc ba",
    "nhom": "HÌNH VẼ TAY",
@@ -3806,15 +3356,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_hoc_ba.jpg",
    "goi": "HÌNH: hoc ba"
-  },
-  {
-   "ma": "ve_tay_hoc_bong",
-   "ten": "Hoc bong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_bong.jpg",
-   "goi": "HÌNH: hoc bong"
   },
   {
    "ma": "ve_tay_hoc_dung_nganh_lam_dung_nghe",
@@ -3871,195 +3412,6 @@
    "goi": "HÌNH: hoc online may tinh"
   },
   {
-   "ma": "ve_tay_hoc_sinh_bam_thich_dien_thoai",
-   "ten": "Hoc sinh bam thich dien thoai",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_bam_thich_dien_thoai.jpg",
-   "goi": "HÌNH: hoc sinh bam thich dien thoai"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_chia_se_video_cho_ban",
-   "ten": "Hoc sinh chia se video cho ban",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_chia_se_video_cho_ban.jpg",
-   "goi": "HÌNH: hoc sinh chia se video cho ban"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_co_don",
-   "ten": "Hoc sinh co don",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_co_don.jpg",
-   "goi": "HÌNH: hoc sinh co don"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_dang_ky_dien_thoai",
-   "ten": "Hoc sinh dang ky dien thoai",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_dang_ky_dien_thoai.jpg",
-   "goi": "HÌNH: hoc sinh dang ky dien thoai"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_dat_cau_hoi",
-   "ten": "Hoc sinh dat cau hoi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_dat_cau_hoi.jpg",
-   "goi": "HÌNH: hoc sinh dat cau hoi"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_doc_tai_lieu",
-   "ten": "Hoc sinh doc tai lieu",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_doc_tai_lieu.jpg",
-   "goi": "HÌNH: hoc sinh doc tai lieu"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_gio_ngon_cai",
-   "ten": "Hoc sinh gio ngon cai",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_gio_ngon_cai.jpg",
-   "goi": "HÌNH: hoc sinh gio ngon cai"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_hao_huc",
-   "ten": "Hoc sinh hao huc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_hao_huc.jpg",
-   "goi": "HÌNH: hoc sinh hao huc"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_lo_lang",
-   "ten": "Hoc sinh lo lang",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_lo_lang.jpg",
-   "goi": "HÌNH: hoc sinh lo lang"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_ngac_nhien",
-   "ten": "Hoc sinh ngac nhien",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_ngac_nhien.jpg",
-   "goi": "HÌNH: hoc sinh ngac nhien"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_nho_nha",
-   "ten": "Hoc sinh nho nha",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_nho_nha.jpg",
-   "goi": "HÌNH: hoc sinh nho nha"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_on_thi",
-   "ten": "Hoc sinh on thi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_on_thi.jpg",
-   "goi": "HÌNH: hoc sinh on thi"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_phan_van",
-   "ten": "Hoc sinh phan van",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_phan_van.jpg",
-   "goi": "HÌNH: hoc sinh phan van"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_quyet_tam",
-   "ten": "Hoc sinh quyet tam",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_quyet_tam.jpg",
-   "goi": "HÌNH: hoc sinh quyet tam"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_run_so_phong_van",
-   "ten": "Hoc sinh run so phong van",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_run_so_phong_van.jpg",
-   "goi": "HÌNH: hoc sinh run so phong van"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_suy_nghi_chon_nganh",
-   "ten": "Hoc sinh suy nghi chon nganh",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_suy_nghi_chon_nganh.jpg",
-   "goi": "HÌNH: hoc sinh suy nghi chon nganh"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_tim_thong_tin_dien_thoai",
-   "ten": "Hoc sinh tim thong tin dien thoai",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_tim_thong_tin_dien_thoai.jpg",
-   "goi": "HÌNH: hoc sinh tim thong tin dien thoai"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_tu_tin_phong_van",
-   "ten": "Hoc sinh tu tin phong van",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_tu_tin_phong_van.jpg",
-   "goi": "HÌNH: hoc sinh tu tin phong van"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_viet_binh_luan",
-   "ten": "Hoc sinh viet binh luan",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_viet_binh_luan.jpg",
-   "goi": "HÌNH: hoc sinh viet binh luan"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_viet_muc_tieu",
-   "ten": "Hoc sinh viet muc tieu",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_viet_muc_tieu.jpg",
-   "goi": "HÌNH: hoc sinh viet muc tieu"
-  },
-  {
-   "ma": "ve_tay_hoc_sinh_xem_gioi_thieu_truong",
-   "ten": "Hoc sinh xem gioi thieu truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_sinh_xem_gioi_thieu_truong.jpg",
-   "goi": "HÌNH: hoc sinh xem gioi thieu truong"
-  },
-  {
    "ma": "ve_tay_hoc_thong_qua_du_an",
    "ten": "Hoc thong qua du an",
    "nhom": "HÌNH VẼ TAY",
@@ -4067,51 +3419,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_hoc_thong_qua_du_an.jpg",
    "goi": "HÌNH: hoc thong qua du an"
-  },
-  {
-   "ma": "ve_tay_hoc_tieng_han",
-   "ten": "Hoc tieng",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_tieng_han.jpg",
-   "goi": "HÌNH: hoc tieng"
-  },
-  {
-   "ma": "ve_tay_hoc_tieng_han_online",
-   "ten": "Hoc tieng han online",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_tieng_han_online.jpg",
-   "goi": "HÌNH: hoc tieng han online"
-  },
-  {
-   "ma": "ve_tay_hoc_tieng_qua_ung_dung",
-   "ten": "Hoc tieng qua ung dung",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_tieng_qua_ung_dung.jpg",
-   "goi": "HÌNH: hoc tieng qua ung dung"
-  },
-  {
-   "ma": "ve_tay_hoc_tieng_trung",
-   "ten": "Hoc tieng trung",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_tieng_trung.jpg",
-   "goi": "HÌNH: hoc tieng trung"
-  },
-  {
-   "ma": "ve_tay_hoc_tieng_trung_online",
-   "ten": "Hoc tieng trung online",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoc_tieng_trung_online.jpg",
-   "goi": "HÌNH: hoc tieng trung online"
   },
   {
    "ma": "ve_tay_hoc_tot_thu_nhap_tang",
@@ -4123,31 +3430,13 @@
    "goi": "HÌNH: hoc tot thu nhap tang"
   },
   {
-   "ma": "ve_tay_hoi_duong_nguoi_dan",
+   "ma": "ve_tay_hoi_tham_nguoi_dan",
    "ten": "Hoi duong nguoi dan",
    "nhom": "HÌNH VẼ TAY",
    "e": "",
    "may": "Vẽ tay",
-   "file": "ve_tay_hoi_duong_nguoi_dan.jpg",
+   "file": "ve_tay_hoi_tham_nguoi_dan.jpg",
    "goi": "HÌNH: hoi duong nguoi dan"
-  },
-  {
-   "ma": "ve_tay_hoi_sinh_vien_ao_dai",
-   "ten": "Hoi sinh vien ao",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoi_sinh_vien_ao_dai.jpg",
-   "goi": "HÌNH: hoi sinh vien ao"
-  },
-  {
-   "ma": "ve_tay_hoi_thao_du_hoc",
-   "ten": "Hoi thao hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_hoi_thao_du_hoc.jpg",
-   "goi": "HÌNH: hoi thao hoc"
   },
   {
    "ma": "ve_tay_img_3489",
@@ -4231,15 +3520,6 @@
    "goi": "HÌNH: khong gian rieng tu"
   },
   {
-   "ma": "ve_tay_kiem_tra_giay_to",
-   "ten": "Kiem tra giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_kiem_tra_giay_to.jpg",
-   "goi": "HÌNH: kiem tra giay to"
-  },
-  {
    "ma": "ve_tay_kiem_tra_hai_quan",
    "ten": "Kiem tra hai quan",
    "nhom": "HÌNH VẼ TAY",
@@ -4265,33 +3545,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_ky_hop_dong_lao_dong.jpg",
    "goi": "HÌNH: ky hop dong lao dong"
-  },
-  {
-   "ma": "ve_tay_ky_hop_dong_tu_van",
-   "ten": "Ky hop dong tu van",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ky_hop_dong_tu_van.jpg",
-   "goi": "HÌNH: ky hop dong tu van"
-  },
-  {
-   "ma": "ve_tay_ky_tuc_xa_dai_loan",
-   "ten": "Phong tro",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ky_tuc_xa_dai_loan.jpg",
-   "goi": "HÌNH: phong tro"
-  },
-  {
-   "ma": "ve_tay_ky_tuc_xa_han_quoc",
-   "ten": "Phong tro",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ky_tuc_xa_han_quoc.jpg",
-   "goi": "HÌNH: phong tro"
   },
   {
    "ma": "ve_tay_la_ban_dinh_huong",
@@ -4402,15 +3655,6 @@
    "goi": "HÌNH: le hoi den long"
   },
   {
-   "ma": "ve_tay_le_hoi_truong_gian_hang",
-   "ten": "Le hoi truong gian hang",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_le_hoi_truong_gian_hang.jpg",
-   "goi": "HÌNH: le hoi truong gian hang"
-  },
-  {
    "ma": "ve_tay_le_tot_nghiep",
    "ten": "Le tot nghiep",
    "nhom": "HÌNH VẼ TAY",
@@ -4418,15 +3662,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_le_tot_nghiep.jpg",
    "goi": "HÌNH: le tot nghiep"
-  },
-  {
-   "ma": "ve_tay_le_xuat_canh_tap_the",
-   "ten": "Le xuat canh tap the",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_le_xuat_canh_tap_the.jpg",
-   "goi": "HÌNH: le xuat canh tap the"
   },
   {
    "ma": "ve_tay_len_ke_hoach_giay_lon",
@@ -4510,51 +3745,6 @@
    "goi": "HÌNH: logistics kho hang"
   },
   {
-   "ma": "ve_tay_lop_hoc_tieng",
-   "ten": "Lop hoc tieng",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_lop_hoc_tieng.jpg",
-   "goi": "HÌNH: lop hoc tieng"
-  },
-  {
-   "ma": "ve_tay_lop_hoc_tieng_dong_vien",
-   "ten": "Lop hoc tieng dong vien",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_lop_hoc_tieng_dong_vien.jpg",
-   "goi": "HÌNH: lop hoc tieng dong vien"
-  },
-  {
-   "ma": "ve_tay_lop_hoc_tieng_mot_nam",
-   "ten": "Lop hoc tieng mot nam",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_lop_hoc_tieng_mot_nam.jpg",
-   "goi": "HÌNH: lop hoc tieng mot nam"
-  },
-  {
-   "ma": "ve_tay_lop_hoc_vang",
-   "ten": "Lop hoc vang",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_lop_hoc_vang.jpg",
-   "goi": "HÌNH: lop hoc vang"
-  },
-  {
-   "ma": "ve_tay_lua_dao_du_hoc",
-   "ten": "Lua dao hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_lua_dao_du_hoc.jpg",
-   "goi": "HÌNH: lua dao hoc"
-  },
-  {
    "ma": "ve_tay_luyen_nghe_tai_nghe",
    "ten": "Luyen nghe tai nghe",
    "nhom": "HÌNH VẼ TAY",
@@ -4582,15 +3772,6 @@
    "goi": "HÌNH: luyen phat am truoc guong"
   },
   {
-   "ma": "ve_tay_luyen_phong_van_visa",
-   "ten": "Luyen phong van giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_luyen_phong_van_visa.jpg",
-   "goi": "HÌNH: luyen phong van giay to"
-  },
-  {
    "ma": "ve_tay_mac_ao_thac_si_hoc_len_cao",
    "ten": "Mac ao thac si hoc len cao",
    "nhom": "HÌNH VẼ TAY",
@@ -4609,12 +3790,12 @@
    "goi": "HÌNH: mac dong phuc lam viec"
   },
   {
-   "ma": "ve_tay_mac_trang_phuc_hanbok",
+   "ma": "ve_tay_mac_trang_phuc_truyen_thong",
    "ten": "Mac trang phuc hanbok",
    "nhom": "HÌNH VẼ TAY",
    "e": "",
    "may": "Vẽ tay",
-   "file": "ve_tay_mac_trang_phuc_hanbok.jpg",
+   "file": "ve_tay_mac_trang_phuc_truyen_thong.jpg",
    "goi": "HÌNH: mac trang phuc hanbok"
   },
   {
@@ -4681,24 +3862,6 @@
    "goi": "HÌNH: moi gioi hua hen"
   },
   {
-   "ma": "ve_tay_mon_an_dai_loan",
-   "ten": "Mon an",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_mon_an_dai_loan.jpg",
-   "goi": "HÌNH: mon an"
-  },
-  {
-   "ma": "ve_tay_mon_an_han_quoc",
-   "ten": "Mon an",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_mon_an_han_quoc.jpg",
-   "goi": "HÌNH: mon an"
-  },
-  {
    "ma": "ve_tay_mua_do_mua_dong",
    "ten": "Mua do mua dong",
    "nhom": "HÌNH VẼ TAY",
@@ -4706,15 +3869,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_mua_do_mua_dong.jpg",
    "goi": "HÌNH: mua do mua dong"
-  },
-  {
-   "ma": "ve_tay_mua_dong_han_quoc",
-   "ten": "Mua dong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_mua_dong_han_quoc.jpg",
-   "goi": "HÌNH: mua dong"
   },
   {
    "ma": "ve_tay_mua_sim_dien_thoai",
@@ -4870,15 +4024,6 @@
    "goi": "HÌNH: ngay dau di lam"
   },
   {
-   "ma": "ve_tay_ngay_hoi_chao_tan_sinh_vien",
-   "ten": "Ngay hoi chao tan sinh vien",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_ngay_hoi_chao_tan_sinh_vien.jpg",
-   "goi": "HÌNH: ngay hoi chao tan sinh vien"
-  },
-  {
    "ma": "ve_tay_nghe_trong_danh_muc",
    "ten": "Nghe trong danh muc",
    "nhom": "HÌNH VẼ TAY",
@@ -4960,15 +4105,6 @@
    "goi": "HÌNH: nhan luong"
   },
   {
-   "ma": "ve_tay_nhan_tien_hoc_bong",
-   "ten": "Nhan tien hoc bong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_nhan_tien_hoc_bong.jpg",
-   "goi": "HÌNH: nhan tien hoc bong"
-  },
-  {
    "ma": "ve_tay_nhan_tin_inbox",
    "ten": "Nhan tin inbox",
    "nhom": "HÌNH VẼ TAY",
@@ -4985,24 +4121,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_nhan_tro_cap_hang_thang.jpg",
    "goi": "HÌNH: nhan tro cap hang thang"
-  },
-  {
-   "ma": "ve_tay_nhan_visa_duoc_duyet",
-   "ten": "Nhan giay to duoc duyet",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_nhan_visa_duoc_duyet.jpg",
-   "goi": "HÌNH: nhan giay to duoc duyet"
-  },
-  {
-   "ma": "ve_tay_nhan_visa_vui_mung",
-   "ten": "Nhan giay to vui mung",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_nhan_visa_vui_mung.jpg",
-   "goi": "HÌNH: nhan giay to vui mung"
   },
   {
    "ma": "ve_tay_nhay_vuot_chuong_ngai_vat",
@@ -5023,15 +4141,6 @@
    "goi": "HÌNH: nho nha"
   },
   {
-   "ma": "ve_tay_nhom_hoc_tieng",
-   "ten": "Nhom hoc tieng",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_nhom_hoc_tieng.jpg",
-   "goi": "HÌNH: nhom hoc tieng"
-  },
-  {
    "ma": "ve_tay_nhuoc_diem",
    "ten": "Nhuoc diem",
    "nhom": "HÌNH VẼ TAY",
@@ -5041,15 +4150,6 @@
    "goi": "HÌNH: nhuoc diem"
   },
   {
-   "ma": "ve_tay_nop_bai_he_thong_truong",
-   "ten": "Nop bai he thong truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_nop_bai_he_thong_truong.jpg",
-   "goi": "HÌNH: nop bai he thong truong"
-  },
-  {
    "ma": "ve_tay_nop_ho_so",
    "ten": "Nop ho so",
    "nhom": "HÌNH VẼ TAY",
@@ -5057,15 +4157,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_nop_ho_so.jpg",
    "goi": "HÌNH: nop ho so"
-  },
-  {
-   "ma": "ve_tay_nop_ho_so_visa",
-   "ten": "Nop ho so giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_nop_ho_so_visa.jpg",
-   "goi": "HÌNH: nop ho so giay to"
   },
   {
    "ma": "ve_tay_o_lai_lam_viec_2_nam",
@@ -5149,15 +4240,6 @@
    "goi": "HÌNH: phan van doi nganh hoc"
   },
   {
-   "ma": "ve_tay_phat_hien_giay_to_gia",
-   "ten": "Phat hien giay to gia",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phat_hien_giay_to_gia.jpg",
-   "goi": "HÌNH: phat hien giay to gia"
-  },
-  {
    "ma": "ve_tay_phat_tien_rat_nang",
    "ten": "Phat tien rat nang",
    "nhom": "HÌNH VẼ TAY",
@@ -5165,24 +4247,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_phat_tien_rat_nang.jpg",
    "goi": "HÌNH: phat tien rat nang"
-  },
-  {
-   "ma": "ve_tay_phi_cho_truong",
-   "ten": "Phi cho truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phi_cho_truong.jpg",
-   "goi": "HÌNH: phi cho truong"
-  },
-  {
-   "ma": "ve_tay_phi_o_viet_nam",
-   "ten": "Phi o viet nam",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phi_o_viet_nam.jpg",
-   "goi": "HÌNH: phi o viet nam"
   },
   {
    "ma": "ve_tay_phien_dich",
@@ -5194,15 +4258,6 @@
    "goi": "HÌNH: phien dich"
   },
   {
-   "ma": "ve_tay_phong_ky_tuc_xa_hai_nguoi",
-   "ten": "Phong phong tro hai nguoi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phong_ky_tuc_xa_hai_nguoi.jpg",
-   "goi": "HÌNH: phong phong tro hai nguoi"
-  },
-  {
    "ma": "ve_tay_phong_thi_nghiem",
    "ten": "Phong thi nghiem",
    "nhom": "HÌNH VẼ TAY",
@@ -5212,15 +4267,6 @@
    "goi": "HÌNH: phong thi nghiem"
   },
   {
-   "ma": "ve_tay_phong_thi_topik",
-   "ten": "Phong thi chung chi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phong_thi_topik.jpg",
-   "goi": "HÌNH: phong thi chung chi"
-  },
-  {
    "ma": "ve_tay_phong_tro",
    "ten": "Phong tro",
    "nhom": "HÌNH VẼ TAY",
@@ -5228,24 +4274,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_phong_tro.jpg",
    "goi": "HÌNH: phong tro"
-  },
-  {
-   "ma": "ve_tay_phong_van_visa",
-   "ten": "Phong van giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phong_van_visa.jpg",
-   "goi": "HÌNH: phong van giay to"
-  },
-  {
-   "ma": "ve_tay_phong_van_visa_can_bo",
-   "ten": "Phong van giay to can bo",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_phong_van_visa_can_bo.jpg",
-   "goi": "HÌNH: phong van giay to can bo"
   },
   {
    "ma": "ve_tay_phong_van_xin_viec",
@@ -5311,15 +4339,6 @@
    "goi": "HÌNH: phu huynh lo lang"
   },
   {
-   "ma": "ve_tay_quan_an_que_huong_gan_truong",
-   "ten": "Quan an que huong gan truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_quan_an_que_huong_gan_truong.jpg",
-   "goi": "HÌNH: quan an que huong gan truong"
-  },
-  {
    "ma": "ve_tay_quan_ly_nhac_nho",
    "ten": "Quan ly nhac nho",
    "nhom": "HÌNH VẼ TAY",
@@ -5345,15 +4364,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_quan_viet.jpg",
    "goi": "HÌNH: quan viet"
-  },
-  {
-   "ma": "ve_tay_quay_lam_thu_tuc_bay",
-   "ten": "Quay lam thu tuc bay",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_quay_lam_thu_tuc_bay.jpg",
-   "goi": "HÌNH: quay lam thu tuc bay"
   },
   {
    "ma": "ve_tay_rac_tai_che",
@@ -5428,24 +4438,6 @@
    "goi": "HÌNH: sinh nhat cung ban be"
   },
   {
-   "ma": "ve_tay_sinh_nhat_xa_nha",
-   "ten": "Sinh nhat xa nha",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_sinh_nhat_xa_nha.jpg",
-   "goi": "HÌNH: sinh nhat xa nha"
-  },
-  {
-   "ma": "ve_tay_sinh_vien_dai_hoc_bon_nam",
-   "ten": "Sinh vien dai hoc bon nam",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_sinh_vien_dai_hoc_bon_nam.jpg",
-   "goi": "HÌNH: sinh vien dai hoc bon nam"
-  },
-  {
    "ma": "ve_tay_so_chi_tieu_hang_ngay",
    "ten": "So chi tieu hang ngay",
    "nhom": "HÌNH VẼ TAY",
@@ -5453,15 +4445,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_so_chi_tieu_hang_ngay.jpg",
    "goi": "HÌNH: so chi tieu hang ngay"
-  },
-  {
-   "ma": "ve_tay_so_sanh_hai_truong",
-   "ten": "So sanh hai truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_so_sanh_hai_truong.jpg",
-   "goi": "HÌNH: so sanh hai truong"
   },
   {
    "ma": "ve_tay_so_thich_choi_dan",
@@ -5563,24 +4546,6 @@
    "goi": "HÌNH: tap the duc"
   },
   {
-   "ma": "ve_tay_tau_cao_toc_dai_loan",
-   "ten": "Tau cao toc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tau_cao_toc_dai_loan.jpg",
-   "goi": "HÌNH: tau cao toc"
-  },
-  {
-   "ma": "ve_tay_tau_dien_ngam_han_quoc",
-   "ten": "Tau dien ngam",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tau_dien_ngam_han_quoc.jpg",
-   "goi": "HÌNH: tau dien ngam"
-  },
-  {
    "ma": "ve_tay_tau_rung_a_ly_son",
    "ten": "Tau rung a ly son",
    "nhom": "HÌNH VẼ TAY",
@@ -5588,15 +4553,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_tau_rung_a_ly_son.jpg",
    "goi": "HÌNH: tau rung a ly son"
-  },
-  {
-   "ma": "ve_tay_tha_den_troi_dai_loan",
-   "ten": "Tha den troi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tha_den_troi_dai_loan.jpg",
-   "goi": "HÌNH: tha den troi"
   },
   {
    "ma": "ve_tay_thac_si_lam_luan_van",
@@ -5617,15 +4573,6 @@
    "goi": "HÌNH: thap 101"
   },
   {
-   "ma": "ve_tay_thap_namsan_seoul",
-   "ten": "Thap namsan thanh pho",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thap_namsan_seoul.jpg",
-   "goi": "HÌNH: thap namsan thanh pho"
-  },
-  {
    "ma": "ve_tay_the_bao_hiem_y_te",
    "ten": "The bao hiem y te",
    "nhom": "HÌNH VẼ TAY",
@@ -5633,24 +4580,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_the_bao_hiem_y_te.jpg",
    "goi": "HÌNH: the bao hiem y te"
-  },
-  {
-   "ma": "ve_tay_the_cu_tru_nguoi_nuoc_ngoai",
-   "ten": "The cu tru nguoi nuoc ngoai",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_the_cu_tru_nguoi_nuoc_ngoai.jpg",
-   "goi": "HÌNH: the cu tru nguoi nuoc ngoai"
-  },
-  {
-   "ma": "ve_tay_the_cu_tru_sau_tot_nghiep",
-   "ten": "The cu tru sau tot nghiep",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_the_cu_tru_sau_tot_nghiep.jpg",
-   "goi": "HÌNH: the cu tru sau tot nghiep"
   },
   {
    "ma": "ve_tay_the_tu_vung",
@@ -5662,15 +4591,6 @@
    "goi": "HÌNH: the tu vung"
   },
   {
-   "ma": "ve_tay_thi_chung_chi",
-   "ten": "Thi chung chi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thi_chung_chi.jpg",
-   "goi": "HÌNH: thi chung chi"
-  },
-  {
    "ma": "ve_tay_thi_dau_the_thao_giua_cac_khoa",
    "ten": "Thi dau the thao giua cac khoa",
    "nhom": "HÌNH VẼ TAY",
@@ -5680,33 +4600,6 @@
    "goi": "HÌNH: thi dau the thao giua cac khoa"
   },
   {
-   "ma": "ve_tay_thi_tocfl_may_tinh",
-   "ten": "Thi tocfl may tinh",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thi_tocfl_may_tinh.jpg",
-   "goi": "HÌNH: thi tocfl may tinh"
-  },
-  {
-   "ma": "ve_tay_thit_nuong_han_quoc",
-   "ten": "Thit nuong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thit_nuong_han_quoc.jpg",
-   "goi": "HÌNH: thit nuong"
-  },
-  {
-   "ma": "ve_tay_thu_canh_bao_nha_truong",
-   "ten": "Thu canh bao nha truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thu_canh_bao_nha_truong.jpg",
-   "goi": "HÌNH: thu canh bao nha truong"
-  },
-  {
    "ma": "ve_tay_thu_gioi_thieu",
    "ten": "Thu gioi thieu",
    "nhom": "HÌNH VẼ TAY",
@@ -5714,24 +4607,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_thu_gioi_thieu.jpg",
    "goi": "HÌNH: thu gioi thieu"
-  },
-  {
-   "ma": "ve_tay_thu_moi_nhap_hoc",
-   "ten": "Thu moi nhap hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thu_moi_nhap_hoc.jpg",
-   "goi": "HÌNH: thu moi nhap hoc"
-  },
-  {
-   "ma": "ve_tay_thu_tuc_nhap_hoc",
-   "ten": "Thu tuc nhap hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_thu_tuc_nhap_hoc.jpg",
-   "goi": "HÌNH: thu tuc nhap hoc"
   },
   {
    "ma": "ve_tay_thu_vien",
@@ -5779,12 +4654,12 @@
    "goi": "HÌNH: thuyet trinh bieu do"
   },
   {
-   "ma": "ve_tay_tiec_nuoi_vi_tre_han",
+   "ma": "ve_tay_tiec_nuoi_vi_tre",
    "ten": "Tiec nuoi vi tre",
    "nhom": "HÌNH VẼ TAY",
    "e": "",
    "may": "Vẽ tay",
-   "file": "ve_tay_tiec_nuoi_vi_tre_han.jpg",
+   "file": "ve_tay_tiec_nuoi_vi_tre.jpg",
    "goi": "HÌNH: tiec nuoi vi tre"
   },
   {
@@ -5923,42 +4798,6 @@
    "goi": "HÌNH: tru duoi ban khi dong dat"
   },
   {
-   "ma": "ve_tay_trung_tam_tu_van",
-   "ten": "Trung tam tu van",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_trung_tam_tu_van.jpg",
-   "goi": "HÌNH: trung tam tu van"
-  },
-  {
-   "ma": "ve_tay_truong_bi_siet",
-   "ten": "Truong bi siet",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_truong_bi_siet.jpg",
-   "goi": "HÌNH: truong bi siet"
-  },
-  {
-   "ma": "ve_tay_truong_dai_hoc",
-   "ten": "Truong dai hoc",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_truong_dai_hoc.jpg",
-   "goi": "HÌNH: truong dai hoc"
-  },
-  {
-   "ma": "ve_tay_truong_nao_phu_hop",
-   "ten": "Truong nao phu hop",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_truong_nao_phu_hop.jpg",
-   "goi": "HÌNH: truong nao phu hop"
-  },
-  {
    "ma": "ve_tay_truot_tuyet",
    "ten": "Truot tuyet",
    "nhom": "HÌNH VẼ TAY",
@@ -5966,15 +4805,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_truot_tuyet.jpg",
    "goi": "HÌNH: truot tuyet"
-  },
-  {
-   "ma": "ve_tay_truot_visa",
-   "ten": "Truot giay to",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_truot_visa.jpg",
-   "goi": "HÌNH: truot giay to"
   },
   {
    "ma": "ve_tay_tu_choi_nguoi_la_ru_lam",
@@ -6011,150 +4841,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_tu_nau_an_bep_chung.jpg",
    "goi": "HÌNH: tu nau an bep chung"
-  },
-  {
-   "ma": "ve_tay_tu_van_dua_danh_sach_viec_can_lam",
-   "ten": "Tu van dua danh sach viec can lam",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_dua_danh_sach_viec_can_lam.jpg",
-   "goi": "HÌNH: tu van dua danh sach viec can lam"
-  },
-  {
-   "ma": "ve_tay_tu_van_giai_thich",
-   "ten": "Tu van giai thich",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_giai_thich.jpg",
-   "goi": "HÌNH: tu van giai thich"
-  },
-  {
-   "ma": "ve_tay_tu_van_goi_dien_phu_huynh",
-   "ten": "Tu van goi dien phu huynh",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_goi_dien_phu_huynh.jpg",
-   "goi": "HÌNH: tu van goi dien phu huynh"
-  },
-  {
-   "ma": "ve_tay_tu_van_phu_huynh",
-   "ten": "Tu van phu huynh",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_phu_huynh.jpg",
-   "goi": "HÌNH: tu van phu huynh"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_cam_bang_trang",
-   "ten": "Tu van vien cam bang trang",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_cam_bang_trang.jpg",
-   "goi": "HÌNH: tu van vien cam bang trang"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_chi_tay_sang_ben",
-   "ten": "Tu van vien chi tay sang ben",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_chi_tay_sang_ben.jpg",
-   "goi": "HÌNH: tu van vien chi tay sang ben"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_dong_vien",
-   "ten": "Tu van vien dong vien",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_dong_vien.jpg",
-   "goi": "HÌNH: tu van vien dong vien"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_gio_ngon_tro_canh_bao",
-   "ten": "Tu van vien gio ngon tro canh bao",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_gio_ngon_tro_canh_bao.jpg",
-   "goi": "HÌNH: tu van vien gio ngon tro canh bao"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_goi_video_ho_tro",
-   "ten": "Tu van vien goi video ho tro",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_goi_video_ho_tro.jpg",
-   "goi": "HÌNH: tu van vien goi video ho tro"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_livestream",
-   "ten": "Tu van vien livestream",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_livestream.jpg",
-   "goi": "HÌNH: tu van vien livestream"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_mim_cuoi_chao",
-   "ten": "Tu van vien mim cuoi chao",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_mim_cuoi_chao.jpg",
-   "goi": "HÌNH: tu van vien mim cuoi chao"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_moi_lien_he",
-   "ten": "Tu van vien moi lien he",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_moi_lien_he.jpg",
-   "goi": "HÌNH: tu van vien moi lien he"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_suy_nghi",
-   "ten": "Tu van vien suy nghi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_suy_nghi.jpg",
-   "goi": "HÌNH: tu van vien suy nghi"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_vay_tay_tam_biet",
-   "ten": "Tu van vien vay tay tam biet",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_vay_tay_tam_biet.jpg",
-   "goi": "HÌNH: tu van vien vay tay tam biet"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_vo_tay",
-   "ten": "Tu van vien vo tay",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_vo_tay.jpg",
-   "goi": "HÌNH: tu van vien vo tay"
-  },
-  {
-   "ma": "ve_tay_tu_van_vien_xua_tay",
-   "ten": "Tu van vien xua tay",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_tu_van_vien_xua_tay.jpg",
-   "goi": "HÌNH: tu van vien xua tay"
   },
   {
    "ma": "ve_tay_tuoi_18_den_22",
@@ -6229,33 +4915,6 @@
    "goi": "HÌNH: vi tien gan het"
   },
   {
-   "ma": "ve_tay_visa_bi_tu_choi",
-   "ten": "Giay to bi tu choi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_visa_bi_tu_choi.jpg",
-   "goi": "HÌNH: giay to bi tu choi"
-  },
-  {
-   "ma": "ve_tay_visa_d_2_hoac_d_10",
-   "ten": "Giay to d 2 hoac d 10",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_visa_d_2_hoac_d_10.jpg",
-   "goi": "HÌNH: giay to d 2 hoac d 10"
-  },
-  {
-   "ma": "ve_tay_visa_e_7_la_gi",
-   "ten": "Giay to e 7 la gi",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_visa_e_7_la_gi.jpg",
-   "goi": "HÌNH: giay to e 7 la gi"
-  },
-  {
    "ma": "ve_tay_vua_hoc_vua_lam",
    "ten": "Vua hoc vua lam",
    "nhom": "HÌNH VẼ TAY",
@@ -6281,24 +4940,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_vuot_trung_quoc.jpg",
    "goi": "HÌNH: vuot trung quoc"
-  },
-  {
-   "ma": "ve_tay_xe_may_dai_loan",
-   "ten": "Xe may",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_xe_may_dai_loan.jpg",
-   "goi": "HÌNH: xe may"
-  },
-  {
-   "ma": "ve_tay_xem_phim_hoc_tieng",
-   "ten": "Xem phim hoc tieng",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_xem_phim_hoc_tieng.jpg",
-   "goi": "HÌNH: xem phim hoc tieng"
   },
   {
    "ma": "ve_tay_xep_hang_len_ke",
@@ -6353,15 +4994,6 @@
    "may": "Vẽ tay",
    "file": "ve_tay_yeu_cau_tung_chuong_trinh.jpg",
    "goi": "HÌNH: yeu cau tung chuong trinh"
-  },
-  {
-   "ma": "ve_tay_yeu_cau_tung_truong",
-   "ten": "Yeu cau tung truong",
-   "nhom": "HÌNH VẼ TAY",
-   "e": "",
-   "may": "Vẽ tay",
-   "file": "ve_tay_yeu_cau_tung_truong.jpg",
-   "goi": "HÌNH: yeu cau tung truong"
   },
   {
    "ma": "que_tong_tai",
@@ -6488,24 +5120,6 @@
    "may": "Người que",
    "file": "que_thay_giao.jpg",
    "goi": "VAI: <tên> = thầy giáo"
-  },
-  {
-   "ma": "que_hoc_sinh_nu",
-   "ten": "Học sinh nữ người que",
-   "nhom": "NGƯỜI QUE",
-   "e": "",
-   "may": "Người que",
-   "file": "que_hoc_sinh_nu.jpg",
-   "goi": "VAI: <tên> = học sinh nữ"
-  },
-  {
-   "ma": "que_hoc_sinh_nam",
-   "ten": "Học sinh nam người que",
-   "nhom": "NGƯỜI QUE",
-   "e": "",
-   "may": "Người que",
-   "file": "que_hoc_sinh_nam.jpg",
-   "goi": "VAI: <tên> = học sinh nam"
   },
   {
    "ma": "que_dau_bep",
@@ -6949,15 +5563,6 @@
    "goi": "CẢNH: cho que"
   },
   {
-   "ma": "canh_anime_cong_truong",
-   "ten": "Cong truong",
-   "nhom": "CẢNH ANIME",
-   "e": "",
-   "may": "Anime",
-   "file": "canh_anime_cong_truong.jpg",
-   "goi": "CẢNH: cong truong"
-  },
-  {
    "ma": "canh_anime_cua_hang",
    "ten": "Cua hang",
    "nhom": "CẢNH ANIME",
@@ -7001,15 +5606,6 @@
    "may": "Anime",
    "file": "canh_anime_lang_da.jpg",
    "goi": "CẢNH: lang da"
-  },
-  {
-   "ma": "canh_anime_lop_hoc",
-   "ten": "Lop hoc",
-   "nhom": "CẢNH ANIME",
-   "e": "",
-   "may": "Anime",
-   "file": "canh_anime_lop_hoc.jpg",
-   "goi": "CẢNH: lop hoc"
   },
   {
    "ma": "canh_anime_may_bay",
@@ -7127,6 +5723,384 @@
    "may": "Anime",
    "file": "canh_anime_xuong.jpg",
    "goi": "CẢNH: xuong"
+  },
+  {
+   "ma": "ve_tay_dien_thoai_gap",
+   "ten": "Điện thoại gập",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_dien_thoai_gap.jpg",
+   "goi": "HÌNH: điện thoại gập"
+  },
+  {
+   "ma": "ve_tay_dien_thoai",
+   "ten": "Điện thoại",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_dien_thoai.jpg",
+   "goi": "HÌNH: điện thoại"
+  },
+  {
+   "ma": "ve_tay_man_hinh_ngoai",
+   "ten": "Màn hình ngoài",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_man_hinh_ngoai.jpg",
+   "goi": "HÌNH: màn hình ngoài"
+  },
+  {
+   "ma": "ve_tay_chup_selfie",
+   "ten": "Chụp selfie",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_chup_selfie.jpg",
+   "goi": "HÌNH: chụp selfie"
+  },
+  {
+   "ma": "ve_tay_mo_hop_may",
+   "ten": "Mở hộp máy",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_mo_hop_may.jpg",
+   "goi": "HÌNH: mở hộp máy"
+  },
+  {
+   "ma": "ve_tay_pin_day",
+   "ten": "Pin đầy",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_pin_day.jpg",
+   "goi": "HÌNH: pin đầy"
+  },
+  {
+   "ma": "ve_tay_camera",
+   "ten": "Camera",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_camera.jpg",
+   "goi": "HÌNH: camera"
+  },
+  {
+   "ma": "ve_tay_tai_nghe",
+   "ten": "Tai nghe",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tai_nghe.jpg",
+   "goi": "HÌNH: tai nghe"
+  },
+  {
+   "ma": "ve_tay_laptop",
+   "ten": "Laptop",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_laptop.jpg",
+   "goi": "HÌNH: laptop"
+  },
+  {
+   "ma": "ve_tay_dong_ho_thong_minh",
+   "ten": "Đồng hồ thông minh",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_dong_ho_thong_minh.jpg",
+   "goi": "HÌNH: đồng hồ thông minh"
+  },
+  {
+   "ma": "ve_tay_tien_mat",
+   "ten": "Tiền mặt",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tien_mat.jpg",
+   "goi": "HÌNH: tiền mặt"
+  },
+  {
+   "ma": "ve_tay_the_ngan_hang",
+   "ten": "Thẻ ngân hàng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_the_ngan_hang.jpg",
+   "goi": "HÌNH: thẻ ngân hàng"
+  },
+  {
+   "ma": "ve_tay_nha_o",
+   "ten": "Nhà ở",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nha_o.jpg",
+   "goi": "HÌNH: nhà ở"
+  },
+  {
+   "ma": "ve_tay_xe_may",
+   "ten": "Xe máy",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_xe_may.jpg",
+   "goi": "HÌNH: xe máy"
+  },
+  {
+   "ma": "ve_tay_o_to",
+   "ten": "Ô tô",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_o_to.jpg",
+   "goi": "HÌNH: ô tô"
+  },
+  {
+   "ma": "ve_tay_benh_vien",
+   "ten": "Bệnh viện",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_benh_vien.jpg",
+   "goi": "HÌNH: bệnh viện"
+  },
+  {
+   "ma": "ve_tay_cho",
+   "ten": "Chợ",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cho.jpg",
+   "goi": "HÌNH: chợ"
+  },
+  {
+   "ma": "ve_tay_sieu_thi",
+   "ten": "Siêu thị",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_sieu_thi.jpg",
+   "goi": "HÌNH: siêu thị"
+  },
+  {
+   "ma": "ve_tay_quan_ca_phe",
+   "ten": "Quán cà phê",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_quan_ca_phe.jpg",
+   "goi": "HÌNH: quán cà phê"
+  },
+  {
+   "ma": "ve_tay_cong_ty",
+   "ten": "Công ty",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cong_ty.jpg",
+   "goi": "HÌNH: công ty"
+  },
+  {
+   "ma": "ve_tay_hop_cong_ty",
+   "ten": "Họp công ty",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hop_cong_ty.jpg",
+   "goi": "HÌNH: họp công ty"
+  },
+  {
+   "ma": "ve_tay_ky_hop_dong",
+   "ten": "Ký hợp đồng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ky_hop_dong.jpg",
+   "goi": "HÌNH: ký hợp đồng"
+  },
+  {
+   "ma": "ve_tay_dam_cuoi",
+   "ten": "Đám cưới",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_dam_cuoi.jpg",
+   "goi": "HÌNH: đám cưới"
+  },
+  {
+   "ma": "ve_tay_nhan_cuoi",
+   "ten": "Nhẫn cưới",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nhan_cuoi.jpg",
+   "goi": "HÌNH: nhẫn cưới"
+  },
+  {
+   "ma": "ve_tay_ly_hon",
+   "ten": "Ly hôn",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ly_hon.jpg",
+   "goi": "HÌNH: ly hôn"
+  },
+  {
+   "ma": "ve_tay_khoc",
+   "ten": "Khóc",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_khoc.jpg",
+   "goi": "HÌNH: khóc"
+  },
+  {
+   "ma": "ve_tay_gian_du",
+   "ten": "Giận dữ",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_gian_du.jpg",
+   "goi": "HÌNH: giận dữ"
+  },
+  {
+   "ma": "ve_tay_yeu_thuong",
+   "ten": "Yêu thương",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_yeu_thuong.jpg",
+   "goi": "HÌNH: yêu thương"
+  },
+  {
+   "ma": "ve_tay_gia_dinh",
+   "ten": "Gia đình",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_gia_dinh.jpg",
+   "goi": "HÌNH: gia đình"
+  },
+  {
+   "ma": "ve_tay_em_be",
+   "ten": "Em bé",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_em_be.jpg",
+   "goi": "HÌNH: em bé"
+  },
+  {
+   "ma": "ve_tay_cho_cung",
+   "ten": "Chó cưng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cho_cung.jpg",
+   "goi": "HÌNH: chó cưng"
+  },
+  {
+   "ma": "ve_tay_meo_cung",
+   "ten": "Mèo cưng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_meo_cung.jpg",
+   "goi": "HÌNH: mèo cưng"
+  },
+  {
+   "ma": "ve_tay_nau_an",
+   "ten": "Nấu ăn",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nau_an.jpg",
+   "goi": "HÌNH: nấu ăn"
+  },
+  {
+   "ma": "ve_tay_tap_gym",
+   "ten": "Tập gym",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tap_gym.jpg",
+   "goi": "HÌNH: tập gym"
+  },
+  {
+   "ma": "ve_tay_bien_du_lich",
+   "ten": "Biển du lịch",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bien_du_lich.jpg",
+   "goi": "HÌNH: biển du lịch"
+  },
+  {
+   "ma": "ve_tay_nui",
+   "ten": "Núi",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nui.jpg",
+   "goi": "HÌNH: núi"
+  },
+  {
+   "ma": "ve_tay_thanh_pho_dem",
+   "ten": "Thành phố đêm",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_thanh_pho_dem.jpg",
+   "goi": "HÌNH: thành phố đêm"
+  },
+  {
+   "ma": "ve_tay_mua",
+   "ten": "Mưa",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_mua.jpg",
+   "goi": "HÌNH: mưa"
+  },
+  {
+   "ma": "ve_tay_nang",
+   "ten": "Nắng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nang.jpg",
+   "goi": "HÌNH: nắng"
+  },
+  {
+   "ma": "ve_tay_sinh_nhat",
+   "ten": "Sinh nhật",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_sinh_nhat.jpg",
+   "goi": "HÌNH: sinh nhật"
+  },
+  {
+   "ma": "ve_tay_hop_qua",
+   "ten": "Hộp quà",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hop_qua.jpg",
+   "goi": "HÌNH: hộp quà"
+  },
+  {
+   "ma": "ve_tay_hoa_tuoi",
+   "ten": "Hoa tươi",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hoa_tuoi.jpg",
+   "goi": "HÌNH: hoa tươi"
   }
  ]
 }

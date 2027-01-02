@@ -1,13 +1,13 @@
-TÊN: Đi Đài du học, cả xóm tưởng tôi giàu
+TÊN: Đi làm xa nhà, cả xóm tưởng tôi giàu
 NHẠC: tươi
 
 CẢNH: sân nhà quê | Cô Tám, Mẹ
-Cô Tám (vui): Thằng Nam đi Đài, chắc tháng gửi về 30 triệu chứ ít à?
+Cô Tám (vui): Thằng Nam đi làm xa, chắc tháng gửi về 30 triệu chứ ít à?
 Mẹ (lo): Ơ, cô nghe ai nói thế?
 NGHĨ (Cô Tám): nhà lầu 4 tầng
 KỂ: Tôi mới sang Đài ba tháng, mà cả xóm đã xây nhà hộ tôi.
 
-CẢNH: ký túc xá, đêm | Nam
+CẢNH: phòng ở chung, đêm | Nam
 [Nam: gọi điện, lo]
 KỂ: Tối đó, mẹ gọi.
 Mẹ (lo): Cô Tám hỏi, bao giờ nhà mình lên tầng hai?
@@ -18,25 +18,25 @@ KỂ: Thật ra tôi cũng từng mơ. Cho đến khi ngồi tính.
 + Làm thêm (196 × 20 giờ × 4 tuần) = 15.680
 KỂ: Trong kỳ học, luật chỉ cho làm tối đa 20 giờ một tuần.
 + Ăn uống, sinh hoạt = -9.000
-+ Ký túc xá = -2.500
++ Phòng ở chung = -2.500
 + Bảo hiểm y tế = -826
 KỂ: Trừ ăn. Trừ ở. Trừ bảo hiểm.
 + Còn lại = 3.354
 KỂ: Còn hơn ba nghìn Đài tệ. Chưa tới ba triệu đồng.
-DẤU: Chưa trừ học phí
-KỂ: Mà đấy là, chưa trừ học phí.
+DẤU: Chưa trừ tiền học
+KỂ: Mà đấy là, chưa trừ tiền học.
 
-CẢNH: phố Đài Loan, đêm | Nam, Tuấn
+CẢNH: phố nơi xa, đêm | Nam, Tuấn
 KỂ: Đúng lúc đó, có người rủ.
 Tuấn (cười): Đi làm chui không? 50 tiếng một tuần, tiền tươi luôn!
 NGHĨ (Nam): nhà lầu 3 tầng
 ĐẾM: 3
 KỂ: Tôi đã nghĩ. Đúng ba giây.
-THẺ: Làm chui mà bị bắt | Phạt 30.000 – 150.000 | Đài tệ | Buộc rời Đài Loan
+THẺ: Làm chui mà bị bắt | Phạt 30.000 – 150.000 | Đài tệ | Buộc rời nơi xa
 KỂ: Bị bắt một lần, là mất cả tiền, lẫn đường học.
 Nam (cười): Thôi, tao còn phải học bài!
 
-CẢNH: ký túc xá, đêm + phòng khách | Nam, Mẹ
+CẢNH: phòng ở chung, đêm + phòng khách | Nam, Mẹ
 [Nam: gọi điện, buồn]
 [Mẹ: gọi điện, buồn]
 KỂ: Tôi kể hết cho mẹ nghe.
@@ -56,5 +56,5 @@ Cô Tám (ngạc nhiên, giật mình): MỘT TRIỆU ĐÔ Á?!
 NGHĨ (Cô Tám): nhà lầu 7 tầng
 KỂ: Thế là cả xóm, lại xây nhà hộ tôi.
 
-KẾT: Đi Đài để học trước, | kiếm tiền sau. | Xóm bạn có cô Tám nào không?
-NGUỒN: Bộ Lao động Đài Loan (lương tối thiểu 2026: 196 Đài tệ/giờ); quy định làm thêm của du học sinh: 20 giờ/tuần trong kỳ học.
+KẾT: Đi làm xa để học trước, | kiếm tiền sau. | Xóm bạn có cô Tám nào không?
+NGUỒN: Bộ Lao động nơi xa (lương tối thiểu 2026: 196 Đài tệ/giờ); quy định làm thêm của người trẻ: 20 giờ/tuần trong kỳ học.

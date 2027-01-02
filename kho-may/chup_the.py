@@ -1,5 +1,5 @@
 """Render thẻ dàn vai máy Kịch tính: python kho-may/chup_the.py
-Đọc tong_tai/nhan_vat.js + tong_tai/kho.js, vẽ từng vai (bỏ nhóm DU HỌC)
+Đọc tong_tai/nhan_vat.js + tong_tai/kho.js, vẽ từng vai (bỏ nhóm XA NHÀ)
 lên nền sạch, ghi kho-may/<ma>.jpg + kho-may/index.json."""
 import json, os
 from playwright.sync_api import sync_playwright
@@ -10,7 +10,7 @@ REPO = os.path.dirname(O)
 HTML = """<!doctype html><meta charset=utf-8><canvas id=c width=432 height=576></canvas>
 <script src="../tong_tai/nhan_vat.js"></script><script src="../tong_tai/kho.js"></script>
 <script>
-window.dsVai = () => KHO.filter(([nhom]) => nhom !== 'DU HỌC')
+window.dsVai = () => KHO.filter(([nhom]) => nhom !== 'XA NHÀ')
   .flatMap(([nhom, L]) => L.map(([ma, ten, c, e]) => ({ ma, ten, nhom, e })));
 window.veThe = (ma, e) => {
   const c = document.getElementById('c'), g = c.getContext('2d');

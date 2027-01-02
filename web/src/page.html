@@ -271,7 +271,7 @@ Lời đọc của Ô, 1–2 câu.
 (một dòng trống)
 ... các Ô tiếp theo ...
 Ô cuối: dòng đầu viết "chữ to | chữ nhỏ @logo" (có chữ trước @logo).
-Không tự thêm @tên hình nào khác (phần mềm tự chọn hình), trừ @logo và 3 kiểu ô đặc biệt dưới đây. Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
+Mỗi Ô nội dung ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ, CHỈ chọn tên có trong KHO HÌNH được gửi kèm và hình phải đúng vật thể/hành động chính của Ô (nói điện thoại/màn hình thì hình phải có điện thoại/màn hình, nói tiền thì hình phải có tiền). Không có hình đúng thì KHÔNG ghi @tên_hình nào (để trống còn hơn chèn bừa). Tuyệt đối không chọn hình học sinh/trường học trừ khi chủ đề đúng là học hành. Ngoài @tên_hình đó, @logo và 3 kiểu ô đặc biệt dưới đây, không tự thêm @ nào khác. Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
 
 3 KIỂU Ô ĐẶC BIỆT (dùng khi hợp nội dung, mỗi video 1–2 ô, mỗi dòng nội dung tối đa 30 ký tự):
 - So sánh 2 thứ (2 lựa chọn, 2 nhân vật, 2 cách làm): dòng đầu "CHỮ TO | chữ nhỏ @sosanh", tiếp theo dòng "- Cột trái | Cột phải" (tên 2 thứ), rồi 2–4 dòng "- Tiêu chí: giá trị trái | giá trị phải", cuối cùng là lời đọc.
@@ -355,7 +355,7 @@ async function copyPrompt() {
 }
 
 // ---------------- đọc kịch bản (giống engine/kichban.py) ----------------
-const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'truong': 'school' };
+const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'bo anh': 'bo_anh' };
 const khongDau = s => s.toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[\u0300-\u036f]/g, '');
 // ChatGPT hay đổi "- " thành "* ", chèn dòng trống sau dòng @sosanh, bọc ``` và **đậm**: đưa về dạng chuẩn (giống don_dep trong engine/kichban.py)
 const donDep = t => t.replace(/\r/g, '').replace(/^[ \t]*```.*$/gm, '').replace(/\*\*/g, '').replace(/^[ \t]*[*●▪◦·][ \t]+/gm, '- ')
@@ -365,10 +365,10 @@ const ITEM_RX = /^\s*(?:[-•✓✔+*●▪◦·]|\u2013)\s+/;
 const KINDS = { sosanh: 'sosanh', so_sanh: 'sosanh', cacbuoc: 'cacbuoc', cac_buoc: 'cacbuoc', timeline: 'cacbuoc', danhsach: 'danhsach', danh_sach: 'danhsach', checklist: 'danhsach' };
 const KIND_TEN = { sosanh: 'Ô so sánh 2 cột', cacbuoc: 'Ô các bước', danhsach: 'Ô danh sách tick' };
 function parse(text) {
-  const out = { title: '', source: '', school: '', blocks: [], warnings: [] };
+  const out = { title: '', source: '', bo_anh: '', blocks: [], warnings: [] };
   const groups = []; let cur = []; let lastMeta = null;
   text = donDep(text).replace(/[\u2060\ufffc\u200b\ufeff]/g, '')
-    .replace(/^((?:TIÊU ĐỀ|TIEU DE|NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:[^\n|]*?)\s+((?:NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:)/gim, '$1\n$2');
+    .replace(/^((?:TIÊU ĐỀ|TIEU DE|NGUỒN|NGUON|GIỌNG|GIONG|BỘ ẢNH|BO ANH)\s*:[^\n|]*?)\s+((?:NGUỒN|NGUON|GIỌNG|GIONG|BỘ ẢNH|BO ANH)\s*:)/gim, '$1\n$2');
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     if (!line.includes('|') && /^(KIỂM TRA|KIEM TRA)\b/.test(line)) break;
@@ -410,48 +410,92 @@ function parse(text) {
   return out;
 }
 const CHUNG = new Set(['người', 'nhân vật', 'câu chuyện', 'video', 'hình']);
+// Khớp ảnh theo vật thể: câu nhắc vật gì thì hình phải có vật đó, không thì để trống.
+// Một từ chung chung (hai, xem, người, bạn...) không bao giờ đủ để chèn hình.
+const KHAI_NIEM = [
+  ['dien_thoai', /dien thoai|may gap|xiaomi|flip|smartphone|man hinh ngoai|selfie/],
+  ['man_hinh', /man hinh/],
+  ['may_tinh', /may tinh|laptop|may vi tinh/],
+  ['tien', /tien|gia ca|chi phi|dang tien|re hon|dat hon|ngan sach|tiet kiem/],
+  ['chup_anh', /chup anh|selfie|camera|may anh/],
+  ['xe', /xe may|o to|xe hoi|xe dap|xe buyt|tau dien|may bay/],
+  ['nha', /ngoi nha|can nha|phong tro|chung cu|biet thu/],
+  ['an_uong', /an uong|mon an|nha hang|quan an|ca phe|tra sua|banh/],
+  ['benh', /benh vien|bac si|kham benh|thuoc|om dau/],
+  ['cuoi', /dam cuoi|le cuoi|co dau|chu re|hon le/],
+  ['lam_viec', /van phong|cong ty|di lam|sep |dong nghiep|luong/],
+  ['gia_dinh', /gia dinh|bo me|cha me|con cai|vo chong/],
+];
+const TRUONG_RX = /hoc_sinh|sinh_vien|truong|lop_hoc|chung_chi|ho_so_xa_nha|phong_o_chung|nuoc_xa|xa_nha|tien_hoc|tien_thuong|vao_hoc|len_may_bay|hoc_tieng|giao_vien|bang_diem|bang_tot_nghiep|the_cu_tru|ho_chieu|giay_to|tu_van|le_phi|don_dang_ky|thu_moi|thu_tuc/;
+const TRUONG_OK = /truong hoc|hoc sinh|sinh vien|hoc tieng|lop hoc/;
+const DUNG = new Set('hai ba bon nam sau bay tam chin muoi nguoi ban minh toi xem nhin noi nghe thay biet muon duoc khong rat cung nhu nhung thi la cua cho voi trong ngoai tren duoi nay do kia ay rat qua lam hon nhat moi cac nhung mot chiec cai con su viec dieu'.split(' '));
+const khaiNiem = t => { const x = t.replace(/uu tien|tien loi|tien con|tien ban|tien phong|tien bo|tien trinh|tien hanh|tien si|cuoi tuan|cuoi thang|cuoi cung|cuoi nam/g, ' '); return KHAI_NIEM.filter(([, rx]) => rx.test(x)).map(([k]) => k); };
 let KIDX = null;
 function buildIdx() {
   const df = {}; KIDX = {};
   for (const name of KHO.names) {
     const m = KHO.meta[name] || {};
-    const kws = (m.tu_khoa || []).map(k => k.toLowerCase().trim()).filter(k => k.length >= 2);
+    const kws = (m.tu_khoa || []).map(k => khongDau(k.toLowerCase().trim())).filter(k => k.length >= 2);
     kws.forEach(k => df[k] = (df[k] || 0) + 1);
-    KIDX[name] = { kws, words: new Set([...name.split('_'), ...(khongDau(m.ten || '').match(/\w+/g) || [])]) };
+    const moTa = khongDau(name.replace(/_/g, ' ') + ' ' + (m.ten || '') + ' ' + kws.join(' '));
+    KIDX[name] = { kws, ten: m.ten || name.replace(/_/g, ' '), moTa,
+      words: new Set(moTa.match(/\w+/g) || []), khai: new Set(khaiNiem(moTa)),
+      truong: TRUONG_RX.test(name) || TRUONG_RX.test(moTa.replace(/ /g, '_')) };
   }
   for (const it of Object.values(KIDX)) it.w = Object.fromEntries(it.kws.map(k => [k, (CHUNG.has(k) ? 0.35 : 1) / (1 + df[k] / 14)]));
 }
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function hasWord(text, kw) { return new RegExp('(^|[^\\p{L}\\p{N}])' + esc(kw) + '($|[^\\p{L}\\p{N}])', 'u').test(text); }
-function pick(b, used, school) {
-  const photos = ((KHO && KHO.truong) || {})[school] || [];
+function diemHinh(name, big, say, used) {
+  const it = KIDX[name]; if (!it) return -1;
+  const text = big + ' ' + say, khai = khaiNiem(text);
+  if (it.truong) return -1;              // hình trường học không chèn vào chủ đề khác
+  if (/\bsim\b/.test(it.moTa) && !/\bsim\b/.test(text)) return -1; // hình SIM không phải hình điện thoại
+  if (/khan cap|cap cuu/.test(it.moTa) && !/khan cap|cap cuu|nguy hiem/.test(text)) return -1;
+  const chungKhai = khai.filter(k => it.khai.has(k));
+  if ((khai.includes('dien_thoai') || khai.includes('man_hinh')) && it.khai.has('may_tinh') && !khai.includes('may_tinh')) return -1;
+  if (khai.includes('may_tinh') && it.khai.has('dien_thoai') && !khai.includes('dien_thoai')) return -1;
+  let sc = chungKhai.length * 3, cum = 0;
+  for (const kw of it.kws) {
+    if (!hasWord(text, kw)) continue;
+    if (kw.split(' ').length >= 2) cum++;
+    sc += (hasWord(big, kw) ? 4 : 1.6) * it.w[kw] * (1 + Math.min(kw.split(' ').length, 3) * 0.4);
+  }
+  const words = [...new Set((text.match(/\w+/g) || []).filter(w => w.length > 2 && !DUNG.has(w)))];
+  const trung = words.filter(w => it.words.has(w));
+  if (trung.length >= 2) sc += 0.4 * trung.length;                // 1 từ trùng lẻ tẻ thì bỏ qua
+  const chinh = khai.filter(k => ['dien_thoai', 'man_hinh', 'may_tinh', 'chup_anh'].includes(k));
+  if (chinh.length && !chinh.some(k => it.khai.has(k)) && !cum) return -1;  // vật chính (điện thoại/màn hình) phải có trong hình
+  if (khai.length && !chungKhai.length && !cum) return -1;        // câu có vật thể mà hình không có vật đó
+  if (used.includes(name)) sc *= 0.05;
+  return sc;
+}
+function pick(b, used, boAnh) {
+  const photos = ((KHO && KHO.rieng) || {})[boAnh] || [];
   pick.score = 99;
-  if (b.img && b.img.includes('/')) return b.img.startsWith('truong/') ? b.img : 'truong/' + b.img;
-  if (b.img) { const f = photos.find(x => x.replace(/\.[^.]+$/, '') === b.img); if (f) return `truong/${school}/${f}`; }
-  if (b.img && KIDX[b.img]) return b.img;
+  if (b.img === 'trong') { pick.score = 0; return null; }          // người dùng chọn để trống
+  if (b.img && b.img.includes('/')) return b.img.startsWith('anh_rieng/') ? b.img : 'anh_rieng/' + b.img;
+  if (b.img) { const f = photos.find(x => x.replace(/\.[^.]+$/, '') === b.img); if (f) return `anh_rieng/${boAnh}/${f}`; }
+  const big = khongDau((b.big + ' ' + b.small).toLowerCase()), say = khongDau(b.say.toLowerCase());
+  if (b.img && KIDX[b.img]) {                                      // @hình Claude/người dùng chọn: vẫn phải qua kiểm tra khớp
+    const sc = diemHinh(b.img, big, say, []);
+    if (sc >= 1.2) { pick.score = Math.max(sc, 2.2); return b.img; }
+  }
   if (photos.length) {
-    const text = khongDau(b.big + ' ' + b.small + ' ' + b.say);
+    const text = big + ' ' + say;
     for (const f of photos) {
-      const words = f.replace(/\.[^.]+$/, '').split('_').filter(w => w.length > 2 && w !== 'anh' && w !== 'logo' && w !== 'truong');
-      const p = `truong/${school}/${f}`;
-      if (!/logo/.test(f) && !used.includes(p) && words.some(w => text.includes(w))) return p;
+      const words = f.replace(/\.[^.]+$/, '').split('_').filter(w => w.length > 3 && !DUNG.has(w) && w !== 'anh' && w !== 'logo' && w !== 'anh_rieng');
+      const p = `anh_rieng/${boAnh}/${f}`;
+      if (!/logo/.test(f) && !used.includes(p) && words.filter(w => text.includes(w)).length >= 2) return p;
     }
   }
-  const big = (b.big + ' ' + b.small).toLowerCase(), say = b.say.toLowerCase();
-  const words = (khongDau(big + ' ' + say).match(/\w+/g) || []).filter(w => w.length > 2);
   let best = null, score = 0;
-  for (const [name, it] of Object.entries(KIDX)) {
-    let sc = 0;
-    for (const kw of it.kws) {
-      if (!hasWord(big + ' | ' + say, kw)) continue;
-      sc += (hasWord(big, kw) ? 4 : 1.6) * it.w[kw] * (1 + Math.min(kw.split(' ').length, 3) * 0.4);
-    }
-    sc += 0.25 * words.filter(w => it.words.has(w)).length;
-    if (used.includes(name)) sc *= 0.05;
+  for (const name of Object.keys(KIDX)) {
+    const sc = diemHinh(name, big, say, used);
     if (sc > score) { best = name; score = sc; }
   }
   pick.score = score;
-  return best || 'tu_van_giai_thich';
+  return score >= 2.2 ? best : null;                               // không đủ khớp thì trống, không chèn bừa
 }
 pick.score = 99;
 const VN_OK = new Set(['Hai', 'Ba', 'Nam', 'Theo', 'Con', 'Cho', 'Khi', 'Thi', 'Tim', 'Vi', 'Do', 'Ai', 'Anh', 'Em', 'Mai', 'Nay', 'Sau', 'Hoa', 'Lan', 'Tin', 'In', 'Bao', 'Hay', 'Ban', 'Toi', 'Chi', 'Co', 'Sang', 'Tu', 'Ca', 'Ra', 'Vao', 'Da', 'Ta', 'Nhu', 'Quang', 'Han', 'Long', 'Minh', 'Linh', 'Phuong', 'Thu', 'Thanh', 'Trung', 'Bac', 'Dong', 'Tay', 'Ninh', 'Giang', 'Yen', 'Ha', 'Hai Duong']);
@@ -491,7 +535,7 @@ function preview() {
   const words = blocks.reduce((n, b) => n + b.say.split(/\s+/).filter(Boolean).length, 0);
   const sec = Math.round(words / 4.2 + blocks.length * 0.35 + 4);
   $('stat').innerHTML = blocks.length ? `<b>${blocks.length} Ô</b> · khoảng <b>${sec < 60 ? sec + ' giây' : Math.floor(sec / 60) + ' phút ' + (sec % 60) + ' giây'}</b>` +
-    (d.title ? ` · ${d.title}` : '') + (d.school ? ` · <b>${escH(d.school)}</b>` : '') + (blocks.some(b => b.cta) ? '' : ' · <span class="muted">chưa có Ô kết @logo, máy sẽ tự thêm</span>') : '';
+    (d.title ? ` · ${d.title}` : '') + (d.bo_anh ? ` · <b>${escH(d.bo_anh)}</b>` : '') + (blocks.some(b => b.cta) ? '' : ' · <span class="muted">chưa có Ô kết @logo, máy sẽ tự thêm</span>') : '';
   const target = lenSeconds();
   let lenWarn = '';
   if (blocks.length >= 2 && Math.abs(sec - target) > Math.max(10, target * 0.2)) {
@@ -518,16 +562,17 @@ function preview() {
       <div class="say" style="color:var(--ink)">${b.items.map((t, j) => (b.kind === 'sosanh' && j === 0 ? '<b>' + escH(t) + '</b>' : (b.kind === 'cacbuoc' ? (b.kind === 'sosanh' ? j : j + 1) + '. ' : b.kind === 'danhsach' ? '☑ ' : '• ') + escH(t))).join('<br>')}</div>
       <div class="say">🔊 ${escH(b.say)}</div><button class="btn ghost" style="margin:8px 0 2px" onclick="moCanh(${i})">Sửa Ô này</button></div></div>`;
     }
-    const img = b.cta ? null : pick(b, used, d.school); used.push(img);
-    const thieu = img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN);
+    const img = b.cta ? null : pick(b, used, d.bo_anh); used.push(img);
+    const thieu = !b.cta && (!img || (!img.startsWith('anh_rieng/') && pick.score < MISS_MIN));
     if (thieu) dsThieu.push({ i, big: b.big, small: b.small, say: b.say });
-    const src = img && img.startsWith('truong/') ? `/img/a/${img}` : HINH_MOI[img] || `/img/kho/${img}.png`;
-    return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
-      <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
+    const src = img && img.startsWith('anh_rieng/') ? `/img/a/${img}` : HINH_MOI[img] || `/img/kho/${img}.png`;
+    return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : `<div style="width:92px;height:70px;flex:none;border-radius:8px;background:#e8eeff;color:#555;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px">${b.cta ? 'Ô kết' : 'Chưa có hình hợp'}</div>`}
+      <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ' · để trống'}</div>
       <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
       <button class="btn ghost" style="margin:8px 0 2px" onclick="moCanh(${i})">Sửa Ô này</button>
       ${thieu ? `<div class="thieu">Chưa có hình hợp · <a href="#" onclick="missFromCell(${i});return false">chép câu lệnh vẽ hình này</a></div>` : ''}
-      ${img ? `<select onchange="setImg(${i}, this.value)"><option value="">Đổi hình...</option>${KHO.names.map(n => `<option>${n}</option>`).join('')}</select>` : ''}</div></div>`;
+      ${b.cta ? '' : `<div><input type="text" placeholder="Đổi hình: gõ tìm (điện thoại, tiền, cưới...)" oninput="timHinh(${i}, this)" style="max-width:420px">
+      <div id="timHinh${i}"></div></div>`}</div></div>`;
   }).join('');
   O_THIEU = dsThieu; O_DUNG = used.filter(Boolean); goiMayO();
   window.capCanh && capCanh();
@@ -562,9 +607,9 @@ function tachO(s) {
 const ANH_RIENG = 'anh_cua_toi', LOAI_O = /@(?:sosanh|so_sanh|cacbuoc|cac_buoc|timeline|danhsach|danh_sach|checklist|logo)\b/i;
 window.CANH = { o: 'script', don: 'Ô', tach: tachO, doi: () => preview(), ten: c => c.split('\n')[0].replace(/\s*@\S+/g, ''), trich: c => c.split('\n').slice(1).join(' '), choDoi: c => !LOAI_O.test(c.split('\n')[0]),
   anh: (c, i) => { const h = document.querySelectorAll('#cells .cell')[i], m = h && h.querySelector('img'); return m && !m.src.startsWith('data:') ? m.src : ''; },
-  kho: () => [...((KHO.truong || {})[ANH_RIENG] || []).map(f => ({ ten: f.replace(/\.[^.]+$/, '').replace(/_/g, ' '), v: `truong/${ANH_RIENG}/${f}`, src: `/img/a/truong/${ANH_RIENG}/${f}` })), ...KHO.names.map(n => ({ ten: (KHO.meta[n] && KHO.meta[n].ten) || n.replace(/_/g, ' '), k: ((KHO.meta[n] || {}).tu_khoa || []).join(' '), v: n, src: `/img/kho/${n}.png` }))],
+  kho: () => [...((KHO.rieng || {})[ANH_RIENG] || []).map(f => ({ ten: f.replace(/\.[^.]+$/, '').replace(/_/g, ' '), v: `anh_rieng/${ANH_RIENG}/${f}`, src: `/img/a/anh_rieng/${ANH_RIENG}/${f}` })), ...KHO.names.map(n => ({ ten: (KHO.meta[n] && KHO.meta[n].ten) || n.replace(/_/g, ' '), k: ((KHO.meta[n] || {}).tu_khoa || []).join(' '), v: n, src: `/img/kho/${n}.png` }))],
   datHinh: (c, v) => { const L = c.split('\n'), m = L[0].match(/^(.*?)\s*@[A-Za-z0-9_.\/-]+\s+([^@|].*)$/); if (m) L.splice(0, 1, m[1], m[2]); L[0] = L[0].replace(/\s*@[A-Za-z0-9_.\/-]+/g, '') + ' @' + v; return L.join('\n'); },
-  tai: async (d, ten) => { const nm = khongDau(ten).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40); await api('/api/truong-anh', { method: 'POST', body: JSON.stringify({ school: ANH_RIENG, name: nm, b64: d.split(',')[1] }) }); const A = (KHO.truong = KHO.truong || {})[ANH_RIENG] = (KHO.truong[ANH_RIENG] || []); if (!A.includes(nm + '.jpg')) A.push(nm + '.jpg'); return `truong/${ANH_RIENG}/${nm}.jpg`; },
+  tai: async (d, ten) => { const nm = khongDau(ten).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40); await api('/api/anh-rieng', { method: 'POST', body: JSON.stringify({ boAnh: ANH_RIENG, name: nm, b64: d.split(',')[1] }) }); const A = (KHO.rieng = KHO.rieng || {})[ANH_RIENG] = (KHO.rieng[ANH_RIENG] || []); if (!A.includes(nm + '.jpg')) A.push(nm + '.jpg'); return `anh_rieng/${ANH_RIENG}/${nm}.jpg`; },
   ghiHinh: () => 'Hình tải lên hiện như ảnh chụp dán lên bảng.', moi: () => 'Chữ to mới | chữ nhỏ\nViết lời đọc mới ở đây.', viDu: 'Muốn sửa gì? Ví dụ: câu hỏi mở đầu gây tò mò hơn', goiY: ['Dễ hiểu hơn', 'Ngắn gọn hơn', 'Gây tò mò hơn', 'Thân thiện hơn'],
   luat: () => `- Dạng của một Ô: dòng đầu "CHỮ TO | chữ nhỏ" (chữ to dưới 20 ký tự, chữ nhỏ dưới 30 ký tự), các dòng sau là lời đọc 1 đến 2 câu.
 - Giữ nguyên phần @tên_hình ở cuối dòng đầu nếu có. Không để dòng trống bên trong Ô.
@@ -585,6 +630,16 @@ function setImg(i, name) {
     if (!inBlock) { inBlock = true; gi++; if (gi === i) { const mm = lines[k].match(/^(.*?)\s*(@[A-Za-z0-9_./-]+)\s+([^@|].*)$/); lines[k] = mm ? mm[1].replace(/\s*@[A-Za-z0-9_./-]+/g, '') + ' @' + name + '\n' + mm[3] : lines[k].replace(/\s*@[A-Za-z0-9_./-]+/g, '') + ' @' + name; break; } }
   }
   $('script').value = lines.join('\n'); preview();
+}
+function timHinh(i, inp) {
+  const q = khongDau(inp.value.trim()), hop = $('timHinh' + i);
+  if (!q) { hop.innerHTML = ''; return; }
+  const ds = KHO.names.filter(n => { const it = KIDX[n]; return it && (khongDau(n.replace(/_/g, ' ')).includes(q) || khongDau(it.ten).includes(q) || it.kws.some(k => k.includes(q))); }).slice(0, 24);
+  hop.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+    <button class="chip" onclick="setImg(${i}, 'trong')">Để trống</button>
+    ${ds.map(n => `<button class="chip" style="display:flex;align-items:center;gap:6px" onclick="setImg(${i}, '${n}')">
+      <img src="${HINH_MOI[n] || '/img/kho/' + n + '.png'}" loading="lazy" style="width:44px;height:34px;object-fit:contain;background:#fff;border-radius:5px">${escH((KIDX[n] && KIDX[n].ten) || n)}</button>`).join('') || '<span class="muted">Không thấy hình nào khớp.</span>'}
+  </div>`;
 }
 function useSample() { $('script').value = SAMPLE; preview(); }
 
@@ -806,8 +861,8 @@ function missAdd(t, y) {
 function missRecord(script) {
   const d = parse(script), used = [];
   d.blocks.filter(b => (b.say || b.big) && !b.kind).forEach(b => {
-    const img = b.cta ? null : pick(b, used, d.school); used.push(img);
-    if (img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN)) missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
+    const img = b.cta ? null : pick(b, used, d.bo_anh); used.push(img);
+    if (!img || (!img.startsWith('anh_rieng/') && pick.score < MISS_MIN)) missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
   });
 }
 function missRender() {
@@ -979,11 +1034,11 @@ async function loadVoices() {
   let g; try { g = await api('/api/giong'); } catch (e) { return; }
   const sel = $('voice'), keep = localStorage.getItem('hdvt_voice') || sel.value;
   let html = '<optgroup label="Tự chọn"><option value="auto:nam">Nam (tự chọn giọng Bắc)</option><option value="auto:nu">Nữ (tự chọn giọng Bắc)</option></optgroup>';
-  if (g.clones.length) html += '<optgroup label="Giọng nhân bản">' + g.clones.map(c => `<option value="clone:${escH(c)}">${escH(c.replace(/\.[^.]+$/, '').replace(/_/g, ' '))}</option>`).join('') + '</optgroup>';
-  if (g.voices.length) html += '<optgroup label="Giọng VieNeu">' + g.voices.map(v => `<option value="${escH(v)}">${escH(v)}</option>`).join('') + '</optgroup>';
+  if ((g.clones||[]).length) html += '<optgroup label="Giọng nhân bản">' + g.clones.map(c => `<option value="clone:${escH(c)}">${escH(c.replace(/\.[^.]+$/, '').replace(/_/g, ' '))}</option>`).join('') + '</optgroup>';
+  if ((g.voices||[]).length) html += '<optgroup label="Giọng VieNeu">' + g.voices.map(v => `<option value="${escH(v)}">${escH(v)}</option>`).join('') + '</optgroup>';
   sel.innerHTML = html;
   if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
-  $('voiceNote').textContent = g.voices.length ? `${g.voices.length} giọng VieNeu` : 'Danh sách đầy đủ các giọng VieNeu sẽ hiện sau khi tạo xong video đầu tiên.';
+  $('voiceNote').textContent = (g.voices||[]).length ? `${(g.voices||[]).length} giọng VieNeu` : 'Danh sách đầy đủ các giọng VieNeu sẽ hiện sau khi tạo xong video đầu tiên.';
 }
 let NT_POLL = null;
 async function loadNt() {

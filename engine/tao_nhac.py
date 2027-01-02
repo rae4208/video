@@ -215,7 +215,7 @@ def bai_nhe_nhang():
 
 
 def bai_tuoi_sang():
-    """Tươi sáng (học bổng, tin vui, đi làm): ukulele gảy rải + vỗ tay nhẹ."""
+    """Tươi sáng (tiền thưởng học, tin vui, đi làm): ukulele gảy rải + vỗ tay nhẹ."""
     s = Song(100, 16)
     prog = [('C E G', 'C'), ('G B D', 'G'), ('A C E', 'A'), ('F A C', 'F')]
     pat = [0, 1, 2, 1, 0, 1, 2, 1]
@@ -262,8 +262,8 @@ def bai_tram_lang():
 
 
 BAI = {
-    'nhe_nhang': ('Nhẹ nhàng (mặc định)', 'Piano ấm, trống rất nhẹ. Hợp đa số video kiến thức du học.', bai_nhe_nhang),
-    'tuoi_sang': ('Tươi sáng', 'Ukulele vui tươi. Hợp tin vui: học bổng, đỗ visa, đi làm.', bai_tuoi_sang),
+    'nhe_nhang': ('Nhẹ nhàng (mặc định)', 'Piano ấm, trống rất nhẹ. Hợp đa số video kiến thức xa nhà.', bai_nhe_nhang),
+    'tuoi_sang': ('Tươi sáng', 'Ukulele vui tươi. Hợp tin vui: tiền thưởng học, đỗ giấy tờ, đi làm.', bai_tuoi_sang),
     'tram_lang': ('Trầm lắng', 'Nền dày, chậm. Hợp video lưu ý, cảnh báo, chuyện thật.', bai_tram_lang),
 }
 

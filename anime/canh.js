@@ -86,5 +86,5 @@ function ve(t){const g=G0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const ta=M
   dai(g,cx,cy+250,430,560,t,false,['#ffd23a','#fff','#ff5a2a','#fff3c0','#ff2f6e']);
   const d=dang({yaw:Math.PI-.22+Math.sin(a*1.4)*.05,x:6,y:Y,z:3.4,than:[-.10,-.12,-.05],dau:[-.14,.12,-.06+Math.sin(a*5)*.02],tayT:[.1,1.15+Math.sin(a*6)*.05,.5],tayP:[2.95,-.62,.12],chanT:[.95,.08,1.75],chanP:[-.22,.14,.85,.5],hc:1});
   g.drawImage(N.ve(cam,d,matNguoi('het'),{vien:6}),0,0);dai(g,cx,cy+250,430,560,t,true,['#ffd23a','#fff','#ff5a2a','#fff3c0','#ff2f6e']);co(g,cam,t,.5,3.42,{khong:1,cao:.8});canhHoa(g,t*1.5,1.3);phu(g);
-  if(q<.12){g.globalAlpha=1-q/.12;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalAlpha=1;}const k=q-.25;if(k>0){const z=k<.16?tr(2.2,1,mem(k/.16)):1+Math.sin(t*6)*.008;g.globalAlpha=kep(k/.08);chu(g,'ĐẬU VISA RỒI!',540,250,118,'#ffe14a',{k:z});g.globalAlpha=1;}if(q>1.3){g.globalAlpha=mem((q-1.3)/.3);chu(g,'Mẹ ơi, con đi được rồi!',540,1755,64,'#fff');g.globalAlpha=1;}
+  if(q<.12){g.globalAlpha=1-q/.12;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalAlpha=1;}const k=q-.25;if(k>0){const z=k<.16?tr(2.2,1,mem(k/.16)):1+Math.sin(t*6)*.008;g.globalAlpha=kep(k/.08);chu(g,'ĐẬU GIẤY TỜ RỒI!',540,250,118,'#ffe14a',{k:z});g.globalAlpha=1;}if(q>1.3){g.globalAlpha=mem((q-1.3)/.3);chu(g,'Mẹ ơi, con đi được rồi!',540,1755,64,'#fff');g.globalAlpha=1;}
  }return C;}

@@ -19,12 +19,12 @@ CÁCH LÀM:
 
 DANH SÁCH (mã | tên | cảnh cần vẽ):
 cho_dem | Chợ đêm | chợ đêm đông vui, hai dãy xe đồ ăn có mái che sọc đỏ trắng, đèn lồng đỏ giăng ngang, khói bếp, mặt đường loáng ánh đèn
-pho_dai | Phố đêm | con phố ban đêm sau mưa, dãy nhà ống có hàng hiên, biển hiệu đèn neon dọc, xe máy đỗ hai bên, vũng nước phản chiếu
-pho_dai_ngay | Phố ban ngày | phố ban ngày, hàng hiên có cột, xe máy đỗ thành hàng, cục nóng điều hòa, cây bàng nhỏ
-ngo_dai | Ngõ nhỏ | ngõ hẹp buổi chiều, tường ốp gạch cũ, chậu cây, dây điện, quần áo phơi trên cao, nắng xiên
-dai_bac_101 | Tháp cao thành phố | đại lộ rộng lúc hoàng hôn, tòa tháp cao nhiều tầng hình đốt tre ở chính giữa phía xa, hàng cây hai bên
+pho_dem_lon | Phố đêm | con phố ban đêm sau mưa, dãy nhà ống có hàng hiên, biển hiệu đèn neon dọc, xe máy đỗ hai bên, vũng nước phản chiếu
+pho_ngay_lon | Phố ban ngày | phố ban ngày, hàng hiên có cột, xe máy đỗ thành hàng, cục nóng điều hòa, cây bàng nhỏ
+ngo_nho | Ngõ nhỏ | ngõ hẹp buổi chiều, tường ốp gạch cũ, chậu cây, dây điện, quần áo phơi trên cao, nắng xiên
+thap_cao | Tháp cao thành phố | đại lộ rộng lúc hoàng hôn, tòa tháp cao nhiều tầng hình đốt tre ở chính giữa phía xa, hàng cây hai bên
 pho_mua_bao | Phố ngày mưa bão | phố vắng trong bão, cửa cuốn đóng, cây nghiêng, nước chảy trên đường, trời xám
-ga_dai_bac | Sảnh ga tàu | sảnh ga lớn trần cao, sàn ca rô đen trắng, bảng giờ tàu, dãy cửa soát vé
+ga_tau_lon | Sảnh ga tàu | sảnh ga lớn trần cao, sàn ca rô đen trắng, bảng giờ tàu, dãy cửa soát vé
 san_ga | Sân ga | sân ga tàu điện ban ngày, vạch vàng dưới chân, mái che, đường ray, đồng hồ treo
 tau_dien | Trong tàu điện | bên trong toa tàu điện sạch sẽ ban ngày, ghế xanh hai bên, tay vịn vòng, lối đi giữa trống, cửa sổ nhìn ra thành phố
 tau_dem | Chuyến tàu đêm | trong toa tàu đêm vắng không một bóng người, đèn trắng lạnh, cửa sổ tối có đèn thành phố lướt qua
@@ -35,11 +35,11 @@ san_truong | Sân trường đại học | khuôn viên trường, tòa nhà g�
 lop_hoc | Lớp học | lớp học, bảng xanh có vài chữ đơn giản, bục giảng, bàn ghế dạt hai bên, nắng qua cửa sổ
 thu_vien | Thư viện | thư viện yên tĩnh, kệ sách cao hai bên, bàn dài có đèn bàn màu xanh, cửa sổ lớn phía cuối
 can_tin | Căn tin trường | nhà ăn sinh viên, quầy đồ ăn có khay inox phía sau, dãy bàn ghế hai bên
-hanh_lang_ktx | Hành lang ký túc xá | hành lang ký túc xá ban đêm, dãy cửa phòng, giá giày dép, đèn tuýp, cửa sổ cuối hành lang
-phong_tro_dai | Phòng trọ | phòng trọ một người rất nhỏ ban đêm, giường đơn, bàn học có đèn, tủ lạnh mini, cửa sổ nhìn ra biển hiệu neon, quần áo treo
+hanh_lang_phong_o | Hành lang phòng ở chung | hành lang phòng ở chung ban đêm, dãy cửa phòng, giá giày dép, đèn tuýp, cửa sổ cuối hành lang
+phong_tro_nho | Phòng trọ | phòng trọ một người rất nhỏ ban đêm, giường đơn, bàn học có đèn, tủ lạnh mini, cửa sổ nhìn ra biển hiệu neon, quần áo treo
 cua_hang | Cửa hàng tiện lợi | bên trong cửa hàng tiện lợi sáng đèn, kệ hàng hai bên, tủ nước, quầy thu ngân, nồi trứng luộc trà
 quan_tra_sua | Quán trà sữa | quán trà sữa nhỏ, quầy gỗ có bình trà và ly nhựa, bảng thực đơn hình vẽ, đèn vàng
-quan_an_dai | Quán ăn | quán mì bình dân, bàn ghế gỗ hai bên, nồi nước dùng bốc khói, đèn lồng, thực đơn giấy đỏ trên tường
+quan_an_nho | Quán ăn | quán mì bình dân, bàn ghế gỗ hai bên, nồi nước dùng bốc khói, đèn lồng, thực đơn giấy đỏ trên tường
 bep_quan | Bếp quán ăn | bếp sau của quán ăn, bồn rửa đầy bát đĩa, bếp ga chảo lớn, kệ inox, hơi nước mờ
 tiem_giat | Tiệm giặt tự động | tiệm giặt tự động ban đêm sáng trắng, hai dãy máy giặt cửa tròn, ghế nhựa chờ, cửa kính nhìn ra phố
 xuong_thuc_pham | Xưởng thực phẩm | xưởng làm cơm hộp sạch, băng chuyền inox, khay thức ăn, đèn trắng, cuộn màng bọc
@@ -47,8 +47,8 @@ kho_dong_hang | Kho đóng hàng | kho giao hàng ban đêm, thùng các tông c
 cong_truong | Công trường | công trường xây dựng ban ngày, giàn giáo, cột bê tông, đống gạch, máy trộn, cần cẩu xa
 nong_trai | Nông trại | ruộng rau xanh thẳng hàng, nhà lưới, núi xa có mây, sáng sớm, sọt rau xếp bên lối đi
 doi_che | Đồi chè | đồi chè bậc thang trên núi cao, biển mây, mặt trời lên, lối đi đất ở giữa
-den_dai | Đền chùa | sân đền thờ mái cong chạm rồng, lư hương lớn bốc khói lệch sang bên, đèn lồng đỏ, trời chiều
-bien_dai | Bờ biển | bãi biển hoàng hôn, sóng nhẹ, vách đá xa, lối cát trống ở giữa, thuyền nhỏ
+den_lon | Đền chùa | sân đền thờ mái cong chạm rồng, lư hương lớn bốc khói lệch sang bên, đèn lồng đỏ, trời chiều
+bien_lon | Bờ biển | bãi biển hoàng hôn, sóng nhẹ, vách đá xa, lối cát trống ở giữa, thuyền nhỏ
 thap_phan | Phố cổ thả đèn trời | phố cổ trên núi ban đêm, đường ray chạy giữa phố, đèn trời bay trên cao, đèn lồng đỏ, nhà gỗ
 san_thuong | Sân thượng đêm | sân thượng chung cư cũ ban đêm, bồn nước inox, dây phơi trống, lan can, thành phố lấp lánh đèn
 cau_vuot | Cầu vượt đêm | cầu vượt đi bộ ban đêm, lan can hai bên, vệt đèn xe phía dưới, tòa nhà cao xung quanh
@@ -57,7 +57,7 @@ buu_dien | Bưu điện | bên trong bưu điện, quầy màu xanh lá, thùng 
 ngan_hang | Ngân hàng | sảnh ngân hàng, quầy giao dịch có vách kính, máy lấy số, ghế chờ, cây cảnh
 so_di_dan | Phòng làm thủ tục | phòng làm thủ tục giấy tờ, quầy có số, bảng điện tử, ghế chờ thành hàng, kệ tờ khai
 san_bay | Sân bay | sảnh chờ sân bay, tường kính lớn nhìn ra máy bay, ghế chờ hai bên, nắng sớm, bảng giờ bay
-dai_su_quan | Phòng phỏng vấn | phòng phỏng vấn trang trọng, quầy kính, ghế chờ, đồng hồ, cờ nhỏ, không khí nghiêm
+phong_phong_van | Phòng phỏng vấn | phòng phỏng vấn trang trọng, quầy kính, ghế chờ, đồng hồ, cờ nhỏ, không khí nghiêm
 lop_tieng_viet | Lớp học buổi tối | lớp học nhỏ buổi tối, bảng trắng, bàn gỗ dạt hai bên, quạt trần, bản đồ
 truong_cap3 | Trường cấp ba | sân trường cấp ba Việt Nam, dãy nhà vàng hai tầng, cây phượng nở đỏ, cột cờ, ghế đá
 bep_nha | Bếp nhà quê | gian bếp nhà quê miền Bắc, bếp ga cũ, chạn bát, rổ rau, cửa sổ nhìn ra vườn chuối, nắng chiều

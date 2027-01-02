@@ -8,7 +8,7 @@ sys.path.insert(0, HERE)
 from lam_video import FF, clean_say  # noqa: E402
 
 CAU = ('Xin chào, đây là giọng đọc mẫu của xưởng video. '
-       'Học bổng Bộ Giáo dục Đài Loan hỗ trợ tối đa bốn mươi nghìn Đài tệ mỗi học kỳ. Comment cho mình biết nhé!')
+       'Tiền thưởng học Bộ Giáo dục nơi xa hỗ trợ tối đa bốn mươi nghìn Đài tệ mỗi học kỳ. Comment cho mình biết nhé!')
 
 
 def main(out):

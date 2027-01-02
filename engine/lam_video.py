@@ -563,7 +563,9 @@ def build_cell(b, k, ox, oy, used_color):
         return build_special(b, k, ox, oy)
     if b['cta']:
         its, (iw, ih) = logo_items()
-    elif b['image'].startswith('truong/'):
+    elif not b.get('image'):                       # ô không có hình hợp: để trống, chỉ chữ trên bảng
+        its, (iw, ih) = [], (0, 0)
+    elif b['image'].startswith('anh_rieng/'):
         its, (iw, ih) = photo_items(b['image'], k)
     else:
         its, (iw, ih) = kho_items(b['image'], 600, color=used_color)
@@ -1126,9 +1128,9 @@ def make_cover(b, title, outpath):
     d = ImageDraw.Draw(im)
     # nhãn chủ đề
     t = KB.khong_dau(title + ' ' + b['say'])
-    tag = 'DU HỌC ĐÀI LOAN' if 'dai loan' in t else ('DU HỌC HÀN QUỐC' if ('han quoc' in t or 'topik' in t) else 'CHUYỆN DU HỌC')
-    if b.get('image', '').startswith('truong/') or re.search(r'\btap \d+', t):
-        tag = 'MỖI NGÀY MỘT TRƯỜNG'
+    tag = 'REVIEW THẬT' if re.search(r'review|danh gia|trai nghiem', t) else 'KỂ CHUYỆN ĐỜI THƯỜNG'
+    if re.search(r'\btap \d+', t):
+        tag = 'MỖI NGÀY MỘT TẬP'
     f = F(46, 'ExtraBold'); tw = d.textlength(tag, font=f)
     d.rounded_rectangle(((W - tw) / 2 - 32, 292, (W + tw) / 2 + 40, 382), radius=38, fill=(60, 48, 32, 70))
     d.rounded_rectangle(((W - tw) / 2 - 36, 286, (W + tw) / 2 + 36, 376), radius=38, fill=BLUE + (255,))
@@ -1146,7 +1148,7 @@ def make_cover(b, title, outpath):
         im.alpha_composite(Image.fromarray(ul), ((W - ul.shape[1]) // 2, y - 26)); y += 30
     # hình màu: phóng to lấp phần dưới, có quầng màu sau lưng
     if b.get('image') and b['image'] != 'logo' and not b['image'].startswith('@'):
-        pic = Image.open(A + (b['image'] if b['image'].startswith('truong/') else 'kho/' + b['image'] + '.png')).convert('RGBA')
+        pic = Image.open(A + (b['image'] if b['image'].startswith('anh_rieng/') else 'kho/' + b['image'] + '.png')).convert('RGBA')
         room = 1640 - y - 16
         k = min(960 / pic.width, room / pic.height)
         if k > 0.2:
@@ -1258,18 +1260,18 @@ def make(job, outdir):
     cta = [b for b in blocks if b['cta']][-1]
     blocks = [b for b in blocks if not b['cta']] + [cta]           # ô kết luôn ở cuối
     used = []
-    school = d.get('school') or job.get('school') or ''
+    bo_anh = d.get('bo_anh') or job.get('bo_anh') or ''
     for b in blocks:
-        b['image'] = 'logo' if b['cta'] else ('@' + b['kind'] if b.get('kind') else KB.pick_image(b, used, school))
+        b['image'] = 'logo' if b['cta'] else ('@' + b['kind'] if b.get('kind') else KB.pick_image(b, used, bo_anh))
         used.append(b['image'])
-    if school:                                                     # ảnh thật chưa dùng: đặt vào các ô chưa có ảnh trường
-        rest = [p['file'] for p in KB.school_photos(school).values() if p['file'] not in used and not p['logo']]
-        if rest and not blocks[0].get('img') and not blocks[0].get('kind') and not blocks[0]['image'].startswith('truong/'):
+    if bo_anh:                                                     # ảnh thật chưa dùng: đặt vào các ô chưa có ảnh riêng
+        rest = [p['file'] for p in KB.anh_rieng_photos(bo_anh).values() if p['file'] not in used and not p['logo']]
+        if rest and not blocks[0].get('img') and not blocks[0].get('kind') and not (blocks[0]['image'] or '').startswith('anh_rieng/'):
             blocks[0]['image'] = rest.pop(0)                       # mở đầu bằng ảnh thật của trường
         for i, b in enumerate(blocks[1:-1], start=1):
             if not rest:
                 break
-            if not b.get('img') and not b.get('kind') and not b['image'].startswith('truong/') and i % 3 == 1:
+            if not b.get('img') and not b.get('kind') and not (b['image'] or '').startswith('anh_rieng/') and i % 3 == 1:
                 b['image'] = rest.pop(0)
     log('Số ô:', len(blocks))
     # ---- giọng đọc

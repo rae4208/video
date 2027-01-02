@@ -60,7 +60,7 @@ Máy quay trong khung giải thích (`mocQuay`, `camKhung`): tự phóng vào d�
 
 Phụ đề từng chữ (`chiaTu`, `phuDe`): từ đang đọc nằm trong ô vàng. Giờ của từng từ tính theo chỗ có tiếng trong file giọng (`nhip_cau` trong `dung_phim.py`), giọng ngừng thì chữ ngừng.
 
-Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊCH`, `NGÃ RẼ` + `CHỌN`, `BẬC THANG`. Nhân vật tự bước vào cảnh; `đi bộ`, `chạy`, `kéo vali đi` thì máy quay chạy theo.
+Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊCH`, `NGÃ RẼ` + `CHỌN`, `BẬC THANG`. Nhân vật tự bước vào cảnh; `đi bộ`, `chạy`, `mang túi đi` thì máy quay chạy theo.
 
 ### Kiểu phim (`KIỂU: phim`, chế độ "Phim nền tranh" trên trang)
 
@@ -80,7 +80,7 @@ Dán kịch bản kiểu `Mẹ (cười): Con ăn cơm chưa?`, chọn giọng V
 - Dùng chung mật khẩu, mã GitHub và Cloudflare với trang Vẽ Tay, không cần cài thêm gì.
 
 ## Anime: đồ cầm tay, kính và bản vẽ thêm
-Viết trong ngoặc sau tên nhân vật: `Nam (cười, cầm bó hoa): ...`, `(đọc sách)`, `(kéo vali)`, `(đưa tiền)`, `(giơ cao bằng khen)`, `(đeo kính)`, `(bỏ kính)`, `(cất đồ)`. Trong một cảnh, đồ ở nguyên trên tay tới khi đổi món hoặc "cất đồ"; kính đeo tới hết phim hoặc tới khi "bỏ kính".
+Viết trong ngoặc sau tên nhân vật: `Nam (cười, cầm bó hoa): ...`, `(đọc sách)`, `(mang túi)`, `(đưa tiền)`, `(giơ cao bằng khen)`, `(đeo kính)`, `(bỏ kính)`, `(cất đồ)`. Trong một cảnh, đồ ở nguyên trên tay tới khi đổi món hoặc "cất đồ"; kính đeo tới hết phim hoặc tới khi "bỏ kính".
 `ĐẶT: xe đạp, máy giặt` đặt đồ xuống cảnh vừa mở. Danh sách đồ có sẵn nằm ở mục "Cảnh, nhân vật, cử chỉ đang có" trên trang Anime.
 
 Thứ chưa có trong kho thì trang nhờ AI chọn món có sẵn rồi nối vào cuối kịch bản. AI chỉ chọn TÊN và MÀU, hình là khuôn dựng sẵn nên không bị méo. AI bận thì máy dùng mẫu chung. Có thể tự viết hoặc sửa:

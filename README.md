@@ -98,7 +98,7 @@ Mở địa chỉ, nhập mật khẩu là dùng được. Từ đó, mỗi lầ
 Bản này mang tên kênh Rae. Muốn đổi thương hiệu của bạn, thay:
 
 - **Bàn tay cầm bút:** `engine/assets/hand.png` và `hand_to.png`
-- **Số điện thoại mặc định:** dòng `DEFAULT_PHONE` trong `engine/lam_video.py`, và các chỗ có `Hotline/Zalo` trong `web/src/page.html`
+- **Số liên hệ mặc định:** dòng `DEFAULT_PHONE` trong `engine/lam_video.py`, và các chỗ có `số liên hệ` trong `web/src/page.html`
 - **Tên kênh:** dòng `PH_BRAND` trong `web/src/worker.js` và ô Tên kênh trên từng trang
 
 ## Cách dùng
@@ -201,7 +201,7 @@ Lần lượt là mã, tên hiện ra, các cách gọi trong kịch bản, rồ
 
 **Không cần thêm bằng tay:** đồ vật hay bối cảnh kịch bản nhắc tới mà kho chưa có, trang Anime nhờ Workers AI (phần miễn phí của Cloudflare) chọn món và màu từ khuôn dựng sẵn rồi nối vào cuối kịch bản. Cách viết khối: xem `docs/CHI_TIET_KICH_BAN.md`.
 
-**Thêm cảnh:** chép một cảnh gần giống trong `anime/canh_duhoc.js` rồi sửa đồ đạc và màu. Nhớ thêm tên gọi của cảnh vào `NOI_` trong `anime/may.js`.
+**Thêm cảnh:** chép một cảnh gần giống trong `anime/canh_doi_thuong.js` rồi sửa đồ đạc và màu. Nhớ thêm tên gọi của cảnh vào `NOI_` trong `anime/may.js`.
 
 **Sửa từ đọc sai:** thêm từ và cách đọc vào `engine/phat_am.json`, hoặc dùng mục "Từ điển đọc" ở trang Vẽ tay.
 

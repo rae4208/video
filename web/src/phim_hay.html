@@ -72,7 +72,7 @@ body.pg-phimhay #login>div{box-shadow:0 24px 60px rgba(0,0,0,.55)}
 <p>Mỗi câu thoại một dòng, ví dụ “Mẹ (cười): Con ăn cơm chưa?”. “CẢNH: Sân bay” để chuyển cảnh. Nam đọc phần “KỂ:”. Phần mềm tự chọn góc máy; muốn ép thì viết “Mẹ (cận cảnh, lo lắng): …”.</p><div id=choCanh></div></article>
 <article><div class=row><h2>Nhân vật</h2><small>Chọn ảnh để soạn lời</small></div><div class=cast id=cast></div>
 <nav><label>Biểu cảm<select id=pose></select></label><label>Chuyển động<select id=motion></select></label><label>Góc máy<select id=shot><option value="">Tự động</option><option value="toàn cảnh">Toàn cảnh</option><option value="trung cảnh">Trung cảnh</option><option value="cận cảnh">Cận cảnh</option></select></label></nav>
-<div class=row><button id=add class=green>Chèn lời thoại</button><button id=walk>Kéo vali</button></div></article>
+<div class=row><button id=add class=green>Chèn lời thoại</button><button id=walk>Mang túi đi</button></div></article>
 <details id=addBox><summary>+ Thêm nhân vật mới</summary>
 <p>Nhờ AI tạo ảnh vẽ <b>một ảnh vuông, lưới 3 × 3</b>, cùng một người, nền trắng trơn, thứ tự: bình thường, vẫy tay, chỉ tay / tức giận, lo lắng, ngạc nhiên / cười, cầm điện thoại, suy nghĩ. <button class=soft id=copyPrompt>Chép lời nhắn</button></p>
 <nav><label>Tên vai<input class=w id=nvName maxlength=20 placeholder="Bà"></label><label>Giọng<select id=nvVoice></select></label></nav>
@@ -88,7 +88,7 @@ body.pg-phimhay #login>div{box-shadow:0 24px 60px rgba(0,0,0,.55)}
 <details open><summary>Giọng đọc và âm thanh</summary><nav><label>Bộ giọng<select id=voice><option value=vieneu>VieNeu · giọng miền Bắc</option><option value=piper>Piper · bản nhẹ</option></select></label><label>Nhạc nền<select id=music><option>ấm áp</option><option>buồn</option><option>căng thẳng</option><option>bí ẩn</option><option>tắt</option></select></label></nav>
 <div class=row><label id=voiceLabel>Giọng cho vai đang chọn<select id=speaker></select></label><button id=listen style="align-self:end">▶ Nghe thử</button></div><audio id=audio controls hidden style="width:100%;margin-top:8px"></audio><p id=hint></p>
 <nav><label style="min-width:100%">Tên kênh trên phim<input class=w id=brand maxlength=60></label></nav>
-<nav><label><input type=checkbox checked id=subs> Phụ đề tự động</label><label><input type=checkbox id=intro> Mở đầu kéo vali</label></nav></details>
+<nav><label><input type=checkbox checked id=subs> Phụ đề tự động</label><label><input type=checkbox id=intro> Mở đầu đi vào khung hình</label></nav></details>
 <details><summary>Phim đã làm</summary><div class=list id=films><small>Đang tải…</small></div></details>
 </aside></main>
 <footer><div><span id=status role=status>Đang kết nối…</span><progress id=bar max=100 hidden></progress></div><button id=go disabled>▶　Dựng phim</button></footer>
@@ -140,7 +140,7 @@ function selectRole(i){
  $('voiceLabel').firstChild.nodeValue='Giọng cho '+name
  $('speaker').replaceChildren();(vie?catalog.voices:catalog.piper).forEach((n,j)=>$('speaker').add(new Option(n,j)))
  $('speaker').value=cast[i]
- $('walk').hidden=!catalog.walker[i];$('walk').textContent=name+' kéo vali'
+ $('walk').hidden=!catalog.walker[i];$('walk').textContent=name+' mang túi'
  $('listen').hidden=!vie
  $('hint').textContent=vie?'Giọng VieNeu miền Bắc, đọc trên máy chủ GitHub.':'Piper: một giọng chỉnh cao độ, nghe kém tự nhiên hơn VieNeu.'
  $('audio').pause();$('audio').hidden=true;refresh()
@@ -229,7 +229,7 @@ TÊN: <tên phim ngắn gọn>
 CẢNH: <tên bối cảnh>
 <Tên vai> (<chỉ dẫn>): <lời thoại>
 KỂ: <lời kể của ${teller}, dùng ít>
-${teller} [kéo vali]   ← dòng riêng, cho ${teller} kéo vali đi qua màn hình (chỉ dùng khi đến nơi mới)
+${teller} [mang túi]   ← dòng riêng, cho ${teller} mang túi đi qua màn hình (chỉ dùng khi đến nơi mới)
 
 Chỉ dẫn trong ngoặc gồm tối đa 3 thứ, cách nhau dấu phẩy, đều có thể bỏ trống:
 1) Biểu cảm (chọn 1): ${catalog.pose.join(', ')}
@@ -331,7 +331,7 @@ async function init(){
  $('sample').onclick=()=>{if(!scriptBox.value||confirm('Thay kịch bản đang soạn?')){scriptBox.value=example;refresh()}}
  $('clear').onclick=()=>{if(confirm('Xóa kịch bản?')){scriptBox.value='';refresh()}}
  $('add').onclick=()=>insert(catalog.actor[actor]+' ('+($('shot').value?$('shot').value+', ':'')+$('pose').value+', '+$('motion').value+'): ')
- $('walk').onclick=()=>insert(catalog.actor[actor]+' [kéo vali]\n')
+ $('walk').onclick=()=>insert(catalog.actor[actor]+' [mang túi]\n')
  $('addScene').onclick=()=>insert('CẢNH: '+$('scene').value+'\n')
  $('go').onclick=render;$('listen').onclick=listen
  refresh();films()

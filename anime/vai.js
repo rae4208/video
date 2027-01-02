@@ -3,14 +3,14 @@
 {const da=['#ffd0a4','#c07a68'],daNau=['#edb183','#a8665c'],daGia=['#f2bd94','#b06e62'],den=['#281d24','#110d18'],bac=['#d8d8e0','#8a88a8'],nau=['#5a3828','#2c1a1c'];
 const m=(a,b)=>[a,b||mix(mix(a,'#4a2438',.30),'#1c1838',.16)];
 const V=(id,ten,goi,o)=>VAI[id]={...(VAI[id]||{}),id,ten,goi,da,toc_:den,co:m('#d8dcdc'),giay:m('#4a4458'),quan:m('#3a3f5a'),...o};
-Object.assign(VAI.nam,{id:'nam',ten:'Bạn nam trẻ',goi:['nam','du học sinh nam','du học sinh','sinh viên','tôi','con trai','cậu','em trai','chàng trai'],aoK:'nam',giong:'Hải Đăng'});
+Object.assign(VAI.nam,{id:'nam',ten:'Bạn nam trẻ',goi:['nam','người trẻ nam','người trẻ','sinh viên','tôi','con trai','cậu','em trai','chàng trai'],aoK:'nam',giong:'Hải Đăng'});
 Object.assign(VAI.me,{id:'me',ten:'Mẹ quê',goi:['mẹ','mẹ quê','bà mẹ','má'],aoK:'me',giong:'Đoan Trang',sc:.95,mat:{kieu:'me',nu:1},nu:1});
-Object.assign(VAI.chu_quan,{id:'chu_quan',ten:'Chủ quán',goi:['chủ quán','ông chủ','chú chủ quán','chủ quán đài loan','đầu bếp'],aoK:'tron',giong:'Phạm Tuyên',sc:1.05,mat:{kieu:'chu'}});
+Object.assign(VAI.chu_quan,{id:'chu_quan',ten:'Chủ quán',goi:['chủ quán','ông chủ','chú chủ quán','chủ quán nơi xa','đầu bếp'],aoK:'tron',giong:'Phạm Tuyên',sc:1.05,mat:{kieu:'chu'}});
 VAI.nam_lam.id='nam_lam';VAI.nam_lam.aoK='nam';VAI.nam_lam.giong='Hải Đăng';VAI.nam_lam.ten='Nam đi làm thêm';VAI.nam_lam.goi=['nam đi làm','nam làm thêm','nhân viên','phục vụ'];
 V('ban_nam','Bạn nam',['bạn cùng phòng','bạn nam','bạn thân','tuấn','hùng'],{toc:5,toc_:nau,ao:m('#4c9a6a'),aoK:'so_mi',quan:m('#8a7a5a'),giay:m('#e8e4da'),giong:'Quốc Tuấn'});
 V('ban_nam2','Bạn nam tóc vàng',['bạn nam tóc vàng','thiếu gia ăn chơi','thiếu gia','anh lạ','anh khóa trên','đàn anh'],{toc:0,toc_:['#c98a3a','#7a4a2a'],ao:m('#f2f0ea','#a3a0cc'),aoK:'so_mi',quan:m('#e4ddcb','#9a92b8'),giay:m('#3a3040'),giong:'Thiện Minh',sc:1.03});
 V('ban_nu2','Bạn nữ tóc ngắn',['bạn nữ tóc ngắn','chị khóa trên','đàn chị'],{toc:1,nu:1,ao:m('#8fd0c0','#4a7a98'),aoK:'tron',quan:m('#4a4a6a'),giay:m('#f0e8e0'),giong:'Ngọc Linh',sc:.96,mat:{nu:1}});
-V('nu','Bạn nữ trẻ',['nữ','du học sinh nữ','cô gái','em gái','chị gái','con gái','nữ chính','nữ chính nghèo','nữ chính lột xác','cô bé'],{toc:3,nu:1,ao:m('#ffb3c6','#b06a9a'),aoK:'tron',quan:m('#4a68a8'),giay:m('#ffffff','#a8a4cc'),giong:'Trúc Ly',sc:.95,mat:{nu:1}});
+V('nu','Bạn nữ trẻ',['nữ','người trẻ nữ','cô gái','em gái','chị gái','con gái','nữ chính','nữ chính nghèo','nữ chính lột xác','cô bé'],{toc:3,nu:1,ao:m('#ffb3c6','#b06a9a'),aoK:'tron',quan:m('#4a68a8'),giay:m('#ffffff','#a8a4cc'),giong:'Trúc Ly',sc:.95,mat:{nu:1}});
 V('ban_nu','Bạn nữ',['bạn nữ','nữ phụ','nữ phụ trà xanh','trà xanh','em họ'],{toc:3,nu:1,toc_:nau,ao:m('#ffe08a','#b8894a'),aoK:'so_mi',quan:m('#6a4a7a'),vay:.42,giay:m('#d8607a'),giong:'Ngọc Huyền',sc:.95,mat:{nu:1}});
 V('bo','Bố quê',['bố','ba','bố quê','ông bố','cha'],{toc:5,toc_:['#4a4048','#1e1824'],da:daNau,ao:m('#8fa8c8'),aoK:'so_mi',quan:m('#4a4a52'),giay:m('#6a4a3a'),giong:'Thanh Bình',mat:{gia:1}});
 V('ba','Bà',['bà','bà nội','bà ngoại','bà cụ','bà lão'],{toc:1,nu:1,toc_:bac,da:daGia,taydai:1,ao:m('#8a5a4a'),aoK:'cai_giua',quan:m('#2c2a3c'),giong:'Đoan Trang',sc:.88,mat:{gia:1,nu:1}});

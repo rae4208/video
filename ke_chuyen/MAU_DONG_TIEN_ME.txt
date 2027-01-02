@@ -19,7 +19,7 @@ Nam (lo, cúi đầu): Con sang đó, con đi làm trả nợ ngay.
 Bố (ấm áp, gật đầu): Sang đó thì lo mà học.
 
 CẢNH: sân bay | Mẹ, Nam
-[Nam: kéo vali, buồn]
+[Nam: mang túi, buồn]
 KỂ: Ra sân bay, mẹ dúi vào tay tôi một chiếc phong bì.
 Mẹ (đưa tiền, ấm áp): Cầm lấy con. Tiền ăn quà.
 KỂ (cận): Tôi biết, đấy là những đồng cuối cùng mẹ giữ lại.
@@ -30,7 +30,7 @@ KỂ: Vali thì nhẹ. Mà sao bước chân nặng thế.
 CẢNH: máy bay
 KỂ: Trên mạng người ta bảo, sang Đài mỗi tháng kiếm vài chục triệu.
 
-CẢNH: phố Đài Loan, mưa | Ông chủ, Nam
+CẢNH: phố nơi xa, mưa | Ông chủ, Nam
 [Ông chủ: khoanh tay, nghiêm]
 [Nam: lo]
 KỂ: Còn tôi, tháng đầu đi xin việc, gõ cửa chỗ nào cũng lắc đầu.
@@ -44,7 +44,7 @@ CẢNH: bếp quán ăn | Nam
 [Nam: rửa bát, mệt]
 KỂ: Ba tháng sau, tôi mới có chân rửa bát. Làm đúng số giờ luật cho phép.
 
-CẢNH: ký túc xá, đêm | Nam
+CẢNH: phòng ở chung, đêm | Nam
 [Nam: đếm tiền, vui]
 KỂ: Tháng lương đầu tiên, trừ ăn, trừ ở, còn đủ mua cho mẹ một chiếc áo ấm.
 CẬN: điện thoại
@@ -53,7 +53,7 @@ KỂ: Đúng lúc ấy, mẹ gọi.
 CẢNH: phòng khách, cắt thẳng | Mẹ
 Mẹ (gọi điện, lo): Bên đó có vất vả không con?
 
-CẢNH: ký túc xá, cắt thẳng | Nam
+CẢNH: phòng ở chung, cắt thẳng | Nam
 Nam (gọi điện, cười): Con ổn mẹ ạ!
 KỂ (buồn, cận): Tôi không kể, tay mình nứt nẻ vì nước rửa bát.
 

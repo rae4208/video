@@ -11,7 +11,7 @@ VAI: Anh Tổ Trưởng = chú
 
 PHẦN: Con trâu tên Mốc
 CẢNH: cổng làng, chiều | Thắng, Cô Tám
-[Thắng: kéo vali đi]
+[Thắng: mang túi đi]
 KỂ: Tết năm ấy, tôi về làng *tay không*.
 KỂ: Năm năm ở Nhật, trong tay tôi chỉ có một cái *hộp gỗ*.
 Cô Tám (ngạc nhiên): Ơ, thằng Thắng! Đi Nhật năm năm mà về có mỗi cái hộp thế à?
@@ -93,7 +93,7 @@ KỂ: Họ hàng mỗi người góp một ít.
 + *Tổng nợ = 195 triệu
 
 CẢNH: sân bay, sáng | Bố, Thắng
-[Thắng: kéo vali]
+[Thắng: mang túi]
 CẬN: chuông trâu
 KỂ: Ở sân bay, bố dúi vào tay tôi cái chuông của con Mốc.
 Thắng (ngạc nhiên): Bố đưa con cái này làm gì?
@@ -111,7 +111,7 @@ Thắng (mệt): Em xin lỗi anh. Em làm nhanh đây.
 Anh Tổ Trưởng (nghiêm): Nhanh nhưng phải cẩn thận. Máy dập không thương ai đâu.
 KỂ: Tháng đầu, tay tôi sưng vù. Đêm về không cầm nổi *đôi đũa*.
 
-CẢNH: ký túc xá, đêm | Thắng, Hùng
+CẢNH: phòng ở chung, đêm | Thắng, Hùng
 [Hùng: ăn mì]
 Hùng (cười): Ăn mì gói tiếp à? Mày định ăn mì năm năm à?
 Thắng (cười): Mì Nhật ngon, ăn năm năm cũng được.
@@ -128,7 +128,7 @@ Thắng (bình thường): Nhà tao thì trả nợ trước đã.
 Hùng (ngạc nhiên): Trả nợ thì bao giờ mới có nhà?
 Thắng (nghiêm): Hết nợ thì tính. Bố tao cắm sổ đỏ rồi, tao không ngủ được.
 
-CẢNH: ký túc xá, đêm + phòng khách, tối | Thắng, Bố
+CẢNH: phòng ở chung, đêm + phòng khách, tối | Thắng, Bố
 [Thắng: gọi điện]
 [Bố: gọi điện]
 Thắng (lo): Bố ơi, con gửi tiền về rồi. Bố trả ngân hàng nhé.
@@ -139,7 +139,7 @@ Thắng (lo): Ruộng năm nay ai cày hả bố?
 Bố (cười): Bố cày. Không có trâu thì bố làm trâu.
 KỂ: Cuộc gọi nào cũng thế. Bố tôi chỉ nói đúng một câu: *nhà vẫn ổn*.
 
-CẢNH: ký túc xá, đêm + nhà quê ngày Tết, tối | Thắng, Mẹ
+CẢNH: phòng ở chung, đêm + nhà quê ngày Tết, tối | Thắng, Mẹ
 [Thắng: gọi điện, ăn mì]
 [Mẹ: gọi điện]
 KỂ: Tết đầu tiên xa nhà, tôi ăn mì gói một mình.
@@ -158,7 +158,7 @@ KỂ: Năm thứ hai, nợ ngân hàng còn một nửa.
 KỂ: Năm thứ ba, bố gọi sang, chỉ nói một câu: *lấy được sổ đỏ rồi*.
 DẤU: Hết nợ
 
-CẢNH: ký túc xá, đêm | Thắng, Hùng
+CẢNH: phòng ở chung, đêm | Thắng, Hùng
 Hùng (cười): Hết nợ rồi, giờ gửi tiền về xây nhà thôi.
 Thắng (cười): Ừ. Tao sẽ xây cho bố mẹ tao một cái nhà *ba tầng*.
 Hùng (ngạc nhiên): Sao lại ba tầng? Nhà mày có ba người.
@@ -230,7 +230,7 @@ KỂ: Mẹ tôi không hiểu câu ấy. Phải năm năm sau, *cả nhà tôi* 
 
 PHẦN: Bao giờ con trâu về
 CẢNH: sân bay, sáng | Thắng, Hùng
-[Thắng: kéo vali]
+[Thắng: mang túi]
 Hùng (buồn): Về nước rồi, mày định làm gì?
 Thắng (bình thường): Chưa biết. Việc đầu tiên là đi tìm một con trâu.
 Hùng (ngạc nhiên): Trâu à? Người ta đi Nhật về mua ô tô, mày về mua trâu?

@@ -3,14 +3,14 @@
 
 Kịch bản (mỗi Ô cách nhau 1 dòng trống):
 
-    TIÊU ĐỀ: TOPIK 4 khỏi chứng minh tài chính?
-    NGUỒN: Bộ Tư pháp Hàn Quốc (moj.go.kr), thông báo 7/10/2026
+    TIÊU ĐỀ: Máy gập này có đáng tiền?
+    NGUỒN: Trải nghiệm hai tuần
 
-    TOPIK 4 | khỏi chứng minh tiền?
-    Có TOPIK cấp bốn, sắp không cần chứng minh tài chính khi xin visa du học Hàn?
+    MÁY GẬP | đáng tiền không?
+    Mình dùng hai tuần rồi, giờ nói thật luôn cho bạn nghe.
 
-    1. Miễn chứng minh | tài chính
-    Một: người có TOPIK cấp bốn được miễn chứng minh tài chính khi xin visa.
+    1. Màn hình ngoài | tiện
+    Một: xem tin nhắn, chụp selfie không cần mở máy lên.
 
 Dòng đầu của Ô = chữ viết lên bảng ("chữ to | chữ nhỏ"). Các dòng sau = lời đọc.
 Thêm @ten_hinh để tự chọn hình, @logo cho Ô kết (logo + lời kêu gọi).
@@ -20,7 +20,7 @@ import json, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 KHO = os.path.join(HERE, 'assets', 'kho')
 
-META = {'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'truong': 'school'}
+META = {'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'bo anh': 'bo_anh'}
 ITEM_RX = re.compile(r'^\s*(?:[-•✓✔+*●▪◦·]|\u2013)\s+')                # dòng liệt kê trong ô so sánh / các bước / danh sách
 KIND = {'sosanh': 'sosanh', 'so_sanh': 'sosanh', 'cacbuoc': 'cacbuoc', 'cac_buoc': 'cacbuoc', 'timeline': 'cacbuoc',
         'danhsach': 'danhsach', 'danh_sach': 'danhsach', 'checklist': 'danhsach'}
@@ -45,7 +45,7 @@ def parse(text):
     text = don_dep(re.sub(r'[\u2060\ufffc\u200b\ufeff]', '', text))          # ký tự rác khi chép link từ ChatGPT
     # "TIÊU ĐỀ: ... NGUỒN: ..." dính chung một dòng -> tách ra
     text = re.sub(r'(?im)^((?:TIÊU ĐỀ|TIEU DE|NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:[^\n|]*?)\s+((?:NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:)', r'\1\n\2', text)
-    out = {'title': '', 'source': '', 'voice': '', 'school': '', 'blocks': [], 'warnings': []}
+    out = {'title': '', 'source': '', 'voice': '', 'bo_anh': '', 'blocks': [], 'warnings': []}
     groups, cur = [], []
     last_meta = None
     for raw in text.split('\n'):
@@ -147,23 +147,47 @@ def kho_index():
     for it in idx.values():
         for k in set(it['kws']):
             df[k] = df.get(k, 0) + 1
-    for it in idx.values():                       # từ khoá phổ biến (du học, Hàn Quốc...) ít giá trị
+    for it in idx.values():                       # từ khoá phổ biến ít giá trị
         it['w'] = {k: (0.35 if k in CHUNG else 1.0) / (1.0 + df[k] / 14.0) for k in it['kws']}
     _INDEX = idx
     return idx
 
 
-CHUNG = {'du học', 'hàn quốc', 'đài loan', 'học sinh', 'sinh viên', 'du học sinh', 'nhật bản', 'trung quốc'}
+CHUNG = {'học sinh', 'sinh viên', 'nhật bản', 'trung quốc'}
 STOP = set('va la co cho cua the nhung mot cac nhieu khi thi se da duoc de den tu voi trong ban minh nay do ra vao len'.split())
+# Khớp ảnh theo vật thể (giống web/src/page.html): câu nhắc vật gì thì hình phải có vật đó,
+# không đủ khớp thì để trống (None) thay vì chèn bừa một từ chung chung như "hai"/"xem".
+KHAI_NIEM = [
+    ('dien_thoai', r'dien thoai|may gap|xiaomi|flip|smartphone|man hinh ngoai|selfie'),
+    ('man_hinh', r'man hinh'),
+    ('may_tinh', r'may tinh|laptop|may vi tinh'),
+    ('tien', r'tien|gia ca|chi phi|dang tien|re hon|dat hon|ngan sach|tiet kiem'),
+    ('chup_anh', r'chup anh|selfie|camera|may anh'),
+    ('xe', r'xe may|o to|xe hoi|xe dap|xe buyt|tau dien|may bay'),
+    ('nha', r'ngoi nha|can nha|phong tro|chung cu|biet thu'),
+    ('an_uong', r'an uong|mon an|nha hang|quan an|ca phe|tra sua|banh'),
+    ('benh', r'benh vien|bac si|kham benh|thuoc|om dau'),
+    ('cuoi', r'dam cuoi|le cuoi|co dau|chu re|hon le'),
+    ('lam_viec', r'van phong|cong ty|di lam|sep |dong nghiep|luong'),
+    ('gia_dinh', r'gia dinh|bo me|cha me|con cai|vo chong'),
+]
+TRUONG_RX = re.compile(r'hoc_sinh|sinh_vien|truong|lop_hoc|chung_chi|ho_so_xa_nha|phong_o_chung|nuoc_xa|xa_nha|tien_hoc|tien_thuong|vao_hoc|len_may_bay|hoc_tieng|giao_vien|bang_diem|bang_tot_nghiep|the_cu_tru|ho_chieu|giay_to|tu_van|le_phi|don_dang_ky|thu_moi|thu_tuc')
+TRUONG_OK = re.compile(r'truong hoc|hoc sinh|sinh vien|hoc tieng|lop hoc')
+DUNG = set('hai ba bon nam sau bay tam chin muoi nguoi ban minh toi xem nhin noi nghe thay biet muon duoc khong rat cung nhu nhung thi la cua cho voi trong ngoai tren duoi nay do kia ay qua lam hon nhat moi cac mot chiec cai con su viec dieu'.split())
 
 
-TRUONG = os.path.join(HERE, 'assets', 'truong')
+def khai_niem(t):
+    t = re.sub(r'uu tien|tien loi|tien con|tien ban|tien phong|tien bo|tien trinh|tien hanh|tien si|cuoi tuan|cuoi thang|cuoi cung|cuoi nam', ' ', t)
+    return [k for k, rx in KHAI_NIEM if re.search(rx, t)]
 
 
-def school_photos(school):
+ANH_RIENG = os.path.join(HERE, 'assets', 'anh_rieng')
+
+
+def anh_rieng_photos(bo_anh):
     """Ảnh thật của trường: {tên: {'file':..., 'kws': [...]}} (logo để riêng)."""
-    d = os.path.join(TRUONG, school or '')
-    if not school or not os.path.isdir(d):
+    d = os.path.join(ANH_RIENG, bo_anh or '')
+    if not bo_anh or not os.path.isdir(d):
         return {}
     try:
         meta = json.load(open(os.path.join(d, '_anh.json'), encoding='utf-8'))
@@ -176,53 +200,74 @@ def school_photos(school):
             continue
         m = meta.get(name, {})
         kws = [k.lower() for k in m.get('tu_khoa', [])] + [w for w in name.split('_') if len(w) > 2 and w != 'anh']
-        out[name] = {'file': f'truong/{school}/{f}', 'kws': kws, 'logo': 'logo' in name}
+        out[name] = {'file': f'anh_rieng/{bo_anh}/{f}', 'kws': kws, 'logo': 'logo' in name}
     return out
 
 
-def pick_image(block, used=(), school=None):
+def _diem_hinh(name, it, big, say, used):
+    text = big + ' ' + say
+    mo_ta = khong_dau(name.replace('_', ' ') + ' ' + it.get('ten', '') + ' ' + ' '.join(it['kws']))
+    if (TRUONG_RX.search(name) or TRUONG_RX.search(mo_ta.replace(' ', '_'))) :  # art học sinh/trường không tự chèn nữa
+        return -1
+    if re.search(r'\bsim\b', mo_ta) and not re.search(r'\bsim\b', text):
+        return -1
+    if re.search(r'khan cap|cap cuu', mo_ta) and not re.search(r'khan cap|cap cuu|nguy hiem', text):
+        return -1
+    khai = khai_niem(text)
+    khai_hinh = khai_niem(mo_ta)
+    chung = [k for k in khai if k in khai_hinh]
+    if ('dien_thoai' in khai or 'man_hinh' in khai) and 'may_tinh' in khai_hinh and 'may_tinh' not in khai:
+        return -1
+    if 'may_tinh' in khai and 'dien_thoai' in khai_hinh and 'dien_thoai' not in khai:
+        return -1
+    sc, cum = len(chung) * 3.0, 0
+    for kw in it['kws']:
+        kwd = khong_dau(kw)
+        if not re.search(r'\b' + re.escape(kwd) + r'\b', text):
+            continue
+        if len(kwd.split()) >= 2:
+            cum += 1
+        sc += (4.0 if re.search(r'\b' + re.escape(kwd) + r'\b', big) else 1.6) * it['w'][kw] * (1 + min(len(kwd.split()), 3) * 0.4)
+    words = {w for w in re.findall(r'\w+', text) if len(w) > 2 and w not in DUNG}
+    trung = [w for w in words if w in it['words']]
+    if len(trung) >= 2:
+        sc += 0.4 * len(trung)
+    chinh = [k for k in khai if k in ('dien_thoai', 'man_hinh', 'may_tinh', 'chup_anh')]
+    if chinh and not any(k in khai_hinh for k in chinh) and not cum:
+        return -1
+    if khai and not chung and not cum:
+        return -1
+    if name in used:
+        sc *= 0.05
+    return sc
+
+
+def pick_image(block, used=(), bo_anh=None):
     idx = kho_index()
     img = block.get('img')
+    if img == 'trong':
+        return None
     if img and '/' in img:
-        return img if img.startswith('truong/') else 'truong/' + img
-    photos = school_photos(school)
+        return img if img.startswith('anh_rieng/') else 'anh_rieng/' + img
+    photos = anh_rieng_photos(bo_anh)
     if img and img in photos:
         return photos[img]['file']
-    if img and img in idx:
+    big = khong_dau((block['big'] + ' ' + block['small']).lower())
+    say = khong_dau(block['say'].lower())
+    if img and img in idx and _diem_hinh(img, idx[img], big, say, ()) >= 1.2:
         return img
-    if photos:                                                  # video về trường: ưu tiên ảnh thật khớp nội dung
-        text = (block['big'] + ' ' + block['small'] + ' ' + block['say']).lower()
-        best, sc0 = None, 0
+    if photos:
+        text = big + ' ' + say
         for name, ph in photos.items():
-            if ph['file'] in used or ph['logo']:                # logo trường chỉ dùng khi ghi rõ @anh_logo_truong
-                continue
-            sc = sum(1 for k in ph['kws'] if k and k in text)
-            if sc > sc0:
-                best, sc0 = ph['file'], sc
-        if best:
-            return best
-    big = (block['big'] + ' ' + block['small']).lower()
-    say = block['say'].lower()
-    words = [w for w in re.findall(r'\w+', khong_dau(big + ' ' + say)) if w not in STOP and len(w) > 2]
+            words = [w for w in name.split('_') if len(w) > 3 and w not in DUNG and w not in ('anh', 'logo')]
+            if not ph['logo'] and ph['file'] not in used and sum(1 for w in words if w in text) >= 2:
+                return ph['file']
     best, score = None, 0.0
     for name, it in idx.items():
-        sc = 0.0
-        for kw in it['kws']:
-            if not kw or not re.search(r'\b' + re.escape(kw) + r'\b', big + ' | ' + say):
-                continue
-            w = it['w'][kw] * (1 + min(len(kw.split()), 3) * 0.4)
-            sc += (4.0 if re.search(r'\b' + re.escape(kw) + r'\b', big) else 1.6) * w
-        sc += 0.25 * sum(1 for w in words if w in it['words'])
-        if name in used:
-            sc *= 0.05
+        sc = _diem_hinh(name, it, big, say, used)
         if sc > score:
             best, score = name, sc
-    if best is None:
-        for name in ('tu_van_giai_thich', 'ho_so_du_hoc', 'hoc_tieng_han'):
-            if name in idx:
-                return name
-        return next(iter(idx))
-    return best
+    return best if score >= 2.2 else None
 
 
 if __name__ == '__main__':
@@ -230,7 +275,7 @@ if __name__ == '__main__':
     d = parse(open(sys.argv[1], encoding='utf-8').read())
     used = []
     for b in d['blocks']:
-        im = 'logo' if b['cta'] else pick_image(b, used, d['school'])
+        im = 'logo' if b['cta'] else pick_image(b, used, d['bo_anh'])
         used.append(im)
         print(f"[{im}] {b['num'] or ''} {b['big']} | {b['small']}  ->  {b['say'][:60]}")
     print('Ước lượng', estimate_seconds(d['blocks']), 'giây'); print('\n'.join(d['warnings']))
