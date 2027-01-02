@@ -790,9 +790,18 @@ export default {
         let giong = String(d.giong || 'edge:nu');
         if (!giongOk.includes(giong) && !giong.startsWith('clone:') && !giong.startsWith('v4:')) giong = 'edge:nu';
         const tu = new Date().toISOString();
-        const r = await ghHH('/actions/workflows/dung-clip.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { ma, ten: String(d.ten || ma).slice(0, 100), giong, kich_ban_json: kbJson, kich_ban_js: kbJs } }) });
-        if (!r.ok) return tra({ loi: 'GitHub không nhận dựng: ' + r.status + ' ' + (await r.text()).slice(0, 200) }, 502);
-        return tra({ ok: true, ma, tu, run_url: 'https://github.com/rae4208/hoat-hinh-2d-viet/actions/workflows/dung-clip.yml' });
+        const ma2 = ma + '-' + Date.now().toString(36);
+        const put = async (path, content) => {
+          const cur = await gh(env, '/contents/' + path);
+          const sha = cur.ok ? (await cur.json()).sha : undefined;
+          return gh(env, '/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: 'Hoat hinh queue: ' + ma2, content: b64utf8(content), ...(sha ? { sha } : {}) }) });
+        };
+        const j = JSON.parse(kbJson); j.ma = ma2;
+        for (const [path, content] of [[`hoat-hinh-queue/${ma2}.json`, JSON.stringify(j)], [`hoat-hinh-queue/${ma2}.js`, kbJs], ['hoat-hinh-queue/latest.json', JSON.stringify({ ma: ma2, ten: String(d.ten || ma).slice(0, 100), giong, tu })]]) {
+          const r = await put(path, content);
+          if (!r.ok) return tra({ loi: 'Không ghi được hàng đợi dựng: ' + r.status }, 502);
+        }
+        return tra({ ok: true, ma: ma2, tu, run_url: 'https://github.com/rae4208/hoat-hinh-2d-viet/actions/workflows/dung-clip.yml' });
       }
       const ma = (url.searchParams.get('ma') || '').replace(/[^a-zA-Z0-9_-]/g, '_');
       const tu = url.searchParams.get('tu') || '';
@@ -800,6 +809,8 @@ export default {
       if (!rr.ok) return tra({ loi: 'Không đọc được trạng thái' }, 502);
       const runs = (await rr.json()).workflow_runs || [];
       const run = runs.find(x => !tu || x.created_at >= tu) || runs[0];
+      const rel0 = await ghHH('/releases?per_page=10');
+      if (rel0.ok) { const hit = (await rel0.json()).find(x => ma && x.tag_name.startsWith('clip-' + ma + '-')); if (hit) return tra({ status: 'completed', conclusion: 'success', run_url: run ? run.html_url : hit.html_url, release_url: hit.html_url }); }
       let release_url = 'https://github.com/rae4208/hoat-hinh-2d-viet/releases';
       if (run && run.status === 'completed' && run.conclusion === 'success') {
         const rel = await ghHH('/releases?per_page=10');
