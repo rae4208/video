@@ -755,6 +755,22 @@ export default {
       const v = await sha256(env.APP_PASSWORD + '|hdvetay');
       return json({ ok: true }, 200, { 'set-cookie': `hdvt=${v}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` });
     }
+    if (p === '/api/hoat-hinh/claude') {
+      const cors = { 'access-control-allow-origin': 'https://rae4208.github.io', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type' };
+      if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+      if (req.method !== 'POST') return err('Chỉ POST', 405);
+      const d = await req.json().catch(() => ({}));
+      if (!env.APP_PASSWORD || (d.pw !== env.APP_PASSWORD && !await authed(req, env))) return new Response(JSON.stringify({ loi: 'Sai mật khẩu xưởng video' }), { status: 401, headers: { 'content-type': 'application/json', ...cors } });
+      const chuDe = String(d.chuDe || '').slice(0, 500);
+      if (!chuDe) return new Response(JSON.stringify({ loi: 'Nhập chủ đề đã' }), { status: 400, headers: { 'content-type': 'application/json', ...cors } });
+      try {
+        const r = await claudeCall(env, { maxTokens: 3000, traCuu: false,
+          system: 'Bạn viết cảnh clip hoạt hình 2D Việt dọc 35-55 giây cho Rae. Trả DUY NHẤT JSON hợp lệ, không markdown: {"ten":"...","canh":[{"boi":"choNoi","nv1":"anHai","nv2":"baNam","ve1":"vui","ve2":"cuoi","loi":"...","dan":"..."}]}. Đúng 8-10 cảnh. boi chỉ: choNoi,tro,tiem,hem,quan,san,bep,pho,duong,toi. nv1/nv2 chỉ: anHai,baNam,ongTu,coTho,chuBay,beMi,ven,ga,vit,heo. ve1/ve2 chỉ: vui,cuoi,hoang,buon,gian,liec,ngo,me,ngu. loi là một câu tiếng Việt tự nhiên miền Nam, dưới 24 chữ, có biến cố ngay cảnh đầu, cảnh cuối hỏi gắn tên người quen. dan chữ lớn dưới 18 ký tự viết hoa.',
+          user: 'Chủ đề: ' + chuDe });
+        const m = r.script.match(/\{[\s\S]*\}/); const data = JSON.parse(m ? m[0] : r.script);
+        return new Response(JSON.stringify({ ok: true, ...data, usage: r.usage, model: r.model }), { headers: { 'content-type': 'application/json', ...cors } });
+      } catch (e) { return new Response(JSON.stringify({ loi: e.message || String(e) }), { status: e.status || 502, headers: { 'content-type': 'application/json', ...cors } }); }
+    }
     if (!await authed(req, env)) {
       if (p.startsWith('/api/') || p.startsWith('/img/')) return err('Cần đăng nhập', 401);
       return new Response('Không tìm thấy', { status: 404 });
