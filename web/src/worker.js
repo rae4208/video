@@ -771,6 +771,42 @@ export default {
         return new Response(JSON.stringify({ ok: true, ...data, usage: r.usage, model: r.model }), { headers: { 'content-type': 'application/json', ...cors } });
       } catch (e) { return new Response(JSON.stringify({ loi: e.message || String(e) }), { status: e.status || 502, headers: { 'content-type': 'application/json', ...cors } }); }
     }
+
+    if (p === '/api/hoat-hinh/dung' || p === '/api/hoat-hinh/trang-thai') {
+      const cors = { 'access-control-allow-origin': 'https://rae4208.github.io', 'access-control-allow-methods': 'POST, GET, OPTIONS', 'access-control-allow-headers': 'content-type' };
+      if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+      const HH = 'rae4208/hoat-hinh-2d-viet';
+      const ghHH = (path, opt = {}) => fetch(`https://api.github.com/repos/${HH}${path}`, { ...opt, headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'hdvetay', 'x-github-api-version': '2022-11-28', ...(opt.headers || {}) } });
+      const tra = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json', ...cors } });
+      if (p.endsWith('/dung')) {
+        if (req.method !== 'POST') return tra({ loi: 'Chỉ POST' }, 405);
+        const d = await req.json().catch(() => ({}));
+        if (!env.APP_PASSWORD || (d.pw !== env.APP_PASSWORD && !await authed(req, env))) return tra({ loi: 'Sai mật khẩu xưởng video' }, 401);
+        const ma = String(d.ma || 'clip_cua_rae').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60) || 'clip_cua_rae';
+        const kbJson = String(d.kich_ban_json || ''), kbJs = String(d.kich_ban_js || '');
+        if (!kbJson || kbJson.length > 30000 || kbJs.length > 30000) return tra({ loi: 'Kịch bản trống hoặc quá dài' }, 400);
+        try { const j = JSON.parse(kbJson); if (!Array.isArray(j.canh) || !j.canh.length) return tra({ loi: 'Kịch bản không có cảnh' }, 400); } catch { return tra({ loi: 'Kịch bản JSON sai' }, 400); }
+        const giongOk = ['edge:nu','edge:nam','Mỹ Duyên','Thiện Minh','Hải Đăng','Mai Bé Phương'];
+        let giong = String(d.giong || 'edge:nu');
+        if (!giongOk.includes(giong) && !giong.startsWith('clone:') && !giong.startsWith('v4:')) giong = 'edge:nu';
+        const tu = new Date().toISOString();
+        const r = await ghHH('/actions/workflows/dung-clip.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { ma, ten: String(d.ten || ma).slice(0, 100), giong, kich_ban_json: kbJson, kich_ban_js: kbJs } }) });
+        if (!r.ok) return tra({ loi: 'GitHub không nhận dựng: ' + r.status + ' ' + (await r.text()).slice(0, 200) }, 502);
+        return tra({ ok: true, ma, tu, run_url: 'https://github.com/rae4208/hoat-hinh-2d-viet/actions/workflows/dung-clip.yml' });
+      }
+      const ma = (url.searchParams.get('ma') || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const tu = url.searchParams.get('tu') || '';
+      const rr = await ghHH('/actions/workflows/dung-clip.yml/runs?per_page=10');
+      if (!rr.ok) return tra({ loi: 'Không đọc được trạng thái' }, 502);
+      const runs = (await rr.json()).workflow_runs || [];
+      const run = runs.find(x => !tu || x.created_at >= tu) || runs[0];
+      let release_url = 'https://github.com/rae4208/hoat-hinh-2d-viet/releases';
+      if (run && run.status === 'completed' && run.conclusion === 'success') {
+        const rel = await ghHH('/releases?per_page=10');
+        if (rel.ok) { const hit = (await rel.json()).find(x => x.tag_name.startsWith('clip-' + ma + '-')); if (hit) release_url = hit.html_url; }
+      }
+      return tra({ status: run ? run.status : 'queued', conclusion: run ? run.conclusion : null, run_url: run ? run.html_url : release_url, release_url });
+    }
     if (!await authed(req, env)) {
       if (p.startsWith('/api/') || p.startsWith('/img/')) return err('Cần đăng nhập', 401);
       return new Response('Không tìm thấy', { status: 404 });
