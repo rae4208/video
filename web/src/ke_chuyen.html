@@ -55,6 +55,7 @@
       <p><button class="chinh" id="taoLoat" onclick="taoLoat()">Tạo tất cả</button></p><div id="loatDs"></div>
     </details>
   </section>
+  <section class="panel"><div id=anhMoiBox></div></section>
   <section id="nenHop" class="an">
     <h2>Kho nền cho phim</h2>
     <p class="mo" id="nenTt">Đang xem kho…</p>
@@ -715,4 +716,4 @@ function xemPhim(url) { const o = document.createElement('div'); o.style.cssText
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (/^\/(kc\/)?v\/[a-z0-9]+(\/ngang)?$/.test(h)) { e.preventDefault(); xemPhim(h); } else if (APPLE && /^\/(kc\/)?v\/[a-z0-9]+\/(ngang_)?tai$/.test(h)) { e.preventDefault(); luuVideo(a); } });
 mo();
 </script>
-</body></html>
+</body></html><script>addEventListener('load',()=>window.anhMoi&&anhMoi(document.getElementById('anhMoiBox'),{loai:[['minhhoa','Ảnh minh họa đoạn'],['bia','Ảnh bìa'],['nen','Ảnh nền cảnh']],layMoTa:()=>document.getElementById('kb').value.slice(0,900)}));</script>

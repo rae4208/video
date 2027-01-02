@@ -21,7 +21,7 @@
 <p><button id="them" hidden>Xem thêm</button></p>
 
 <h2>Ảnh đã lưu trong kho</h2>
-<div class="grid" id="gridKho"></div>
+<div id=anhMoiBox style="margin:14px 0"></div><div class="grid" id="gridKho"></div>
 <p class="rong" id="rongKho" hidden>Kho đang trống. Tìm ảnh ở trên rồi bấm Chọn làm nền.</p>
 </main>
 <div id="sang" hidden><img alt="Ảnh nền"></div>
@@ -93,4 +93,4 @@ $('lf').onsubmit=async e=>{e.preventDefault();
  catch(err){$('pwE').textContent=err.message}};
 (async()=>{try{await taiKho();$('app').hidden=false;hienChon();$('q').value='city night';tim(1)}catch(e){}})();
 </script>
-</body></html>
+</body></html><script>addEventListener('load',()=>window.anhMoi&&anhMoi(document.getElementById('anhMoiBox'),{loai:[['nen','Ảnh nền mới']],layMoTa:()=>document.getElementById('q').value,sauLuu:()=>location.reload()}));</script>

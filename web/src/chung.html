@@ -548,5 +548,43 @@ window.luuVeMay=async url=>{const anh=/\/bia(_ngang)?$/.test(url),o=document.cre
 window.xemTo=url=>{const o=document.createElement('div');o.className='xemto';const n=document.createElement('button');n.textContent='Đóng';const v=document.createElement(/^data:|\/bia/.test(url)?'img':'video');v.src=url;if(v.tagName==='VIDEO'){v.controls=v.playsInline=v.autoplay=true}n.onclick=()=>{if(v.pause){v.pause();v.removeAttribute('src')}o.remove()};o.append(n,v);document.body.append(o)}
 // chặn mọi link mở thẳng tệp: ứng dụng ở màn hình chính không có nút quay lại
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),m=h.match(/^\/(?:(?:kc|kt|ph)\/)?v\/[a-z0-9]+(?:\/(tai|bia|bia_ngang|ngang|ngang_tai|1))?$/);if(!m)return;if(/tai$|^1$/.test(m[1]||'')){if(!(APP||/Android/i.test(navigator.userAgent)))return;e.preventDefault();e.stopImmediatePropagation();window.luuVeMay(h)}else{e.preventDefault();e.stopImmediatePropagation();window.xemTo(h)}},true)
+// ---- Tạo ảnh AI mới khắp nơi: Claude viết prompt, Workers AI FLUX sinh ảnh (không logo),
+// hết lượt thì dự phòng ảnh CC ghi nguồn. window.anhMoi(host,{loai,layMoTa,nhanVat,dung})
+window.anhMoi=(host,cfg={})=>{
+ if(!host||host.dataset.anhMoi)return;host.dataset.anhMoi=1;
+ const loai=cfg.loai||[['minhhoa','Ảnh minh họa']];
+ host.innerHTML='<p style="font-weight:800;margin:0 0 4px">Tạo ảnh AI mới <small style="font-weight:400;opacity:.75">theo nội dung, không logo</small></p>'
+ +'<textarea rows=2 placeholder="Mô tả ảnh muốn tạo, ví dụ: tổng tài đứng trước biệt thự lúc hoàng hôn" aria-label="Mô tả ảnh"></textarea>'
+ +'<div class="hang" style="margin-top:8px"><button type="button" data-am="lay">Lấy từ kịch bản</button>'
+ +loai.map(([k,t])=>'<button type="button" class="chinh" data-am-loai="'+k+'">Tạo '+t.toLowerCase()+'</button>').join('')+'</div>'
+ +'<p data-am="bao" role="status" style="margin:8px 0 0;font-weight:700"></p>'
+ +'<img data-am="xem" alt="" hidden style="width:100%;max-width:340px;aspect-ratio:9/12;object-fit:cover;border-radius:10px;margin-top:8px">'
+ +'<div class="hang" data-am="luu" hidden style="margin-top:8px"><input data-am="ten" placeholder="Tên để lưu" style="flex:1;min-width:140px;margin:0">'
+ +'<button type="button" data-am="luuNv">Lưu kho nhân vật</button><button type="button" data-am="luuNen">Lưu kho ảnh nền</button>'
+ +'<button type="button" data-am="tai">Tải ảnh</button></div>';
+ const q=s=>host.querySelector('[data-am="'+s+'"]'),ta=host.querySelector('textarea'),bao=q('bao'),xem=q('xem');
+ let anh='',meta=null,loaiCuoi='';
+ const api=async(p,b)=>{const r=await fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d};
+ q('lay').onclick=()=>{const s=cfg.layMoTa?cfg.layMoTa():'';if(s){ta.value=String(s).slice(0,900);bao.textContent='Đã lấy nội dung, sửa lại nếu muốn rồi bấm tạo.'}else bao.textContent='Chưa có kịch bản/nội dung để lấy, tự nhập mô tả.'};
+ host.querySelectorAll('[data-am-loai]').forEach(b=>b.onclick=async()=>{
+  const mo=ta.value.trim()||(cfg.layMoTa?String(cfg.layMoTa()||'').slice(0,900):'');
+  if(!mo){bao.textContent='Nhập mô tả ảnh hoặc viết kịch bản trước.';return}
+  loaiCuoi=b.dataset.amLoai;b.disabled=true;bao.textContent='Đang viết prompt và sinh ảnh…';
+  try{
+   let prompt='';
+   try{const j=await api('/api/prompt-anh',{topic:mo.slice(0,300),loai:loaiCuoi,cells:[{big:mo.slice(0,200),say:mo}],nhanVat:cfg.nhanVat?cfg.nhanVat():[]});prompt=j.prompts[0]}
+   catch(e){prompt=mo+', warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, no text, no letters, no watermark, no logo'}
+   const j=await api('/api/anh-content',{prompt});
+   anh='data:image/jpeg;base64,'+j.b64;meta=j;xem.src=anh;xem.hidden=false;q('luu').hidden=false;
+   if(!q('ten').value)q('ten').value=mo.slice(0,40);
+   bao.textContent='Xong · '+j.nguon+(j.giay_phep?' · '+j.giay_phep:'')+(j.du_phong?' · AI hết lượt/lỗi nên dùng ảnh CC dự phòng':'');
+   if(cfg.dung){const m=await cfg.dung(loaiCuoi,anh,meta);if(m)bao.textContent+=' · '+m}
+  }catch(e){bao.textContent='Chưa tạo được: '+e.message}
+  b.disabled=false});
+ q('luuNv').onclick=async()=>{if(!anh)return;try{await api('/api/kho-nv/them',{ten:q('ten').value.trim()||'Nhân vật AI',vai:ta.value.slice(0,80),anh});bao.textContent='Đã lưu vào kho nhân vật.';if(cfg.sauLuu)cfg.sauLuu('nv')}catch(e){bao.textContent=e.message}};
+ q('luuNen').onclick=async()=>{if(!anh)return;try{const j=await api('/api/anh-nen/luu-data',{ten:q('ten').value.trim()||'Ảnh AI mới',anh,nguon:meta&&meta.nguon,giay_phep:meta&&meta.giay_phep,trang_nguon:meta&&meta.trang_nguon});try{localStorage.setItem('nenChon',JSON.stringify(j.item))}catch{}bao.textContent='Đã lưu kho ảnh nền và chọn làm nền.';if(cfg.sauLuu)cfg.sauLuu('nen',j.item)}catch(e){bao.textContent=e.message}};
+ q('tai').onclick=()=>{if(!anh)return;const a=document.createElement('a');a.href=anh;a.download=(q('ten').value.trim()||'anh-ai-moi')+'.jpg';a.click()};
+};
+
 })()
 </script>

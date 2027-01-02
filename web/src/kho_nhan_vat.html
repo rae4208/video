@@ -23,6 +23,7 @@
 <div id="gridMay"></div><p class="rong" id="rongMay" hidden>Chưa đọc được dàn vai máy.</p>
 <button id="themMay" hidden>Hiện thêm</button><div id="mocMay" aria-hidden="true"></div></section>
 
+<section class="panel"><div id=anhMoiBox></div></section>
 <section class="panel"><h2 style="margin:4px 0 14px">Kho của mày</h2>
 
 <section class="panel">
@@ -135,4 +136,4 @@ $('lf').onsubmit=async e=>{e.preventDefault();
  catch(err){$('pwE').textContent=err.message}};
 (async()=>{try{await tai();$('app').hidden=false}catch(e){/* chưa đăng nhập thì form hiện sẵn */}})();
 </script>
-</body></html>
+</body></html><script>addEventListener('load',()=>window.anhMoi&&anhMoi(document.getElementById('anhMoiBox'),{loai:[['nhanvat','Ảnh nhân vật mới']],layMoTa:()=>document.getElementById('vaiMoi').value||document.getElementById('tenMoi').value,sauLuu:()=>location.reload()}));</script>

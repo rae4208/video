@@ -883,6 +883,23 @@ export default {
         await khoAnhSave(env, [...fresh.list, entry], fresh.sha, 'Kho ảnh nền: ghi ' + ten);
         return json({ ok: true, item: entry });
       }
+      if (p === '/api/anh-nen/luu-data' && req.method === 'POST') {
+        const d = await req.json();
+        const m = String(d.anh || '').match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
+        if (!m) return err('Ảnh phải là JPG, PNG hoặc WebP.');
+        if (m[2].length < 1000 || m[2].length > 8_000_000) return err('Ảnh quá lớn.');
+        const ten = String(d.ten || 'Ảnh AI mới').split(/\s+/).join(' ').trim().slice(0, 120) || 'Ảnh AI mới';
+        const id = phSlug(ten).replace(/_/g, '-') + '-' + Date.now().toString(36).slice(-4);
+        const file = id + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]);
+        const up = await gh(env, `/contents/${KHO_ANH}/${file}`, { method: 'PUT', body: JSON.stringify({ message: 'Kho ảnh nền: thêm ' + ten, content: m[2] }) });
+        if (!up.ok) return err('Không lưu được ảnh: ' + up.status, 500);
+        const entry = { id, ten, file, nguon: String(d.nguon || 'Workers AI · FLUX').slice(0, 80),
+          giay_phep: String(d.giay_phep || 'Ảnh AI sinh riêng, không logo').slice(0, 80), tac_gia: '',
+          trang_nguon: /^https:\/\//.test(String(d.trang_nguon || '')) ? String(d.trang_nguon).slice(0, 400) : '', anh_goc: '' };
+        const fresh = await khoAnhList(env);
+        await khoAnhSave(env, [...fresh.list, entry], fresh.sha, 'Kho ảnh nền: ghi ' + ten);
+        return json({ ok: true, item: entry });
+      }
       if (p === '/api/anh-nen/xoa' && req.method === 'POST') {
         const d = await req.json();
         const { list } = await khoAnhList(env);
@@ -1403,7 +1420,8 @@ export default {
           if (!cells.length) return err('Chưa có Ô nào để viết prompt ảnh.');
           const nhanVat = await moTaNhanVat(env, d.nhanVat);
           const sheet = nhanVat.map((n, i) => `Character ${i + 1} (${n.ten}): ${n.mo}`).join('; ');
-          const system = 'You write image-generation prompts. Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school.' +
+          const LOAI_ANH = { bia: 'Vertical movie poster composition, dramatic main subject large in frame, space at top, no text.', nen: 'Empty background scene only, no people, no characters, wide establishing shot suitable as a film backdrop.', nhanvat: 'Full-body character portrait, single character standing, plain warm background, character sheet style.', canh: 'One vivid film scene with the characters acting in the setting.', minhhoa: 'One vivid illustration matching the content.' };
+          const system = 'You write image-generation prompts. Image type: ' + (LOAI_ANH[d.loai] || LOAI_ANH.minhhoa) + ' Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school.' +
             (nhanVat.length ? ' The SAME main character(s) must appear in every image with the exact same face, hairstyle and outfit described in the character sheet; only the setting, action and facial expression change per cell. Repeat each character description word for word in every prompt. If a cell is purely about an object or product, show the character holding or using it.' : '');
           const user = 'Topic: ' + String(d.topic || '').slice(0, 500) +
             (nhanVat.length ? '\nCharacter sheet (same in every image): ' + sheet : '') +

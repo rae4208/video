@@ -73,7 +73,7 @@
 <div class="hang">
 <button type="button" id="ngauNhien">Ngẫu nhiên</button>
 <button type="button" id="copyVai">Copy dòng VAI:</button>
-<button type="button" class="chinh" id="luuKho">Lưu vào kho</button>
+<button type="button" class="chinh" id="luuKho">Lưu vào kho</button><div id=anhMoiBox style="margin-top:14px"></div>
 </div>
 <p class="note">Lưu vào kho xong, khi dựng phim mở mục <b>Nhân vật từ kho</b> và chọn bản ghép này, rồi ghi tên nhân vật trong kịch bản kèm dòng VAI: gọi vai gốc (nút Copy dòng VAI:). Máy sẽ vẽ đúng bản ghép — tóc, mặt, đồ, phụ kiện, đồ cầm tay, màu — thay vai gốc trong phim.</p>
 <p id="trangThai" role="status"></p>
@@ -250,4 +250,4 @@ napSelect($('queToc'),QUE_TOC);napSelect($('queDau'),QUE_DAU);
 napSelect($('queThan'),QUE_THAN);napSelect($('queCam'),QUE_CAM);
 (async()=>{try{await api('/api/kho-nv');$('app').hidden=false}catch(e){/* form đăng nhập hiện sẵn */}})();
 </script>
-</body></html>
+</body></html><script>addEventListener('load',()=>window.anhMoi&&anhMoi(document.getElementById('anhMoiBox'),{loai:[['nhanvat','Ảnh nhân vật mới']],layMoTa:()=>document.getElementById('tenVai').value}));</script>

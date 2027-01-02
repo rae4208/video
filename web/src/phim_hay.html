@@ -73,6 +73,7 @@ body.pg-phimhay #login>div{box-shadow:0 24px 60px rgba(0,0,0,.55)}
 <article><div class=row><h2>Nhân vật</h2><small>Chọn ảnh để soạn lời</small></div><div class=cast id=cast></div>
 <nav><label>Biểu cảm<select id=pose></select></label><label>Chuyển động<select id=motion></select></label><label>Góc máy<select id=shot><option value="">Tự động</option><option value="toàn cảnh">Toàn cảnh</option><option value="trung cảnh">Trung cảnh</option><option value="cận cảnh">Cận cảnh</option></select></label></nav>
 <div class=row><button id=add class=green>Chèn lời thoại</button><button id=walk>Mang túi đi</button></div></article>
+<article><div id=anhMoiBox></div></article>
 <details id=addBox><summary>+ Thêm nhân vật mới</summary>
 <p>Nhờ AI tạo ảnh vẽ <b>một ảnh vuông, lưới 3 × 3</b>, cùng một người, nền trắng trơn, thứ tự: bình thường, vẫy tay, chỉ tay / tức giận, lo lắng, ngạc nhiên / cười, cầm điện thoại, suy nghĩ. <button class=soft id=copyPrompt>Chép lời nhắn</button></p>
 <nav><label>Tên vai<input class=w id=nvName maxlength=20 placeholder="Bà"></label><label>Giọng<select id=nvVoice></select></label></nav>
@@ -342,4 +343,4 @@ $('enter').onclick=async()=>{try{await api('/api/login',{pw:$('pw').value});$('l
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('enter').click()}
 init().catch(e=>say(e.message))
 </script>
-</body></html>
+</body></html><script>addEventListener('load',()=>window.anhMoi&&anhMoi(document.getElementById('anhMoiBox'),{loai:[['nhanvat','Ảnh nhân vật'],['nen','Ảnh bối cảnh']],layMoTa:()=>(document.getElementById('nvName').value+' '+document.getElementById('script').value.slice(0,600)).trim()}));</script>
