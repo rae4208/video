@@ -4205,11 +4205,11 @@
   "lo": 90
  },
  "bo_di_keo_vali": {
-  "ten": "Bỏ đi kéo vali",
+  "ten": "Bỏ đi mang túi",
   "tu_khoa": [
    "bỏ đi",
    "rời đi",
-   "kéo vali",
+   "mang túi",
    "bỏ nhà đi"
   ],
   "lo": 90
