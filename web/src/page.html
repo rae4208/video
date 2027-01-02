@@ -92,7 +92,7 @@
       <input type="text" id="nvTim" placeholder="Tìm nhân vật: tổng tài, thư ký, kế toán, người que..." oninput="nvRender()" style="max-width:420px">
       <div id="nvDs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
       <div id="nvMsg" class="muted"></div>
-      <p class="row"><button class="btn" id="taoAnhHet" onclick="taoAnhTatCa()">Tạo ảnh theo nội dung cho tất cả Ô</button> <span id="anhHetMsg" class="muted"></span></p>
+      <p class="row"><button class="btn" id="taoAnhHet" onclick="taoAnhTatCa()">Tạo ảnh cho mọi Ô trống một loạt</button> <span id="anhHetMsg" class="muted"></span></p>
       <div class="cells" id="cells"></div>
     </div>
 
@@ -326,8 +326,9 @@ async function aiWrite() {
   try {
     const j = await api('/api/claude', { method: 'POST', body: JSON.stringify({ task: 'viet-kich-ban', loai: 've-tay', system, user, traCuu: true }) });
     $('script').value = j.script; preview();
-    $('copyMsg').innerHTML = '<div class="ok">Claude viết xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + ', đã điền vào bước 2. Hãy liếc phần KIỂM TRA ở cuối kịch bản trước khi tạo video.</div>';
+    $('copyMsg').innerHTML = '<div class="ok">Claude viết xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + ', đã điền vào bước 2, đang tự tạo ảnh cho mọi Ô. Hãy liếc phần KIỂM TRA ở cuối kịch bản trước khi tạo video.</div>';
     $('script').scrollIntoView({ behavior: 'smooth' });
+    tuTaoAnhHet();
   } catch (e) { $('copyMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
   $('aiBtn').disabled = false;
 }
@@ -351,7 +352,7 @@ Cuối cùng giữ phần KIỂM TRA (liệt kê con số, ngày tháng kèm lin
 KỊCH BẢN HIỆN TẠI:
 ${$('script').value}`;
   try { const j = await api('/api/claude', { method: 'POST', body: JSON.stringify({ task: 'lenh', loai: 've-tay', chuDe: $('topic').value.trim(), lenh: t }) });
-    $('script').value = j.script; preview(); $('copyMsg').innerHTML = '<div class="ok">Claude sửa xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + '.</div>'; }
+    $('script').value = j.script; preview(); $('copyMsg').innerHTML = '<div class="ok">Claude sửa xong' + (j.usage ? ` (${j.usage.input_tokens || 0} token vào, ${j.usage.output_tokens || 0} token ra)` : '') + ', đang tự tạo ảnh cho Ô trống.</div>'; tuTaoAnhHet(); }
   catch (e) { $('copyMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
 }
 async function copyPrompt() {
@@ -706,6 +707,7 @@ async function taoAnhCho(ds, msgEl) {
     for (let k = 0; k < ds.length; k++) {
       const el = $('anhMsg' + ds[k]) || msgEl;
       if (el) el.textContent = `Đang tạo ảnh ${k + 1}/${ds.length}...`;
+      const het = $('anhHetMsg'); if (het) het.textContent = `Đang tạo ảnh một loạt: ${k + 1}/${ds.length} (Ô ${ds[k] + 1})...`;
       const anh = await sinhAnhContent(prompts[k]);
       await luuAnhO(ds[k], anh.blob);   // preview vẽ lại các Ô, ghi chú cũ bị xóa
       ketQua.push('Xong · ' + escH(anh.nguon || '') + (anh.giay_phep ? ' · ' + escH(anh.giay_phep) : '') +
@@ -716,11 +718,22 @@ async function taoAnhCho(ds, msgEl) {
   } catch (e) { if (msgEl) msgEl.innerHTML = '<span class="warn">' + escH(e.message) + '</span>'; else alert(e.message); }
   ANH_DANG_TAO = false;
 }
-function taoAnhO(i) { taoAnhCho([i], $('anhMsg' + i)); }
-function taoAnhTatCa() {
+function taoAnhO(i) { taoAnhCho([i], $('anhMsg' + i)); }   // tạo lại đúng Ô này khi bấm tay
+// Tạo một loạt cho mọi Ô trống; Ô đã có ảnh không tạo lại.
+function oTrongAnh() {
   const blocks = parse($('script').value).blocks.filter(b => b.say || b.big);
-  const ds = blocks.map((b, i) => (!b.cta && !b.kind) ? i : -1).filter(i => i >= 0);
-  if (!ds.length) return alert('Chưa có Ô nội dung nào.');
+  return blocks.map((b, i) => (!b.cta && !b.kind && (!b.img || b.img === 'trong')) ? i : -1).filter(i => i >= 0);
+}
+function taoAnhTatCa() {
+  const ds = oTrongAnh();
+  if (!ds.length) { $('anhHetMsg').textContent = 'Mọi Ô đã có ảnh, không tạo lại. Muốn đổi ảnh Ô nào thì bấm Tạo ảnh ở Ô đó.'; return; }
+  taoAnhCho(ds, $('anhHetMsg'));
+}
+// Claude viết xong kịch bản là tự tạo ảnh hết một loạt, không cần bấm từng cái.
+function tuTaoAnhHet() {
+  const ds = oTrongAnh();
+  if (!ds.length || ANH_DANG_TAO) return;
+  $('anhHetMsg').textContent = `Claude viết xong, tự tạo ảnh cho ${ds.length} Ô trống...`;
   taoAnhCho(ds, $('anhHetMsg'));
 }
 function useSample() { $('script').value = SAMPLE; preview(); }

@@ -1421,7 +1421,40 @@ export default {
           const nhanVat = await moTaNhanVat(env, d.nhanVat);
           const sheet = nhanVat.map((n, i) => `Character ${i + 1} (${n.ten}): ${n.mo}`).join('; ');
           const LOAI_ANH = { bia: 'Vertical movie poster composition, dramatic main subject large in frame, space at top, no text.', nen: 'Empty background scene only, no people, no characters, wide establishing shot suitable as a film backdrop.', nhanvat: 'Full-body character portrait, single character standing, plain warm background, character sheet style.', canh: 'One vivid film scene with the characters acting in the setting.', minhhoa: 'One vivid illustration matching the content.' };
-          const system = 'You write image-generation prompts. Image type: ' + (LOAI_ANH[d.loai] || LOAI_ANH.minhhoa) + ' Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school.' +
+          // Vật thể chính rút nguyên văn từ câu thoại: prompt thiếu vật này thì gắn thêm,
+          // tránh FLUX vẽ trừu tượng (quả cầu pha lê cho ô máy gập).
+          const kd = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+          const VAT_THE = [
+            [/may gap|xiaomi|flip|clamshell/, 'a foldable flip smartphone, half-open clamshell phone with a small outer screen', /foldable|flip phone|clamshell/],
+            [/man hinh ngoai/, 'a foldable flip smartphone showing its small outer cover screen with a selfie preview', /outer (cover )?screen|cover screen/],
+            [/dien thoai|smartphone/, 'a smartphone held in hand, screen facing the viewer', /smartphone|phone/],
+            [/selfie|chup anh/, 'a person taking a selfie with a smartphone front camera', /selfie|front camera/],
+            [/man hinh/, 'a bright smartphone screen close-up', /screen/],
+            [/mo hop|unbox/, 'hands unboxing a new product box on a table', /unbox|box/],
+            [/pin|sac /, 'a smartphone charging cable plugged in with a battery icon shape', /charg|battery/],
+            [/camera|may anh/, 'a camera lens close-up', /camera/],
+            [/tai nghe/, 'wireless earbuds and headphones', /earbud|headphone/],
+            [/laptop|may tinh/, 'a laptop computer on a desk', /laptop|computer/],
+            [/dong ho/, 'a smartwatch on a wrist', /smartwatch|watch/],
+            [/tien|gia|dang tien|chi phi|tiet kiem|luong/, 'Vietnamese banknotes and coins on a table', /banknote|money|cash|coin/],
+            [/xe may/, 'a motorbike on a Vietnamese street', /motorbike|motorcycle/],
+            [/o to|xe hoi/, 'a car on a city street', /\bcar\b/],
+            [/benh vien|bac si|kham benh/, 'a doctor in a hospital room', /doctor|hospital/],
+            [/dam cuoi|le cuoi|co dau/, 'a bride and groom at a wedding', /bride|wedding/],
+            [/nhan cuoi|chiec nhan/, 'a gold wedding ring in an open box', /ring/],
+            [/cho |sieu thi|mua sam/, 'a busy Vietnamese market stall with goods', /market|shop/],
+            [/ca phe|tra sua/, 'a cup of Vietnamese iced coffee on a cafe table', /coffee|cafe/],
+            [/cong ty|van phong|di lam/, 'people working at desks in an office', /office|desk/],
+            [/gia dinh|bo me|con cai/, 'a Vietnamese family together at home', /family/],
+            [/cho |meo /, 'a pet dog and cat at home', /dog|cat/],
+            [/nau an|nau com|bep/, 'a person cooking in a home kitchen', /cook|kitchen/],
+            [/mua |ngap/, 'heavy rain on a flooded street with umbrellas', /rain|flood/],
+            [/bien|bai bien/, 'a sunny beach with waves and palm trees', /beach|sea/],
+            [/sinh nhat|banh kem/, 'a birthday cake with candles', /birthday cake|cake/],
+            [/qua tang|hop qua/, 'a wrapped gift box with a ribbon', /gift/],
+          ];
+          const vatThe = c => { const t = kd(c.big + ' ' + c.small + ' ' + c.say); const hit = VAT_THE.filter(([rx]) => rx.test(t)); return hit.slice(0, 2).map(([, en, check]) => ({ en, check })); };
+          const system = 'You write image-generation prompts. Image type: ' + (LOAI_ANH[d.loai] || LOAI_ANH.minhhoa) + ' Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school. CRITICAL: name the literal main object or action from the narration as the first subject of the prompt (for example a foldable flip smartphone for a flip phone review). Never replace a concrete object with an abstract symbol: no glowing orb, no crystal ball, no neon sphere, no abstract light, unless the narration explicitly mentions one.' +
             (nhanVat.length ? ' The SAME main character(s) must appear in every image with the exact same face, hairstyle and outfit described in the character sheet; only the setting, action and facial expression change per cell. Repeat each character description word for word in every prompt. If a cell is purely about an object or product, show the character holding or using it.' : '');
           const user = 'Topic: ' + String(d.topic || '').slice(0, 500) +
             (nhanVat.length ? '\nCharacter sheet (same in every image): ' + sheet : '') +
@@ -1433,7 +1466,19 @@ export default {
           // Gắn nguyên văn mô tả nhân vật vào cuối mỗi prompt để mọi Ô cùng một nhân vật,
           // kể cả khi Claude viết tắt.
           const duoi = nhanVat.length ? ' Same character(s) in every image: ' + sheet + '. Same face, hairstyle and outfit; only setting, action and expression change.' : '';
-          return json({ ok: true, prompts: prompts.map(x => (String(x).slice(0, 700) + duoi).slice(0, 1200)), nhanVat, usage: r.usage });
+          const promptsSach = prompts.map((x, i) => {
+            let p = String(x).slice(0, 700);
+            // Kiểm tra vật thể chính: thiếu thì đặt vật thể lên đầu prompt.
+            const thieu = vatThe(cells[i]).filter(v => !v.check.test(p.toLowerCase()));
+            if (thieu.length) p = thieu.map(v => v.en).join(', ') + ', ' + p;
+            const noiTruuTuong = /qua cau|pha le|neon|truu tuong/.test(kd(cells[i].big + ' ' + cells[i].say));
+            if (!noiTruuTuong) {
+              p = p.replace(/[^,.]*(glowing (crystal )?orb|crystal (ball|orb)|neon (sphere|orb|light)|abstract( sphere| light| orb)?)[^,.]*[,.]?/gi, '').replace(/\s{2,}/g, ' ').trim();
+              p = p.replace(/[,\s]+$/, ''); p += '. Literal concrete subject only, no abstract glowing orb, no crystal ball, no neon sphere, no abstract light shapes.';
+            }
+            return (p + duoi).slice(0, 1200);
+          });
+          return json({ ok: true, prompts: promptsSach, nhanVat, usage: r.usage });
         } catch (e) { return err(e.message || String(e), e.status || 502); }
       }
       // Tạo ảnh theo nội dung: Workers AI FLUX.1 schnell qua binding AI sẵn có (miễn phí
