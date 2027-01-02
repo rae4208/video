@@ -1,0 +1,92 @@
+name: Dựng clip hoạt hình 2D Việt (từ web)
+on:
+  workflow_dispatch:
+    inputs:
+      ma:
+        required: true
+        default: "clip_cua_rae"
+      ten:
+        required: false
+        default: ""
+      kich_ban_json:
+        required: true
+      kich_ban_js:
+        required: true
+      giong:
+        required: true
+        default: "edge:nu"
+permissions:
+  contents: write
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rae4208/hoat-hinh-2d-viet
+          path: hh
+      - name: Ghi kịch bản của Rae vào tin/
+        env:
+          MA: ${{ inputs.ma }}
+          KB_JSON: ${{ inputs.kich_ban_json }}
+          KB_JS: ${{ inputs.kich_ban_js }}
+          GIONG: ${{ inputs.giong }}
+        run: |
+          python - <<'PY'
+          import os, json, pathlib
+          ma = "".join(c for c in os.environ["MA"] if c.isalnum() or c in "_-") or "clip_cua_rae"
+          d = json.loads(os.environ["KB_JSON"]); d["ma"] = ma; d["giong"] = os.environ["GIONG"]
+          for c in d["canh"]: c.pop("giong", None)
+          pathlib.Path(f"hh/tin/{ma}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+          pathlib.Path(f"hh/tin/{ma}.js").write_text(os.environ["KB_JS"], encoding="utf-8")
+          print("clip", ma, len(d["canh"]), "canh, giong", d["giong"])
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Cài Node/Playwright
+        working-directory: hh
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Môi trường dựng
+        working-directory: hh
+        run: |
+          python -m venv .dung
+          .dung/bin/pip install faster-whisper soundfile numpy praat-parselmouth edge-tts
+          python -m venv .giong
+          .giong/bin/pip install "vieneu>=3.9.1" soundfile numpy "numba>=0.61" "llvmlite>=0.44" praat-parselmouth
+      - name: Lấy mẫu clone từ kho giọng xưởng video
+        if: startsWith(inputs.giong, 'clone:')
+        env:
+          GIONG: ${{ inputs.giong }}
+        run: |
+          mkdir -p hh/xuong/giong
+          f=$(basename "${GIONG#clone:}")
+          curl -fL "https://raw.githubusercontent.com/rae4208/video/main/engine/assets/giong/$f" -o "hh/xuong/giong/$f"
+      - name: Dựng clip
+        env:
+          MA: ${{ inputs.ma }}
+        run: |
+          cd hh/xuong
+          python3 lam_clip.py "../tin/${MA}.json" /tmp/clip --luot 2
+          ls -lh /tmp/clip/*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip-${{ inputs.ma }}
+          path: /tmp/clip/*.mp4
+      - name: Đăng release tải clip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MA: ${{ inputs.ma }}
+        run: |
+          gh release create "hh-${MA}-${{ github.run_number }}" /tmp/clip/*.mp4 \
+            --repo rae4208/video \
+            --title "Clip hoạt hình: ${{ inputs.ten }} (${MA})" \
+            --notes "Dựng từ web Hoạt hình 2D Việt của Rae. Nhớ bật nhãn nội dung AI khi đăng."
