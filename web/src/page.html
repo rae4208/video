@@ -87,6 +87,11 @@
       <div id="warns"></div>
       <div id="missing"></div>
       <div id="mayO" class="mayo" hidden></div>
+      <label>Nhân vật trong ảnh (chọn 1–2, ảnh mọi Ô cùng nhân vật này)</label>
+      <div id="nvChon" class="row" style="align-items:center"></div>
+      <input type="text" id="nvTim" placeholder="Tìm nhân vật: tổng tài, thư ký, kế toán, người que..." oninput="nvRender()" style="max-width:420px">
+      <div id="nvDs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+      <div id="nvMsg" class="muted"></div>
       <p class="row"><button class="btn" id="taoAnhHet" onclick="taoAnhTatCa()">Tạo ảnh theo nội dung cho tất cả Ô</button> <span id="anhHetMsg" class="muted"></span></p>
       <div class="cells" id="cells"></div>
     </div>
@@ -630,8 +635,46 @@ function timHinh(i, inp) {
 // (miễn phí 10.000 neurons/ngày), lỗi thì worker dự phòng ảnh CC Openverse kèm nguồn/giấy phép.
 // Ảnh lưu vào anh_rieng để dựng dùng đúng ảnh này.
 let ANH_DANG_TAO = false;
+// ---- chọn nhân vật chính cho ảnh theo nội dung: dàn Kịch tính/người que + bản ghép đã lưu
+let NV_DS = [], NV_CHON = [];
+try { NV_CHON = JSON.parse(localStorage.getItem('hdvt_anh_nv') || '[]'); } catch (e) { NV_CHON = []; }
+const nvKey = nv => nv.nguon + ':' + (nv.ma || nv.id);
+async function nvTai() {
+  try {
+    const d = await api('/api/kho-nv');
+    NV_DS = [
+      ...(d.may || []).filter(nv => ['Kịch tính', 'Người que'].includes(nv.may))
+        .map(nv => ({ nguon: 'may', ma: nv.ma, ten: nv.ten, nhom: nv.nhom, may: nv.may, src: '/kho-may/anh/' + nv.file })),
+      ...(d.items || []).map(nv => ({ nguon: 'cua-minh', id: nv.id, ten: nv.ten, vai: nv.vai || '', nhom: nv.ghep ? 'Bản ghép' : 'Kho của mày',
+        may: nv.ghep ? 'Ghép' : 'Kho', ghep: nv.ghep, src: '/kho-nv/anh/' + (nv.file || nv.anh) })),
+    ];
+    NV_CHON = NV_CHON.filter(k => NV_DS.some(nv => nvKey(nv) === k)).slice(0, 2);
+    nvRender();
+  } catch (e) { $('nvMsg').textContent = 'Không tải được kho nhân vật: ' + e.message; }
+}
+function nvRender() {
+  const q = khongDau(($('nvTim') && $('nvTim').value || '').trim());
+  const chon = NV_DS.filter(nv => NV_CHON.includes(nvKey(nv)));
+  $('nvChon').innerHTML = chon.length
+    ? chon.map(nv => `<span class="chip on" style="display:flex;align-items:center;gap:6px"><img src="${nv.src}" style="width:34px;height:34px;object-fit:cover;border-radius:5px">${escH(nv.ten)} <a href="#" onclick="nvToggle('${nvKey(nv)}');return false">✕</a></span>`).join('')
+    : '<span class="muted">Chưa chọn nhân vật — ảnh sẽ không có nhân vật chính. Chọn 1–2 nhân vật bên dưới, hoặc để trống nếu review máy/vật thể.</span>';
+  const ds = NV_DS.filter(nv => !q || khongDau(nv.ten + ' ' + nv.nhom + ' ' + nv.may).includes(q)).slice(0, 36);
+  $('nvDs').innerHTML = ds.map(nv => `<button class="chip${NV_CHON.includes(nvKey(nv)) ? ' on' : ''}" style="display:flex;align-items:center;gap:6px" onclick="nvToggle('${nvKey(nv)}')">
+    <img src="${nv.src}" loading="lazy" style="width:40px;height:40px;object-fit:cover;border-radius:5px;background:#fff">${escH(nv.ten)}<span class="muted">${escH(nv.may)}</span></button>`).join('')
+    || '<span class="muted">Không thấy nhân vật nào khớp.</span>';
+}
+function nvToggle(k) {
+  if (NV_CHON.includes(k)) NV_CHON = NV_CHON.filter(x => x !== k);
+  else if (NV_CHON.length >= 2) { $('nvMsg').textContent = 'Chỉ chọn tối đa 2 nhân vật, bỏ bớt một người đã.'; return; }
+  else NV_CHON.push(k);
+  $('nvMsg').textContent = '';
+  localStorage.setItem('hdvt_anh_nv', JSON.stringify(NV_CHON));
+  nvRender();
+}
+const nvDaChon = () => NV_DS.filter(nv => NV_CHON.includes(nvKey(nv)))
+  .map(nv => ({ ma: nv.ma || '', ten: nv.ten, vai: nv.vai || '', ghep: nv.ghep || undefined }));
 async function promptAnh(cells) {
-  const j = await api('/api/prompt-anh', { method: 'POST', body: JSON.stringify({ topic: $('topic').value.trim(), cells }) });
+  const j = await api('/api/prompt-anh', { method: 'POST', body: JSON.stringify({ topic: $('topic').value.trim(), cells, nhanVat: nvDaChon() }) });
   if (!Array.isArray(j.prompts) || j.prompts.length !== cells.length) throw new Error('Claude trả prompt ảnh không đủ.');
   return j.prompts;
 }
@@ -656,16 +699,18 @@ async function taoAnhCho(ds, msgEl) {
   const cells = ds.map(i => ({ big: blocks[i].big, small: blocks[i].small, say: blocks[i].say }));
   ANH_DANG_TAO = true;
   try {
-    if (msgEl) msgEl.textContent = 'Claude đang viết prompt ảnh...';
+    const nhacNv = nvDaChon().length ? '' : 'Chưa chọn nhân vật chính — ảnh chỉ có vật thể/cảnh. Muốn có nhân vật thì chọn ở mục Nhân vật trong ảnh. ';
+    if (msgEl) msgEl.textContent = nhacNv + 'Claude đang viết prompt ảnh...';
     const prompts = await promptAnh(cells);
+    const ketQua = [];
     for (let k = 0; k < ds.length; k++) {
       const el = $('anhMsg' + ds[k]) || msgEl;
       if (el) el.textContent = `Đang tạo ảnh ${k + 1}/${ds.length}...`;
       const anh = await sinhAnhContent(prompts[k]);
-      await luuAnhO(ds[k], anh.blob);
-      const el2 = $('anhMsg' + ds[k]);
-      if (el2) el2.innerHTML = 'Xong · ' + escH(anh.nguon || '') + (anh.giay_phep ? ' · ' + escH(anh.giay_phep) : '') +
-        (anh.trang_nguon ? ' · <a href="' + escH(anh.trang_nguon) + '" target="_blank">nguồn</a>' : '') + '<br>Prompt: ' + escH(prompts[k]);
+      await luuAnhO(ds[k], anh.blob);   // preview vẽ lại các Ô, ghi chú cũ bị xóa
+      ketQua.push('Xong · ' + escH(anh.nguon || '') + (anh.giay_phep ? ' · ' + escH(anh.giay_phep) : '') +
+        (anh.trang_nguon ? ' · <a href="' + escH(anh.trang_nguon) + '" target="_blank">nguồn</a>' : '') + '<br>Prompt: ' + escH(prompts[k]));
+      ketQua.forEach((t, j) => { const e2 = $('anhMsg' + ds[j]); if (e2) e2.innerHTML = t; });
     }
     if (msgEl) msgEl.textContent = 'Tạo xong ' + ds.length + ' ảnh theo nội dung.';
   } catch (e) { if (msgEl) msgEl.innerHTML = '<span class="warn">' + escH(e.message) + '</span>'; else alert(e.message); }
@@ -1128,7 +1173,7 @@ async function start() {
     [KHO, PA] = await Promise.all([api('/api/kho'), api('/api/phatam')]);
   } catch (e) { return; }
   for (const [n, m] of Object.entries(veMoi())) if (!KHO.names.includes(n)) { KHO.names.push(n); KHO.meta[n] = m; }
-  show('app'); buildIdx(); buildPaRx(); loadVoices(); loadNhac(); mauSet(MAU);
+  show('app'); buildIdx(); buildPaRx(); loadVoices(); loadNhac(); mauSet(MAU); nvTai();
   $('script').value = localStorage.getItem('hdvt_script') || '';
   $('hotText').value = localStorage.getItem('hdvt_hot') || '';
   $('phone').value = localStorage.getItem('hdvt_contact') || '';

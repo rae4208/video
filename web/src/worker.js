@@ -1326,19 +1326,96 @@ export default {
         return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=3600' } });
       }
 
+
+      // Mô tả nhân vật cho prompt ảnh: rút giới/tóc/trang phục/phụ kiện từ config vai
+      // (tong_tai/kho.js), dàn người que (que3d/may.js) hoặc bản ghép đã lưu, dịch sang
+      // tiếng Anh để Claude + máy sinh ảnh giữ cùng một nhân vật ở mọi Ô.
+      const MAU_TEN = [[0,0,0,'black'],[255,255,255,'white'],[128,128,128,'gray'],[122,22,34,'deep red'],[195,40,58,'red'],
+        [224,123,57,'orange'],[242,193,78,'yellow'],[91,143,106,'green'],[47,98,176,'blue'],[31,39,57,'dark navy'],
+        [58,36,24,'dark brown'],[201,138,58,'light brown'],[232,200,119,'gold'],[244,241,234,'cream'],[255,127,165,'pink'],
+        [122,79,163,'purple'],[47,111,115,'teal'],[169,165,157,'silver gray']];
+      const mauTen = hex => { const m = String(hex || '').match(/^#([0-9a-f]{6})$/i); if (!m) return '';
+        const [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+        return MAU_TEN.map(([R, G, B, t]) => [(r-R)**2 + (g-G)**2 + (b-B)**2, t]).sort((a, b) => a[0] - b[0])[0][1]; };
+      const TOC_TEN = { nguoc: 'slicked-back hair', roi: 'messy hair', nam: 'short neat hair', bui: 'hair in a bun',
+        bob: 'bob haircut', duoi: 'ponytail', cua: 'buzz cut', dai: 'long hair', xoan: 'curly hair', hoi: 'balding hair',
+        haibim: 'two braids', haibui: 'two buns', vuot: 'swept-back hair', phuong: 'traditional royal hairstyle',
+        non: 'conical hat', mu: 'hat', trum: 'headscarf', troc: 'shaved head', vua: 'crown' };
+      const DO_TEN = { vest: 'tailored suit', vestmo: 'open blazer outfit', vestno: 'tuxedo with bow tie',
+        somivay: 'blouse and pencil skirt', hoodie: 'hoodie', blouse: 'doctor coat', tapde: 'apron outfit',
+        dam: 'dress', nut: 'button-up outfit', bao: 'work uniform', dai: 'ao dai', giap: 'armor', hoa: 'floral outfit',
+        linh: 'soldier uniform', long: 'fur-trimmed robe', tau: 'traditional Chinese-style outfit' };
+      const CAM_TEN = { ly_ruou: 'wine glass', cap: 'briefcase', ho_so: 'folder of documents', dien_thoai: 'phone',
+        may_tinh: 'calculator', khay_banh: 'tray of cakes', khay_cafe: 'coffee tray', hop_hang: 'delivery box',
+        em_be: 'baby', hoa: 'bouquet', sach: 'book', kiem: 'sword', quat: 'fan', tui_xach: 'handbag',
+        the_tien: 'bank card', micro: 'microphone', gio: 'basket', keo: 'scissors', bua: 'hammer', co_le: 'wrench' };
+      function moTaCfg(cfg, nu) {
+        if (!cfg || typeof cfg !== 'object') return '';
+        const p = [nu || cfg.nu ? 'a Vietnamese woman' : 'a Vietnamese man'];
+        if (cfg.toc && TOC_TEN[cfg.toc]) p.push((mauTen(cfg.mau) ? mauTen(cfg.mau) + ' ' : '') + TOC_TEN[cfg.toc]);
+        if (cfg.do && DO_TEN[cfg.do]) p.push('wearing a ' + (mauTen(cfg.ao) ? mauTen(cfg.ao) + ' ' : '') + DO_TEN[cfg.do]);
+        else if (cfg.ao) p.push('wearing a ' + mauTen(cfg.ao) + ' top');
+        if (cfg.vay) p.push(mauTen(cfg.vay) + ' skirt');
+        if (cfg.quan) p.push(mauTen(cfg.quan) + ' trousers');
+        if (cfg.cavat) p.push(mauTen(cfg.cavat) + ' tie');
+        if (cfg.khanTui) p.push(mauTen(cfg.khanTui) + ' pocket square');
+        if (cfg.kinh) p.push('glasses');
+        if (cfg.kinhden) p.push('black sunglasses');
+        if (cfg.the) p.push('employee ID badge');
+        if (cfg.khuyen) p.push(mauTen(cfg.khuyen) + ' earrings');
+        if (cfg.dongho) p.push('wristwatch');
+        if (cfg.got) p.push('high heels');
+        if (cfg.son) p.push(mauTen(cfg.son) + ' lipstick');
+        if (cfg.rau) p.push('beard');
+        if (cfg.ria) p.push('mustache');
+        if (cfg.tai) p.push('earpiece');
+        if (cfg.camDo && CAM_TEN[cfg.camDo]) p.push('holding a ' + CAM_TEN[cfg.camDo]);
+        return p.join(', ');
+      }
+      async function moTaNhanVat(env, ds) {
+        const out = [];
+        let khoTxt = '', queTxt = '';
+        for (const nv of (Array.isArray(ds) ? ds : []).slice(0, 2)) {
+          const ten = String(nv.ten || '').slice(0, 60), ma = String(nv.ma || '').replace(/[^a-z0-9_]/g, '');
+          let mo = '';
+          const g = ghepSach(nv.ghep);
+          if (g) mo = moTaCfg(g.cfg, g.nu);
+          if (!mo && ma && !ma.startsWith('que_')) {
+            if (!khoTxt) { const r = await rawFile(env, 'tong_tai/kho.js'); khoTxt = r.ok ? await r.text() : ''; }
+            const m = khoTxt.match(new RegExp("\\['" + ma + "',\\s*'[^']*',\\s*(\\{[^}]*\\})"));
+            if (m) { const cfg = {}; for (const f of m[1].matchAll(/(\w+):\s*(?:'([^']*)'|([0-9.]+))/g)) cfg[f[1]] = f[2] !== undefined ? f[2] : +f[3]; mo = moTaCfg(cfg); }
+          }
+          if (!mo && ma.startsWith('que_')) {
+            if (!queTxt) { const r = await rawFile(env, 'que3d/may.js'); queTxt = r.ok ? await r.text() : ''; }
+            const m = queTxt.match(new RegExp("\\['" + ma + "',\\s*'[^']*',\\s*'([^']*)',\\s*([01])"));
+            if (m) mo = (m[2] === '1' ? 'a Vietnamese woman' : 'a Vietnamese man') + ' playing the role: ' + m[1];
+          }
+          if (!mo) mo = 'a Vietnamese adult' + (nv.vai ? ' playing the role: ' + String(nv.vai).slice(0, 80) : '');
+          out.push({ ten, mo });
+        }
+        return out;
+      }
       if (p === '/api/prompt-anh' && req.method === 'POST') {
         try {
           const d = await req.json().catch(() => ({}));
           const cells = (Array.isArray(d.cells) ? d.cells : []).slice(0, 40).map(c => ({
             big: String(c.big || '').slice(0, 200), small: String(c.small || '').slice(0, 200), say: String(c.say || '').slice(0, 600) }));
           if (!cells.length) return err('Chưa có Ô nào để viết prompt ảnh.');
-          const system = 'You write image-generation prompts. Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school.';
-          const user = 'Topic: ' + String(d.topic || '').slice(0, 500) + '\nCells:\n' + cells.map((c, i) => `${i + 1}. Headline: ${c.big} | ${c.small}\nNarration: ${c.say}`).join('\n');
+          const nhanVat = await moTaNhanVat(env, d.nhanVat);
+          const sheet = nhanVat.map((n, i) => `Character ${i + 1} (${n.ten}): ${n.mo}`).join('; ');
+          const system = 'You write image-generation prompts. Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school.' +
+            (nhanVat.length ? ' The SAME main character(s) must appear in every image with the exact same face, hairstyle and outfit described in the character sheet; only the setting, action and facial expression change per cell. Repeat each character description word for word in every prompt. If a cell is purely about an object or product, show the character holding or using it.' : '');
+          const user = 'Topic: ' + String(d.topic || '').slice(0, 500) +
+            (nhanVat.length ? '\nCharacter sheet (same in every image): ' + sheet : '') +
+            '\nCells:\n' + cells.map((c, i) => `${i + 1}. Headline: ${c.big} | ${c.small}\nNarration: ${c.say}`).join('\n');
           const r = await claudeCall(env, { system, user, maxTokens: 2500, traCuu: false });
           const m = r.text.match(/\[[\s\S]*\]/);
           const prompts = m ? JSON.parse(m[0]) : null;
           if (!Array.isArray(prompts) || prompts.length !== cells.length) return err('Claude trả prompt ảnh không đúng dạng, bấm lại.', 502);
-          return json({ ok: true, prompts: prompts.map(x => String(x).slice(0, 900)), usage: r.usage });
+          // Gắn nguyên văn mô tả nhân vật vào cuối mỗi prompt để mọi Ô cùng một nhân vật,
+          // kể cả khi Claude viết tắt.
+          const duoi = nhanVat.length ? ' Same character(s) in every image: ' + sheet + '. Same face, hairstyle and outfit; only setting, action and expression change.' : '';
+          return json({ ok: true, prompts: prompts.map(x => (String(x).slice(0, 700) + duoi).slice(0, 1200)), nhanVat, usage: r.usage });
         } catch (e) { return err(e.message || String(e), e.status || 502); }
       }
       // Tạo ảnh theo nội dung: Workers AI FLUX.1 schnell qua binding AI sẵn có (miễn phí
