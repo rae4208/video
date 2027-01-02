@@ -3998,5 +3998,612 @@
    "hoa hồng"
   ],
   "lo": 90
+ },
+ "chi_ke_toan": {
+  "ten": "Chị kế toán",
+  "tu_khoa": [
+   "kế toán",
+   "sổ sách",
+   "máy tính tiền",
+   "báo cáo tài chính"
+  ],
+  "lo": 90
+ },
+ "chi_nhan_su": {
+  "ten": "Chị nhân sự",
+  "tu_khoa": [
+   "nhân sự",
+   "tuyển dụng",
+   "hồ sơ nhân viên",
+   "thẻ nhân viên"
+  ],
+  "lo": 90
+ },
+ "co_ban_banh": {
+  "ten": "Cô bán bánh",
+  "tu_khoa": [
+   "bán bánh",
+   "tiệm bánh",
+   "khay bánh",
+   "làm bánh"
+  ],
+  "lo": 90
+ },
+ "anh_shipper": {
+  "ten": "Anh shipper",
+  "tu_khoa": [
+   "shipper",
+   "giao hàng",
+   "đơn hàng",
+   "gói hàng"
+  ],
+  "lo": 90
+ },
+ "bac_si_kham_benh": {
+  "ten": "Bác sĩ khám bệnh",
+  "tu_khoa": [
+   "bác sĩ",
+   "khám bệnh",
+   "ống nghe",
+   "phòng khám"
+  ],
+  "lo": 90
+ },
+ "dau_bep_nau_an": {
+  "ten": "Đầu bếp",
+  "tu_khoa": [
+   "đầu bếp",
+   "bếp trưởng",
+   "nấu ăn nhà hàng",
+   "chảo lửa"
+  ],
+  "lo": 90
+ },
+ "canh_sat_giao_thong": {
+  "ten": "Cảnh sát giao thông",
+  "tu_khoa": [
+   "cảnh sát",
+   "công an",
+   "giao thông",
+   "thổi còi"
+  ],
+  "lo": 90
+ },
+ "cong_nhan_xay_dung": {
+  "ten": "Công nhân xây dựng",
+  "tu_khoa": [
+   "công nhân",
+   "xây dựng",
+   "mũ bảo hộ",
+   "công trường"
+  ],
+  "lo": 90
+ },
+ "nong_dan_lam_ruong": {
+  "ten": "Nông dân làm ruộng",
+  "tu_khoa": [
+   "nông dân",
+   "làm ruộng",
+   "gặt lúa",
+   "đồng lúa"
+  ],
+  "lo": 90
+ },
+ "streamer_livestream": {
+  "ten": "Streamer livestream",
+  "tu_khoa": [
+   "streamer",
+   "livestream",
+   "phát trực tiếp",
+   "đèn ring light"
+  ],
+  "lo": 90
+ },
+ "luat_su": {
+  "ten": "Luật sư",
+  "tu_khoa": [
+   "luật sư",
+   "tòa án",
+   "cán cân công lý",
+   "tranh tụng"
+  ],
+  "lo": 90
+ },
+ "nhan_vien_ngan_hang": {
+  "ten": "Nhân viên ngân hàng",
+  "tu_khoa": [
+   "ngân hàng",
+   "giao dịch viên",
+   "quầy ngân hàng",
+   "rút tiền"
+  ],
+  "lo": 90
+ },
+ "tong_tai": {
+  "ten": "Tổng tài",
+  "tu_khoa": [
+   "tổng tài",
+   "giám đốc",
+   "chủ tịch",
+   "sếp lớn"
+  ],
+  "lo": 90
+ },
+ "thu_ky": {
+  "ten": "Thư ký",
+  "tu_khoa": [
+   "thư ký",
+   "trợ lý",
+   "hồ sơ công ty"
+  ],
+  "lo": 90
+ },
+ "me_chong": {
+  "ten": "Mẹ chồng",
+  "tu_khoa": [
+   "mẹ chồng",
+   "bà nội",
+   "mẹ chồng khó tính"
+  ],
+  "lo": 90
+ },
+ "tra_xanh": {
+  "ten": "Trà xanh",
+  "tu_khoa": [
+   "trà xanh",
+   "tiểu tam",
+   "người thứ ba",
+   "kẻ thứ ba"
+  ],
+  "lo": 90
+ },
+ "hon_the": {
+  "ten": "Hôn thê",
+  "tu_khoa": [
+   "hôn thê",
+   "vợ sắp cưới",
+   "nhẫn đính hôn"
+  ],
+  "lo": 90
+ },
+ "ve_si": {
+  "ten": "Vệ sĩ",
+  "tu_khoa": [
+   "vệ sĩ",
+   "bảo vệ",
+   "cận vệ"
+  ],
+  "lo": 90
+ },
+ "cai_nhau": {
+  "ten": "Cãi nhau",
+  "tu_khoa": [
+   "cãi nhau",
+   "cãi vã",
+   "chửi nhau",
+   "tranh cãi"
+  ],
+  "lo": 90
+ },
+ "tat_vao_mat": {
+  "ten": "Tát vào mặt",
+  "tu_khoa": [
+   "tát",
+   "bạt tai",
+   "đánh vào mặt"
+  ],
+  "lo": 90
+ },
+ "quy_xin_loi": {
+  "ten": "Quỳ xin lỗi",
+  "tu_khoa": [
+   "quỳ",
+   "quỳ xin lỗi",
+   "cầu xin",
+   "van xin"
+  ],
+  "lo": 90
+ },
+ "bo_di_keo_vali": {
+  "ten": "Bỏ đi kéo vali",
+  "tu_khoa": [
+   "bỏ đi",
+   "rời đi",
+   "kéo vali",
+   "bỏ nhà đi"
+  ],
+  "lo": 90
+ },
+ "om_nhau": {
+  "ten": "Ôm nhau",
+  "tu_khoa": [
+   "ôm",
+   "ôm nhau",
+   "ôm chặt"
+  ],
+  "lo": 90
+ },
+ "hon_nhau": {
+  "ten": "Hôn nhau",
+  "tu_khoa": [
+   "hôn",
+   "hôn nhau",
+   "hôn má"
+  ],
+  "lo": 90
+ },
+ "di_cho": {
+  "ten": "Đi chợ",
+  "tu_khoa": [
+   "đi chợ",
+   "chợ",
+   "mua rau",
+   "mua đồ ăn"
+  ],
+  "lo": 90
+ },
+ "nau_com": {
+  "ten": "Nấu cơm",
+  "tu_khoa": [
+   "nấu cơm",
+   "nấu ăn ở nhà",
+   "bếp nhà"
+  ],
+  "lo": 90
+ },
+ "rua_chen": {
+  "ten": "Rửa chén",
+  "tu_khoa": [
+   "rửa chén",
+   "rửa bát",
+   "bồn rửa"
+  ],
+  "lo": 90
+ },
+ "giat_do_phoi": {
+  "ten": "Giặt đồ phơi",
+  "tu_khoa": [
+   "giặt đồ",
+   "phơi đồ",
+   "phơi quần áo"
+  ],
+  "lo": 90
+ },
+ "don_nha_quet": {
+  "ten": "Dọn nhà",
+  "tu_khoa": [
+   "dọn nhà",
+   "quét nhà",
+   "lau nhà"
+  ],
+  "lo": 90
+ },
+ "tap_the_duc_sang": {
+  "ten": "Tập thể dục",
+  "tu_khoa": [
+   "tập thể dục",
+   "thể dục buổi sáng",
+   "vận động"
+  ],
+  "lo": 90
+ },
+ "ngu_ngon": {
+  "ten": "Ngủ ngon",
+  "tu_khoa": [
+   "ngủ",
+   "đi ngủ",
+   "ngủ ngon",
+   "giấc ngủ"
+  ],
+  "lo": 90
+ },
+ "met_moi": {
+  "ten": "Mệt mỏi",
+  "tu_khoa": [
+   "mệt",
+   "mệt mỏi",
+   "kiệt sức",
+   "ngáp"
+  ],
+  "lo": 90
+ },
+ "bi_benh": {
+  "ten": "Bị bệnh",
+  "tu_khoa": [
+   "bệnh",
+   "ốm",
+   "sốt",
+   "đau đầu"
+  ],
+  "lo": 90
+ },
+ "uong_thuoc": {
+  "ten": "Uống thuốc",
+  "tu_khoa": [
+   "uống thuốc",
+   "thuốc",
+   "viên thuốc"
+  ],
+  "lo": 90
+ },
+ "di_lam_xe_may": {
+  "ten": "Đi làm",
+  "tu_khoa": [
+   "đi làm",
+   "đi làm buổi sáng",
+   "tới công ty"
+  ],
+  "lo": 90
+ },
+ "ket_xe": {
+  "ten": "Kẹt xe",
+  "tu_khoa": [
+   "kẹt xe",
+   "tắc đường",
+   "ùn tắc"
+  ],
+  "lo": 90
+ },
+ "mua_ngap": {
+  "ten": "Mưa ngập",
+  "tu_khoa": [
+   "mưa ngập",
+   "ngập nước",
+   "lội nước",
+   "mưa lớn"
+  ],
+  "lo": 90
+ },
+ "nang_nong": {
+  "ten": "Nắng nóng",
+  "tu_khoa": [
+   "nắng nóng",
+   "nóng bức",
+   "trời nóng",
+   "quạt"
+  ],
+  "lo": 90
+ },
+ "cup_dien": {
+  "ten": "Cúp điện",
+  "tu_khoa": [
+   "cúp điện",
+   "mất điện",
+   "đèn cầy",
+   "nến"
+  ],
+  "lo": 90
+ },
+ "het_tien": {
+  "ten": "Hết tiền",
+  "tu_khoa": [
+   "hết tiền",
+   "rỗng túi",
+   "không còn tiền",
+   "nghèo"
+  ],
+  "lo": 90
+ },
+ "trung_so": {
+  "ten": "Trúng số",
+  "tu_khoa": [
+   "trúng số",
+   "trúng thưởng",
+   "vé số",
+   "độc đắc"
+  ],
+  "lo": 90
+ },
+ "tang_luong": {
+  "ten": "Tăng lương",
+  "tu_khoa": [
+   "tăng lương",
+   "lương",
+   "thưởng",
+   "phong bì tiền"
+  ],
+  "lo": 90
+ },
+ "nghi_viec": {
+  "ten": "Nghỉ việc",
+  "tu_khoa": [
+   "nghỉ việc",
+   "thôi việc",
+   "rời công ty",
+   "thùng đồ"
+  ],
+  "lo": 90
+ },
+ "phong_van_xin_viec_moi": {
+  "ten": "Phỏng vấn xin việc",
+  "tu_khoa": [
+   "phỏng vấn",
+   "xin việc",
+   "ứng tuyển"
+  ],
+  "lo": 90
+ },
+ "hop_lop": {
+  "ten": "Họp lớp",
+  "tu_khoa": [
+   "họp lớp",
+   "bạn cũ",
+   "gặp lại bạn"
+  ],
+  "lo": 90
+ },
+ "sinh_nhat_ban": {
+  "ten": "Sinh nhật bạn",
+  "tu_khoa": [
+   "sinh nhật bạn",
+   "tiệc sinh nhật",
+   "bánh kem"
+  ],
+  "lo": 90
+ },
+ "dam_cuoi_ban": {
+  "ten": "Đám cưới bạn",
+  "tu_khoa": [
+   "đám cưới bạn",
+   "dự đám cưới",
+   "tiệc cưới"
+  ],
+  "lo": 90
+ },
+ "ve_que": {
+  "ten": "Về quê",
+  "tu_khoa": [
+   "về quê",
+   "quê nhà",
+   "về nhà bố mẹ"
+  ],
+  "lo": 90
+ },
+ "tet_nguyen_dan": {
+  "ten": "Tết Nguyên đán",
+  "tu_khoa": [
+   "tết",
+   "tết nguyên đán",
+   "bánh chưng",
+   "hoa đào"
+  ],
+  "lo": 90
+ },
+ "li_xi": {
+  "ten": "Lì xì",
+  "tu_khoa": [
+   "lì xì",
+   "bao lì xì",
+   "mừng tuổi"
+  ],
+  "lo": 90
+ },
+ "phao_hoa": {
+  "ten": "Pháo hoa",
+  "tu_khoa": [
+   "pháo hoa",
+   "bắn pháo hoa",
+   "đêm giao thừa"
+  ],
+  "lo": 90
+ },
+ "tra_sua": {
+  "ten": "Trà sữa",
+  "tu_khoa": [
+   "trà sữa",
+   "trân châu",
+   "uống trà sữa"
+  ],
+  "lo": 90
+ },
+ "ca_phe_via_he": {
+  "ten": "Cà phê vỉa hè",
+  "tu_khoa": [
+   "cà phê",
+   "cà phê đá",
+   "quán cà phê"
+  ],
+  "lo": 90
+ },
+ "an_lau": {
+  "ten": "Ăn lẩu",
+  "tu_khoa": [
+   "lẩu",
+   "ăn lẩu",
+   "nồi lẩu"
+  ],
+  "lo": 90
+ },
+ "trang_diem": {
+  "ten": "Trang điểm",
+  "tu_khoa": [
+   "trang điểm",
+   "makeup",
+   "son phấn",
+   "gương trang điểm"
+  ],
+  "lo": 90
+ },
+ "cat_toc": {
+  "ten": "Cắt tóc",
+  "tu_khoa": [
+   "cắt tóc",
+   "tiệm tóc",
+   "thợ cắt tóc"
+  ],
+  "lo": 90
+ },
+ "lam_mong": {
+  "ten": "Làm móng",
+  "tu_khoa": [
+   "làm móng",
+   "nail",
+   "sơn móng"
+  ],
+  "lo": 90
+ },
+ "sua_xe_may": {
+  "ten": "Sửa xe máy",
+  "tu_khoa": [
+   "sửa xe",
+   "thợ sửa xe",
+   "hỏng xe"
+  ],
+  "lo": 90
+ },
+ "tuoi_cay": {
+  "ten": "Tưới cây",
+  "tu_khoa": [
+   "tưới cây",
+   "trồng cây",
+   "ban công",
+   "vườn"
+  ],
+  "lo": 90
+ },
+ "cau_ca": {
+  "ten": "Câu cá",
+  "tu_khoa": [
+   "câu cá",
+   "cần câu",
+   "hồ cá"
+  ],
+  "lo": 90
+ },
+ "hat_karaoke": {
+  "ten": "Hát karaoke",
+  "tu_khoa": [
+   "karaoke",
+   "hát",
+   "micro"
+  ],
+  "lo": 90
+ },
+ "xem_phim": {
+  "ten": "Xem phim",
+  "tu_khoa": [
+   "xem phim",
+   "phim",
+   "bắp rang"
+  ],
+  "lo": 90
+ },
+ "tap_yoga": {
+  "ten": "Tập yoga",
+  "tu_khoa": [
+   "yoga",
+   "tập yoga",
+   "thiền"
+  ],
+  "lo": 90
+ },
+ "da_bong": {
+  "ten": "Đá bóng",
+  "tu_khoa": [
+   "đá bóng",
+   "bóng đá",
+   "sân bóng"
+  ],
+  "lo": 90
  }
 }

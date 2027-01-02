@@ -5122,6 +5122,24 @@
    "goi": "VAI: <tên> = thầy giáo"
   },
   {
+   "ma": "que_hoc_sinh_nu",
+   "ten": "Học sinh nữ người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoc_sinh_nu.jpg",
+   "goi": "VAI: <tên> = học sinh nữ"
+  },
+  {
+   "ma": "que_hoc_sinh_nam",
+   "ten": "Học sinh nam người que",
+   "nhom": "NGƯỜI QUE",
+   "e": "",
+   "may": "Người que",
+   "file": "que_hoc_sinh_nam.jpg",
+   "goi": "VAI: <tên> = học sinh nam"
+  },
+  {
    "ma": "que_dau_bep",
    "ten": "Đầu bếp người que",
    "nhom": "NGƯỜI QUE",
@@ -5507,24 +5525,6 @@
    "may": "Người que",
    "file": "que_ngua.jpg",
    "goi": "VAI: <tên> = ngựa"
-  },
-  {
-   "ma": "que_cho_vang",
-   "ten": "Chó vàng người que",
-   "nhom": "NGƯỜI QUE",
-   "e": "",
-   "may": "Người que",
-   "file": "que_cho_vang.jpg",
-   "goi": "VAI: <tên> = chó vàng người que"
-  },
-  {
-   "ma": "que_cho_muc",
-   "ten": "Chó đen người que",
-   "nhom": "NGƯỜI QUE",
-   "e": "",
-   "may": "Người que",
-   "file": "que_cho_muc.jpg",
-   "goi": "VAI: <tên> = chó đen người que"
   },
   {
    "ma": "canh_anime_ao_sen",
@@ -6101,6 +6101,582 @@
    "may": "Vẽ tay",
    "file": "ve_tay_hoa_tuoi.jpg",
    "goi": "HÌNH: hoa tươi"
+  },
+  {
+   "ma": "ve_tay_chi_ke_toan",
+   "ten": "Chị kế toán",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_chi_ke_toan.jpg",
+   "goi": "HÌNH: chị kế toán"
+  },
+  {
+   "ma": "ve_tay_chi_nhan_su",
+   "ten": "Chị nhân sự",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_chi_nhan_su.jpg",
+   "goi": "HÌNH: chị nhân sự"
+  },
+  {
+   "ma": "ve_tay_co_ban_banh",
+   "ten": "Cô bán bánh",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_co_ban_banh.jpg",
+   "goi": "HÌNH: cô bán bánh"
+  },
+  {
+   "ma": "ve_tay_anh_shipper",
+   "ten": "Anh shipper",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_anh_shipper.jpg",
+   "goi": "HÌNH: anh shipper"
+  },
+  {
+   "ma": "ve_tay_bac_si_kham_benh",
+   "ten": "Bác sĩ khám bệnh",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bac_si_kham_benh.jpg",
+   "goi": "HÌNH: bác sĩ khám bệnh"
+  },
+  {
+   "ma": "ve_tay_dau_bep_nau_an",
+   "ten": "Đầu bếp",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_dau_bep_nau_an.jpg",
+   "goi": "HÌNH: đầu bếp"
+  },
+  {
+   "ma": "ve_tay_canh_sat_giao_thong",
+   "ten": "Cảnh sát giao thông",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_canh_sat_giao_thong.jpg",
+   "goi": "HÌNH: cảnh sát giao thông"
+  },
+  {
+   "ma": "ve_tay_cong_nhan_xay_dung",
+   "ten": "Công nhân xây dựng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cong_nhan_xay_dung.jpg",
+   "goi": "HÌNH: công nhân xây dựng"
+  },
+  {
+   "ma": "ve_tay_nong_dan_lam_ruong",
+   "ten": "Nông dân làm ruộng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nong_dan_lam_ruong.jpg",
+   "goi": "HÌNH: nông dân làm ruộng"
+  },
+  {
+   "ma": "ve_tay_streamer_livestream",
+   "ten": "Streamer livestream",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_streamer_livestream.jpg",
+   "goi": "HÌNH: streamer livestream"
+  },
+  {
+   "ma": "ve_tay_luat_su",
+   "ten": "Luật sư",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_luat_su.jpg",
+   "goi": "HÌNH: luật sư"
+  },
+  {
+   "ma": "ve_tay_nhan_vien_ngan_hang",
+   "ten": "Nhân viên ngân hàng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nhan_vien_ngan_hang.jpg",
+   "goi": "HÌNH: nhân viên ngân hàng"
+  },
+  {
+   "ma": "ve_tay_tong_tai",
+   "ten": "Tổng tài",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tong_tai.jpg",
+   "goi": "HÌNH: tổng tài"
+  },
+  {
+   "ma": "ve_tay_thu_ky",
+   "ten": "Thư ký",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_thu_ky.jpg",
+   "goi": "HÌNH: thư ký"
+  },
+  {
+   "ma": "ve_tay_me_chong",
+   "ten": "Mẹ chồng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_me_chong.jpg",
+   "goi": "HÌNH: mẹ chồng"
+  },
+  {
+   "ma": "ve_tay_tra_xanh",
+   "ten": "Trà xanh",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tra_xanh.jpg",
+   "goi": "HÌNH: trà xanh"
+  },
+  {
+   "ma": "ve_tay_hon_the",
+   "ten": "Hôn thê",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hon_the.jpg",
+   "goi": "HÌNH: hôn thê"
+  },
+  {
+   "ma": "ve_tay_ve_si",
+   "ten": "Vệ sĩ",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ve_si.jpg",
+   "goi": "HÌNH: vệ sĩ"
+  },
+  {
+   "ma": "ve_tay_cai_nhau",
+   "ten": "Cãi nhau",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cai_nhau.jpg",
+   "goi": "HÌNH: cãi nhau"
+  },
+  {
+   "ma": "ve_tay_tat_vao_mat",
+   "ten": "Tát vào mặt",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tat_vao_mat.jpg",
+   "goi": "HÌNH: tát vào mặt"
+  },
+  {
+   "ma": "ve_tay_quy_xin_loi",
+   "ten": "Quỳ xin lỗi",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_quy_xin_loi.jpg",
+   "goi": "HÌNH: quỳ xin lỗi"
+  },
+  {
+   "ma": "ve_tay_bo_di_keo_vali",
+   "ten": "Bỏ đi kéo vali",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bo_di_keo_vali.jpg",
+   "goi": "HÌNH: bỏ đi kéo vali"
+  },
+  {
+   "ma": "ve_tay_om_nhau",
+   "ten": "Ôm nhau",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_om_nhau.jpg",
+   "goi": "HÌNH: ôm nhau"
+  },
+  {
+   "ma": "ve_tay_hon_nhau",
+   "ten": "Hôn nhau",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hon_nhau.jpg",
+   "goi": "HÌNH: hôn nhau"
+  },
+  {
+   "ma": "ve_tay_di_cho",
+   "ten": "Đi chợ",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_di_cho.jpg",
+   "goi": "HÌNH: đi chợ"
+  },
+  {
+   "ma": "ve_tay_nau_com",
+   "ten": "Nấu cơm",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nau_com.jpg",
+   "goi": "HÌNH: nấu cơm"
+  },
+  {
+   "ma": "ve_tay_rua_chen",
+   "ten": "Rửa chén",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_rua_chen.jpg",
+   "goi": "HÌNH: rửa chén"
+  },
+  {
+   "ma": "ve_tay_giat_do_phoi",
+   "ten": "Giặt đồ phơi",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_giat_do_phoi.jpg",
+   "goi": "HÌNH: giặt đồ phơi"
+  },
+  {
+   "ma": "ve_tay_don_nha_quet",
+   "ten": "Dọn nhà",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_don_nha_quet.jpg",
+   "goi": "HÌNH: dọn nhà"
+  },
+  {
+   "ma": "ve_tay_tap_the_duc_sang",
+   "ten": "Tập thể dục",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tap_the_duc_sang.jpg",
+   "goi": "HÌNH: tập thể dục"
+  },
+  {
+   "ma": "ve_tay_ngu_ngon",
+   "ten": "Ngủ ngon",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ngu_ngon.jpg",
+   "goi": "HÌNH: ngủ ngon"
+  },
+  {
+   "ma": "ve_tay_met_moi",
+   "ten": "Mệt mỏi",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_met_moi.jpg",
+   "goi": "HÌNH: mệt mỏi"
+  },
+  {
+   "ma": "ve_tay_bi_benh",
+   "ten": "Bị bệnh",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_bi_benh.jpg",
+   "goi": "HÌNH: bị bệnh"
+  },
+  {
+   "ma": "ve_tay_uong_thuoc",
+   "ten": "Uống thuốc",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_uong_thuoc.jpg",
+   "goi": "HÌNH: uống thuốc"
+  },
+  {
+   "ma": "ve_tay_di_lam_xe_may",
+   "ten": "Đi làm",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_di_lam_xe_may.jpg",
+   "goi": "HÌNH: đi làm"
+  },
+  {
+   "ma": "ve_tay_ket_xe",
+   "ten": "Kẹt xe",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ket_xe.jpg",
+   "goi": "HÌNH: kẹt xe"
+  },
+  {
+   "ma": "ve_tay_mua_ngap",
+   "ten": "Mưa ngập",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_mua_ngap.jpg",
+   "goi": "HÌNH: mưa ngập"
+  },
+  {
+   "ma": "ve_tay_nang_nong",
+   "ten": "Nắng nóng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nang_nong.jpg",
+   "goi": "HÌNH: nắng nóng"
+  },
+  {
+   "ma": "ve_tay_cup_dien",
+   "ten": "Cúp điện",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cup_dien.jpg",
+   "goi": "HÌNH: cúp điện"
+  },
+  {
+   "ma": "ve_tay_het_tien",
+   "ten": "Hết tiền",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_het_tien.jpg",
+   "goi": "HÌNH: hết tiền"
+  },
+  {
+   "ma": "ve_tay_trung_so",
+   "ten": "Trúng số",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_trung_so.jpg",
+   "goi": "HÌNH: trúng số"
+  },
+  {
+   "ma": "ve_tay_tang_luong",
+   "ten": "Tăng lương",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tang_luong.jpg",
+   "goi": "HÌNH: tăng lương"
+  },
+  {
+   "ma": "ve_tay_nghi_viec",
+   "ten": "Nghỉ việc",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_nghi_viec.jpg",
+   "goi": "HÌNH: nghỉ việc"
+  },
+  {
+   "ma": "ve_tay_phong_van_xin_viec_moi",
+   "ten": "Phỏng vấn xin việc",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_phong_van_xin_viec_moi.jpg",
+   "goi": "HÌNH: phỏng vấn xin việc"
+  },
+  {
+   "ma": "ve_tay_hop_lop",
+   "ten": "Họp lớp",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hop_lop.jpg",
+   "goi": "HÌNH: họp lớp"
+  },
+  {
+   "ma": "ve_tay_sinh_nhat_ban",
+   "ten": "Sinh nhật bạn",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_sinh_nhat_ban.jpg",
+   "goi": "HÌNH: sinh nhật bạn"
+  },
+  {
+   "ma": "ve_tay_dam_cuoi_ban",
+   "ten": "Đám cưới bạn",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_dam_cuoi_ban.jpg",
+   "goi": "HÌNH: đám cưới bạn"
+  },
+  {
+   "ma": "ve_tay_ve_que",
+   "ten": "Về quê",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ve_que.jpg",
+   "goi": "HÌNH: về quê"
+  },
+  {
+   "ma": "ve_tay_tet_nguyen_dan",
+   "ten": "Tết Nguyên đán",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tet_nguyen_dan.jpg",
+   "goi": "HÌNH: tết nguyên đán"
+  },
+  {
+   "ma": "ve_tay_li_xi",
+   "ten": "Lì xì",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_li_xi.jpg",
+   "goi": "HÌNH: lì xì"
+  },
+  {
+   "ma": "ve_tay_phao_hoa",
+   "ten": "Pháo hoa",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_phao_hoa.jpg",
+   "goi": "HÌNH: pháo hoa"
+  },
+  {
+   "ma": "ve_tay_tra_sua",
+   "ten": "Trà sữa",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tra_sua.jpg",
+   "goi": "HÌNH: trà sữa"
+  },
+  {
+   "ma": "ve_tay_ca_phe_via_he",
+   "ten": "Cà phê vỉa hè",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_ca_phe_via_he.jpg",
+   "goi": "HÌNH: cà phê vỉa hè"
+  },
+  {
+   "ma": "ve_tay_an_lau",
+   "ten": "Ăn lẩu",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_an_lau.jpg",
+   "goi": "HÌNH: ăn lẩu"
+  },
+  {
+   "ma": "ve_tay_trang_diem",
+   "ten": "Trang điểm",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_trang_diem.jpg",
+   "goi": "HÌNH: trang điểm"
+  },
+  {
+   "ma": "ve_tay_cat_toc",
+   "ten": "Cắt tóc",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cat_toc.jpg",
+   "goi": "HÌNH: cắt tóc"
+  },
+  {
+   "ma": "ve_tay_lam_mong",
+   "ten": "Làm móng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_lam_mong.jpg",
+   "goi": "HÌNH: làm móng"
+  },
+  {
+   "ma": "ve_tay_sua_xe_may",
+   "ten": "Sửa xe máy",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_sua_xe_may.jpg",
+   "goi": "HÌNH: sửa xe máy"
+  },
+  {
+   "ma": "ve_tay_tuoi_cay",
+   "ten": "Tưới cây",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tuoi_cay.jpg",
+   "goi": "HÌNH: tưới cây"
+  },
+  {
+   "ma": "ve_tay_cau_ca",
+   "ten": "Câu cá",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_cau_ca.jpg",
+   "goi": "HÌNH: câu cá"
+  },
+  {
+   "ma": "ve_tay_hat_karaoke",
+   "ten": "Hát karaoke",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_hat_karaoke.jpg",
+   "goi": "HÌNH: hát karaoke"
+  },
+  {
+   "ma": "ve_tay_xem_phim",
+   "ten": "Xem phim",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_xem_phim.jpg",
+   "goi": "HÌNH: xem phim"
+  },
+  {
+   "ma": "ve_tay_tap_yoga",
+   "ten": "Tập yoga",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_tap_yoga.jpg",
+   "goi": "HÌNH: tập yoga"
+  },
+  {
+   "ma": "ve_tay_da_bong",
+   "ten": "Đá bóng",
+   "nhom": "HÌNH VẼ TAY MỚI",
+   "e": "",
+   "may": "Vẽ tay",
+   "file": "ve_tay_da_bong.jpg",
+   "goi": "HÌNH: đá bóng"
   }
  ]
 }

@@ -287,12 +287,12 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
   const cungToc = (fill) => { // dải tóc trên đỉnh đầu, hở mặt như vành mũ gốc
     const arc = [];
     for (let i = 0; i <= 56; i++) arc.push(face(68 * Math.cos(i * Math.PI / 56), -28 - 68 * Math.sin(i * Math.PI / 56)));
-    for (let i = 56; i >= 0; i--) arc.push(face(63 * Math.cos(i * Math.PI / 56), -16 - 57 * Math.sin(i * Math.PI / 56)));
+    for (let i = 56; i >= 0; i--) arc.push(face(64 * Math.cos(i * Math.PI / 56), -24 - 50 * Math.sin(i * Math.PI / 56)));
     poly(arc, fill, 5);
   };
   const tocNu = (fill) => { // tóc dài hai bên mặt
     cungToc(fill || '#4a3226');
-    for (const ben of [-1, 1]) pill(face(ben * 69, 24), 17, 78, 8, fill || '#4a3226', 5);
+    for (const ben of [-1, 1]) pill(face(ben * 67, 26), 12, 72, 6, fill || '#4a3226', 4);
   };
   const tocNam = () => {
     const tuft = [[-23, -62], [-35, -87], [-3, -75], [18, -94], [21, -62]].map(d => face(d[0], d[1]));
@@ -300,7 +300,7 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
   };
   const toc = () => nv.nu ? tocNu() : tocNam();
   const kinh = (mauKinh) => {
-    for (const ben of [-1, 1]) pill(face(ben * 30 + 6, 4), 52, 42, 12, 'rgba(212,247,255,.55)', 6);
+    for (const ben of [-1, 1]) pill(face(ben * 30 + 6, 4), 46, 36, 11, 'rgba(212,247,255,.55)', 6);
     netU([face(-2, 0), face(14, 0)], 6, mauKinh);
   };
   const caVat = (fill, nho) => poly([trunk(-13, -58), trunk(13, -58), trunk(9, nho ? -22 : -6), trunk(0, nho ? -12 : 8), trunk(-9, nho ? -22 : -6)], fill, 5);
@@ -314,8 +314,9 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
     netU([trunk(-27, -60), trunk(-34, -78)], 5); netU([trunk(27, -60), trunk(34, -78)], 5);
   };
   const aoPhanQuang = (fill) => {
-    pill(trunk(0, -48), 76, 20, 8, fill, 5);
-    pill(trunk(0, -18), 76, 14, 6, '#e8edf2', 4);
+    poly([trunk(-24, -68), trunk(24, -68), trunk(30, 10), trunk(-30, 10)], fill, 5);
+    pill(trunk(0, -34), 56, 13, 6, '#e8edf2', 4);
+    netU([trunk(0, -68), trunk(0, 10)], 5, '#33404f');
   };
   const muDome = (fill, vanh) => { // mũ bảo hiểm / bảo hộ / kepi: chỏm + vành
     const arc = [];
@@ -391,7 +392,7 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
     else if (gp.toc === 'nam') tocNam();
     // phụ kiện đầu
     if (gp.dau === 'kinh') kinh();
-    else if (gp.dau === 'kinhden') { pill(face(6, 2), 140, 44, 20, MUC, 6); pill(face(74, 16), 18, 26, 8, '#2456a6', 4); netU([face(74, 28), face(88, 62), face(58, 92)], 4); }
+    else if (gp.dau === 'kinhden') { pill(face(6, 2), 122, 38, 18, MUC, 6); pill(face(74, 16), 18, 26, 8, '#2456a6', 4); netU([face(74, 28), face(88, 62), face(58, 92)], 4); }
     else if (gp.dau === 'kinh_tron') { for (const ben of [-1, 1]) oval(face(ben * 30 + 6, 4), 27, 25, 'rgba(212,247,255,.45)', 5); netU([face(-2, 0), face(14, 0)], 5); }
     else if (gp.dau === 'no_to') { for (const ben of [-1, 1]) oval(face(ben * 38, -72), 40, 24, mp, 6); oval(face(0, -72), 15, 15, '#d63a5c', 5); }
     else if (gp.dau === 'no_nho') { for (const ben of [-1, 1]) oval(face(52 + ben * 20, -62), 24, 15, mp, 5); oval(face(52, -62), 11, 11, '#ffcf43', 4); }
@@ -416,7 +417,7 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
     else if (gp.than === 'tapde') tapDe(mp);
     else if (gp.than === 'phan_quang') aoPhanQuang(mp);
     else if (gp.than === 'vong_co') { netU([trunk(-30, -66), trunk(-16, -48), trunk(0, -42), trunk(16, -48), trunk(30, -66)], 5, '#e0a81e'); oval(trunk(0, -36), 10, 12, mp, 4); }
-    else if (gp.than === 'chuoi_ngoc') { for (let i = -2; i <= 2; i++) oval(trunk(i * 15, -40 - Math.abs(i) * 4), 6, 6, '#fff3d6', 3); }
+    else if (gp.than === 'chuoi_ngoc') { for (let i = -2; i <= 2; i++) oval(trunk(i * 11, -40 - Math.abs(i) * 4), 7.5, 7.5, '#fff3d6', 3); }
     else if (gp.than === 'khan_quang') poly([trunk(-30, -64), trunk(30, -64), trunk(0, -16)], mp, 5);
     else if (gp.than === 'ong_nghe') { netU([trunk(-28, -64), trunk(0, -34), trunk(28, -64)], 6, mp); oval(trunk(30, -26), 11, 11, '#c0c8d4', 4); }
     else if (gp.than === 'thuoc_day') { netU([trunk(-30, -66), trunk(-12, -30), trunk(12, -30), trunk(30, -66)], 9, '#ffcf43'); for (let i = -2; i <= 2; i++) netU([trunk(i * 11, -36), trunk(i * 11, -28)], 3, '#8a5a3a'); }
@@ -466,14 +467,14 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
     cungToc('#9aa3ad');
     for (const ben of [-1, 1]) oval(face(ben * 30 + 6, 4), 27, 25, 'rgba(212,247,255,.45)', 5);
     netU([face(-2, 0), face(14, 0)], 5);
-    for (let i = -2; i <= 2; i++) oval(trunk(i * 15, -40 - Math.abs(i) * 4), 6, 6, '#fff3d6', 3); // chuỗi ngọc
+    for (let i = -2; i <= 2; i++) oval(trunk(i * 11, -40 - Math.abs(i) * 4), 7.5, 7.5, '#fff3d6', 3); // chuỗi ngọc
   } else if (pk === 'traxanh') {
     tocNu('#6a3a24');
     for (const ben of [-1, 1]) oval(face(ben * 38, -72), 40, 24, '#ff7fa5', 6); // nơ hồng to
     oval(face(0, -72), 15, 15, '#d63a5c', 5);
   } else if (pk === 'vesi') {
     cungToc(MUC);
-    pill(face(6, 2), 140, 44, 20, MUC, 6); // kính đen
+    pill(face(6, 2), 122, 38, 18, MUC, 6); // kính đen
     pill(face(74, 16), 18, 26, 8, '#2456a6', 4); // tai nghe
     netU([face(74, 28), face(88, 62), face(58, 92)], 4);
   } else if (pk === 'hoangde') {
@@ -726,7 +727,7 @@ function veGear(nv, face, pill, oval, netU, u, vai, trunk, hands) {
 
 
 // thú cưng người que: thân oval + chân que + đầu tròn, cùng hệ đơn vị gốc
-// (mặt đất 0, người cao ~298). Miệng theo o.mouth, mắt theo gaze/blink.
+// (mặt đất 0, người cao ~362). Miệng theo o.mouth, mắt theo gaze/blink.
 const THU_QUE = { cho: 1, meo: 1, tho: 1, chim: 1, ngua: 1 };
 function veThuQue(nv, px, ground, u, o) {
   const t = o.t || 0, gx = (o.gaze || [0, 0])[0] * 5;
@@ -828,7 +829,7 @@ function veThuQue(nv, px, ground, u, o) {
 // draw_actor() gốc: x/ground tâm đứng, lean radian, dip dịch hông, hands/feet
 // điểm màn hình trái-phải, gaze hướng mắt, blink, mouth smile/oh/neutral.
 function veActor(nv, px, ground, u, o) {
-  if (THU_QUE[nv.pk]) return veThuQue(nv, px, ground, u, o);
+  if (THU_QUE[nv.pk]) return veThuQue(nv, px, ground, u * 1.18, o);
   const t = o.t || 0, lean = o.lean || 0, dip = o.dip || 0;
   const xy = (dx, dy) => [px + u * dx, ground + u * dy];
   const pxW = w => Math.max(1, w * u);
@@ -842,82 +843,103 @@ function veActor(nv, px, ground, u, o) {
     x.beginPath(); diem.forEach((d, i) => i ? x.lineTo(d[0], d[1]) : x.moveTo(d[0], d[1])); x.stroke();
     for (const c of diem) oval(c, w / 2, w / 2, mau || MUC);
   };
+  // nét cong mượt qua khớp giữa (tay/chân/thân) thay gấp khúc cứng
+  const netCong = (a, mid, b, w, mau) => {
+    x.strokeStyle = mau || MUC; x.lineWidth = pxW(w); x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(a[0], a[1]);
+    x.quadraticCurveTo(mid[0], mid[1], b[0], b[1]); x.stroke();
+    oval(a, w / 2, w / 2, mau || MUC); oval(b, w / 2, w / 2, mau || MUC);
+  };
   const pill = (c, w, h, r, fill, vien) => {
     hcn(c[0] - u * w / 2, c[1] - u * h / 2, u * w, u * h, pxW(r));
     x.fillStyle = fill; x.fill();
     x.strokeStyle = MUC; x.lineWidth = pxW(vien == null ? 5 : vien); x.stroke();
   };
-  const hip = xy(0, -91 + dip + 2 * Math.sin(4 * t));
+  // tỉ lệ mới: chân 150, thân 95, đầu rx57/ry54 (tổng ~360) thay đầu to nửa người
+  const hip = xy(0, -150 + dip + 2 * Math.sin(4 * t));
   const trunk = (dx, dy) => [hip[0] + u * (Math.cos(lean) * dx - Math.sin(lean) * dy),
                               hip[1] + u * (Math.sin(lean) * dx + Math.cos(lean) * dy)];
-  const shoulder = trunk(0, -62), head = trunk(0, -137);
-  const hands = o.hands || [trunk(-59, -6), trunk(59, -6)];
+  const shoulder = trunk(0, -95), head = trunk(0, -156);
+  const hands = o.hands || [trunk(-58, -12), trunk(58, -12)];
   const bend = o.bend || [1, -1];
-  const elbows = hands.map((h, i) => khuuyuIK(shoulder, h, 49 * u, 47 * u, bend[i]));
-  const feet = o.feet || [xy(-35, 0), xy(35, 0)];
-  // bóng tiếp đất phẳng nhẹ
+  const vaiTay = [trunk(-12, -92), trunk(12, -92)];
+  const elbows = hands.map((h, i) => khuuyuIK(vaiTay[i], h, 50 * u, 46 * u, bend[i]));
+  const feet = o.feet || [xy(-22, 0), xy(22, 0)];
   x.fillStyle = 'rgba(25,36,57,.15)';
-  x.beginPath(); x.ellipse(px, ground + 5 * u, 62 * u, 9 * u, 0, 0, 7); x.fill();
-  for (const [fx, fy] of feet) {
-    const knee = [hip[0] + .54 * (fx - hip[0]) + 6 * u, (hip[1] + fy - 10 * u) / 2];
-    netU([hip, knee, [fx, fy - 9 * u]], 12);
-    pill([fx + 5 * u, fy - 10 * u], 38, 21, 10, nv.giay);
-  }
-  netU([hip, trunk(0, -79)], 15);
-  elbows.forEach((mid, i) => netU([shoulder, mid, hands[i]], 10));
+  x.beginPath(); x.ellipse(px, ground + 5 * u, 58 * u, 8 * u, 0, 0, 7); x.fill();
+  feet.forEach(([fx, fy], i) => {
+    const hong = [hip[0] + (i ? 7 : -7) * u, hip[1]];
+    const knee = [hong[0] + .52 * (fx - hong[0]) + (i ? 5 : -5) * u, (hong[1] + fy - 12 * u) / 2];
+    netCong(hong, knee, [fx, fy - 9 * u], 11.5);
+    pill([fx + 6 * u, fy - 9 * u], 42, 18, 9, nv.giay, 4.5);
+  });
+  netCong(hip, trunk(2, -50), trunk(0, -98), 14.5); // thân hơi cong
+  netU([trunk(-13, -92), trunk(13, -92)], 12); // vai ngang
+  netU([trunk(0, -98), trunk(0, -108)], 11); // cổ
+  elbows.forEach((mid, i) => netCong(vaiTay[i], mid, hands[i], 10));
   const face = (dx, dy) => [head[0] + u * dx, head[1] + u * dy];
-  oval(head, 73, 70, GIAY, 8);
-  veGear(nv, face, pill, oval, netU, u, shoulder, trunk, hands);
+  oval(head, 57, 54, GIAY, 7);
+  // phụ kiện cũ thiết kế cho đầu rx73/thân 62: co theo tỉ lệ mới, không lấn mặt
+  const faceG = (dx, dy) => face(dx * .79, dy * .79);
+  const trunkG = (dx, dy) => trunk(dx * .92, dy * 1.32);
+  const pillG = (c, w, h, r, fill, vien) => pill(c, w * .84, h * .84, r * .84, fill, vien);
+  const ovalG = (c, rx, ry, fill, vien) => oval(c, rx * .84, ry * .84, fill, vien);
+  const netG = (diem, w, mau) => netU(diem, w * .92, mau);
+  veGear(nv, faceG, pillG, ovalG, netG, u * .88, shoulder, trunkG, hands);
   const [gx, gy] = o.gaze || [0, 0];
   for (const sign of [-1, 1]) {
-    const ex = sign * 25 + 6 + gx * 7, ey = 5 + gy * 7;
-    oval(face(ex, ey), o.blink ? 9 : 6, o.blink ? 2 : 12, MUC);
-    if (!o.blink) oval(face(ex + 2, ey - 4), 2.2, 3, GIAY);
+    const ex = sign * 20 + 4 + gx * 6, ey = 3 + gy * 6;
+    oval(face(ex, ey), o.blink ? 7.5 : 5, o.blink ? 1.8 : 10, MUC);
+    if (!o.blink) oval(face(ex + 1.6, ey - 3.4), 1.9, 2.6, GIAY);
+    // lông mày nhẹ theo biểu cảm
+    const browY = o.mouth === 'frown' ? -16 : -18, tilt = o.mouth === 'frown' ? -sign * 3 : sign * 1.5;
+    netU([face(ex - 8, browY - tilt), face(ex + 8, browY + tilt)], 3.6);
+    if (nv.nu) oval(face(sign * 34, 20), 8, 5, 'rgba(255,140,160,.45)'); // má hồng
   }
-  if (o.mouth === 'oh') oval(face(11, 35), 8, 10, MUC);
-  else if (o.mouth === 'neutral') netU([face(-2, 34), face(19, 34)], 4);
+  if (o.mouth === 'oh') oval(face(8, 27), 6.5, 8.5, MUC);
+  else if (o.mouth === 'neutral') netU([face(-3, 26), face(15, 26)], 4);
   else if (o.mouth === 'frown') {
-    const pts = []; for (let i = 0; i < 25; i++) pts.push(face(9 + 15 * Math.cos(3.46 + i * 2.32 / 24), 48 + 15 * Math.sin(3.46 + i * 2.32 / 24)));
-    netU(pts, 5);
+    const pts = []; for (let i = 0; i < 25; i++) pts.push(face(6 + 12 * Math.cos(3.46 + i * 2.32 / 24), 37 + 12 * Math.sin(3.46 + i * 2.32 / 24)));
+    netU(pts, 4.6);
   } else {
-    const pts = []; for (let i = 0; i < 25; i++) pts.push(face(9 + 15 * Math.cos(.32 + i * 2.32 / 24), 23 + 15 * Math.sin(.32 + i * 2.32 / 24)));
-    netU(pts, 5);
+    const pts = []; for (let i = 0; i < 25; i++) pts.push(face(6 + 12 * Math.cos(.32 + i * 2.32 / 24), 17 + 12 * Math.sin(.32 + i * 2.32 / 24)));
+    netU(pts, 4.6);
   }
-  if (o.tear) for (const sign of [-1, 1]) oval(face(sign * 25 + 6, 34 + ((t * .9 + (sign > 0 ? .5 : 0)) % 1) * 42), 5, 8, '#2a8fc9');
-  for (const pos of hands) oval(pos, 12.5, 12.5, GIAY, 5);
+  if (o.tear) for (const sign of [-1, 1]) oval(face(sign * 20 + 4, 26 + ((t * .9 + (sign > 0 ? .5 : 0)) % 1) * 34), 4.4, 7, '#2a8fc9');
+  for (const pos of hands) oval(pos, 10.5, 10.5, GIAY, 4.5);
   return { shoulder, elbows, hands, hip, feet };
 }
 
 // cử chỉ -> hands/feet/lean/dip/gaze/mouth trong hệ gốc
 function veNguoi(nv, px, matDat, cao, t, trang) {
-  const u = cao / 298, k = trang.k, dir = trang.huong || 1;
-  const hipY = -91, shY = -153; // mốc theo mặt đất để tính tay đích
+  const u = cao / 362, k = trang.k, dir = trang.huong || 1;
+  const hipY = -150, shY = -245; // mốc theo mặt đất để tính tay đích
   const T = (dx, dy) => [px + u * dx, matDat + u * dy]; // dy âm = trên mặt đất
   let lean = Math.sin(t * .9 + nv.pha) * .02 + (trang.noi ? dir * .05 : -dir * .015) + (trang.gian ? dir * .07 : 0);
   let dip = trang.noi ? -Math.abs(Math.sin(t * 6.4 + nv.pha)) * 3 : 0;
-  let hands = [T(-59, hipY - 6), T(59, hipY - 6)];
-  let feet = [T(-35, 0), T(35, 0)];
-  if (nv.i % 2) feet = [T(-24, 0), T(46, 0)]; else feet = [T(-46, 0), T(24, 0)]; // một chân bước nhẹ
+  let hands = [T(-58, hipY - 12), T(58, hipY - 12)];
+  let feet = [T(-22, 0), T(22, 0)];
+  if (nv.i % 2) feet = [T(-18, 0), T(36, 0)]; else feet = [T(-36, 0), T(18, 0)]; // một chân bước nhẹ
   let mouth = 'smile', gaze = [(trang.nhin || 0), 0];
   const tronDiem = (a, b) => [tron(a[0], b[0], k), tron(a[1], b[1], k)];
   const dat = (tayT, tayP) => { if (tayT) hands[0] = tronDiem(hands[0], tayT); if (tayP) hands[1] = tronDiem(hands[1], tayP); };
   if (trang.noi && !trang.cu) {
     const vung = Math.sin(t * 5.4 + nv.pha);
-    const w = T(dir * (76 + vung * 8), hipY - 34 - Math.abs(vung) * 14);
+    const w = T(dir * (94 + vung * 9), hipY - 42 - Math.abs(vung) * 14);
     if (dir > 0) hands[1] = w; else hands[0] = w;
   }
   switch (trang.cu) {
-    case 'chi': dat(dir < 0 ? T(-92, shY + 4) : null, dir > 0 ? T(92, shY + 4) : null); lean += dir * .06 * k; break;
-    case 'giotay': dat(dir < 0 ? T(-72, shY - 82) : null, dir > 0 ? T(72, shY - 82) : null); break;
-    case 'vay': { const w = T(dir * 80 + Math.sin(t * 8) * 12, shY - 86); dat(dir < 0 ? w : null, dir > 0 ? w : null); break; }
-    case 'ommat': dat(T(-54, -192), T(66, -192)); lean += .10 * k; mouth = 'frown'; gaze = [0, .8]; break;
-    case 'khoc': dat(T(-52, -178), T(64, -178)); lean += .08 * k; mouth = 'frown'; gaze = [0, .8]; break;
-    case 'khoanh': case 'quaydi': dat(T(36, hipY - 40), T(-36, hipY - 30)); if (trang.cu === 'quaydi') { lean -= dir * .12 * k; gaze = [-dir, 0]; mouth = 'neutral'; } break;
-    case 'quy': dip += 40 * k; feet = [T(-58, 0), T(30, 0)]; dat(T(-24, -52), T(24, -52)); lean += .10 * k; mouth = 'frown'; gaze = [0, .6]; break;
-    case 'om': dat(T(dir * 66, hipY - 44), T(dir * 80, hipY - 22)); lean += dir * .08 * k; break;
-    case 'dua': dat(dir < 0 ? T(-94, hipY - 36) : null, dir > 0 ? T(94, hipY - 36) : null); break;
-    case 'tat': { const w = T(dir * (86 + Math.sin(t * 9) * 16), shY - 6 + Math.cos(t * 9) * 14); dat(dir < 0 ? w : null, dir > 0 ? w : null); lean += dir * .08 * k; break; }
-    case 'cuoi': dat(T(-80, hipY - 20), T(80, hipY - 20)); lean -= .06 * k; break;
+    case 'chi': dat(dir < 0 ? T(-112, shY + 6) : null, dir > 0 ? T(112, shY + 6) : null); lean += dir * .06 * k; break;
+    case 'giotay': dat(dir < 0 ? T(-88, shY - 96) : null, dir > 0 ? T(88, shY - 96) : null); break;
+    case 'vay': { const w = T(dir * 98 + Math.sin(t * 8) * 13, shY - 100); dat(dir < 0 ? w : null, dir > 0 ? w : null); break; }
+    case 'ommat': dat(T(-46, -302), T(54, -302)); lean += .10 * k; mouth = 'frown'; gaze = [0, .8]; break;
+    case 'khoc': dat(T(-44, -286), T(52, -286)); lean += .08 * k; mouth = 'frown'; gaze = [0, .8]; break;
+    case 'khoanh': case 'quaydi': dat(T(42, hipY - 52), T(-42, hipY - 38)); if (trang.cu === 'quaydi') { lean -= dir * .12 * k; gaze = [-dir, 0]; mouth = 'neutral'; } break;
+    case 'quy': dip += 62 * k; feet = [T(-54, 0), T(34, 0)]; dat(T(-26, -84), T(26, -84)); lean += .10 * k; mouth = 'frown'; gaze = [0, .6]; break;
+    case 'om': dat(T(dir * 82, hipY - 56), T(dir * 98, hipY - 28)); lean += dir * .08 * k; break;
+    case 'dua': dat(dir < 0 ? T(-114, hipY - 46) : null, dir > 0 ? T(114, hipY - 46) : null); break;
+    case 'tat': { const w = T(dir * (104 + Math.sin(t * 9) * 18), shY - 2 + Math.cos(t * 9) * 14); dat(dir < 0 ? w : null, dir > 0 ? w : null); lean += dir * .08 * k; break; }
+    case 'cuoi': dat(T(-96, hipY - 26), T(96, hipY - 26)); lean -= .06 * k; break;
     case 'lacdau': lean += Math.sin(t * 8.5) * .14 * k; mouth = 'neutral'; break;
     case 'gatdau': dip += Math.abs(Math.sin(t * 5.2)) * 7 * k; break;
     case 'run': lean += Math.sin(t * 26) * .02 * k; mouth = 'oh'; break;

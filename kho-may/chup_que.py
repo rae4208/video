@@ -29,7 +29,7 @@ def main():
 
     p = os.path.join(O, 'index.json')
     cu = json.load(open(p, encoding='utf-8'))['nhan_vat']
-    cho = [x for x in cu if x['ma'] in ('que_cho_vang', 'que_cho_muc')]
+    cho = []  # DAN_QUE đã có chó/mèo/thỏ/chim/ngựa, không giữ thẻ generic cũ
     for c in cho:
         c['nhom'] = 'NGƯỜI QUE'
         c['may'] = 'Người que'
