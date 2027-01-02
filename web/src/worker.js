@@ -166,22 +166,6 @@ const TAC_VU = {
   'bai-dang': { maxTokens: 2500 },
 };
 
-// Danh sách kho hình gửi Claude: nhãn + từ khoá, bỏ hình trường học trừ khi chủ đề đúng,
-// và dặn rõ không khớp vật thể thì để trống thay vì chèn bừa.
-function khoHinhPrompt(kho, chuDe) {
-  const kd = t => String(t || '').toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[̀-ͯ]/g, '');
-  const truongOk = /truong hoc|hoc sinh|sinh vien|hoc tieng|lop hoc/.test(kd(chuDe));
-  const ban = /hoc_sinh|sinh_vien|truong|lop_hoc|chung_chi|ho_so_xa_nha|phong_o_chung|nuoc_xa|xa_nha|tien_hoc|tien_thuong|vao_hoc|len_may_bay|hoc_tieng|giao_vien|bang_diem|bang_tot_nghiep|the_cu_tru|ho_chieu|giay_to|tu_van|le_phi|don_dang_ky|thu_moi|thu_tuc/;
-  const list = kho.names.filter(n => !ban.test(n)).map(n => {
-    const m = kho.meta[n] || {};
-    const kw = (m.tu_khoa || []).join(', ');
-    return `${n}: ${m.ten || n.replace(/_/g, ' ')}${kw ? ' [' + kw + ']' : ''}`;
-  }).join('\n');
-  return `\n\nKHO HÌNH (mỗi Ô nội dung ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; Ô cuối @logo; không lặp hình):
-LUẬT CHỌN HÌNH (bắt buộc): hình phải đúng vật thể/hành động CHÍNH của Ô — Ô nói điện thoại/màn hình/máy gập thì hình phải có điện thoại/màn hình, nói tiền/giá thì hình phải có tiền, nói cưới thì hình cưới. Chỉ được chọn tên có trong danh sách dưới. KHÔNG có hình đúng vật thể thì KHÔNG ghi @tên_hình nào cho Ô đó, để trống còn hơn chèn hình sai. Không chọn hình học sinh/trường học cho chủ đề khác, không chọn hình SIM cho Ô nói điện thoại, không chọn hình cân/so sánh chỉ vì Ô có chữ "hai".
-` + list;
-}
-
 async function claudeTask(env, d) {
   const task = String(d.task || 'viet-kich-ban');
   const loai = DINH_DANG[d.loai] ? d.loai : 'anime';
@@ -199,15 +183,11 @@ async function claudeTask(env, d) {
   let system = chung, user = '';
   if (task === 'viet-kich-ban' && d.system && d.user) { // trang Vẽ tay gửi sẵn system/user riêng
     system = String(d.system).slice(0, 20000); user = String(d.user).slice(0, 20000);
-    const kho = await khoData(env);
-    system += khoHinhPrompt(kho, user) + '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
+    system += '\n\nKhông ghi @tên_hình cho Ô nội dung: ảnh tạo riêng theo nội dung sau. Trả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
   } else if (task === 'viet-kich-ban') {
     user = (lenh || `Viết kịch bản phim ${loai}${d.doDai ? ', độ dài khoảng ' + String(d.doDai).slice(0, 30) : ''}.`)
       + (chuDe ? `\n\nCHỦ ĐỀ: ${chuDe}` : '') + (ghiChu ? `\nGHI CHÚ: ${ghiChu}` : '');
-    if (loai === 've-tay') { // giữ luồng cũ: kèm kho hình để chọn @ten_hinh
-      const kho = await khoData(env);
-      system += khoHinhPrompt(kho, chuDe + ' ' + user);
-    }
+    if (loai === 've-tay') system += '\nKhông ghi @tên_hình cho Ô nội dung: ảnh tạo riêng theo nội dung sau.';
   } else if (task === 'hook') {
     if (kichBan.trim().length < 20) { const e = new Error('Chưa có kịch bản để sửa hook.'); e.status = 400; throw e; }
     system += ' Nhiệm vụ: viết lại 3 giây đầu cho hút người xem.';
@@ -1345,6 +1325,22 @@ export default {
         const ct = { wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', webm: 'audio/webm' }[kg[1].split('.').pop().toLowerCase()] || 'audio/mpeg';
         return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=3600' } });
       }
+
+      if (p === '/api/prompt-anh' && req.method === 'POST') {
+        try {
+          const d = await req.json().catch(() => ({}));
+          const cells = (Array.isArray(d.cells) ? d.cells : []).slice(0, 40).map(c => ({
+            big: String(c.big || '').slice(0, 200), small: String(c.small || '').slice(0, 200), say: String(c.say || '').slice(0, 600) }));
+          if (!cells.length) return err('Chưa có Ô nào để viết prompt ảnh.');
+          const system = 'You write image-generation prompts. Reply with ONLY a JSON array of strings, one prompt per cell, same order. Each prompt in English, one vivid scene matching exactly that cell content and the overall topic, consistent style: warm hand-drawn cartoon illustration, brown outlines, cel shading, adult everyday Vietnamese people, clear main subject centered, plain warm background. No text, no letters, no numbers, no watermark, no logo in the image. No students or school unless the cell content is explicitly about school.';
+          const user = 'Topic: ' + String(d.topic || '').slice(0, 500) + '\nCells:\n' + cells.map((c, i) => `${i + 1}. Headline: ${c.big} | ${c.small}\nNarration: ${c.say}`).join('\n');
+          const r = await claudeCall(env, { system, user, maxTokens: 2500, traCuu: false });
+          const m = r.text.match(/\[[\s\S]*\]/);
+          const prompts = m ? JSON.parse(m[0]) : null;
+          if (!Array.isArray(prompts) || prompts.length !== cells.length) return err('Claude trả prompt ảnh không đúng dạng, bấm lại.', 502);
+          return json({ ok: true, prompts: prompts.map(x => String(x).slice(0, 900)), usage: r.usage });
+        } catch (e) { return err(e.message || String(e), e.status || 502); }
+      }
       if (p === '/api/claude' && req.method === 'POST') {
         try { return json(await claudeTask(env, await req.json().catch(() => ({})))); }
         catch (e) { return err(e.message || String(e), e.status || 502); }
@@ -1353,8 +1349,7 @@ export default {
         const { system, user } = await req.json().catch(() => ({}));
         if (!system || !user) return err('Thiếu nội dung.');
         try {
-          const kho = await khoData(env);
-          const sys = String(system).slice(0, 20000) + khoHinhPrompt(kho, String(user)) +
+          const sys = String(system).slice(0, 20000) + '\nKhông ghi @tên_hình cho Ô nội dung: ảnh tạo riêng theo nội dung sau.' +
             '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
           return json(await claudeCall(env, { system: sys, user: String(user).slice(0, 20000), maxTokens: 12000, traCuu: true }));
         } catch (e) { return err(e.message || String(e), e.status || 502); }

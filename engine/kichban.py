@@ -243,31 +243,17 @@ def _diem_hinh(name, it, big, say, used):
 
 
 def pick_image(block, used=(), bo_anh=None):
-    idx = kho_index()
+    """Chi dung hinh da chon ro trong kich ban (anh tao theo noi dung / chon tu kho).
+    Khong tu chen kho: o chua co hinh thi de trong."""
     img = block.get('img')
-    if img == 'trong':
+    if not img or img == 'trong':
         return None
-    if img and '/' in img:
+    if '/' in img:
         return img if img.startswith('anh_rieng/') else 'anh_rieng/' + img
     photos = anh_rieng_photos(bo_anh)
-    if img and img in photos:
+    if img in photos:
         return photos[img]['file']
-    big = khong_dau((block['big'] + ' ' + block['small']).lower())
-    say = khong_dau(block['say'].lower())
-    if img and img in idx and _diem_hinh(img, idx[img], big, say, ()) >= 1.2:
-        return img
-    if photos:
-        text = big + ' ' + say
-        for name, ph in photos.items():
-            words = [w for w in name.split('_') if len(w) > 3 and w not in DUNG and w not in ('anh', 'logo')]
-            if not ph['logo'] and ph['file'] not in used and sum(1 for w in words if w in text) >= 2:
-                return ph['file']
-    best, score = None, 0.0
-    for name, it in idx.items():
-        sc = _diem_hinh(name, it, big, say, used)
-        if sc > score:
-            best, score = name, sc
-    return best if score >= 2.2 else None
+    return img if img in kho_index() else None
 
 
 if __name__ == '__main__':

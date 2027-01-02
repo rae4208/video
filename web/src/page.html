@@ -87,6 +87,7 @@
       <div id="warns"></div>
       <div id="missing"></div>
       <div id="mayO" class="mayo" hidden></div>
+      <p class="row"><button class="btn" id="taoAnhHet" onclick="taoAnhTatCa()">Tạo ảnh theo nội dung cho tất cả Ô</button> <span id="anhHetMsg" class="muted"></span></p>
       <div class="cells" id="cells"></div>
     </div>
 
@@ -271,7 +272,7 @@ Lời đọc của Ô, 1–2 câu.
 (một dòng trống)
 ... các Ô tiếp theo ...
 Ô cuối: dòng đầu viết "chữ to | chữ nhỏ @logo" (có chữ trước @logo).
-Mỗi Ô nội dung ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ, CHỈ chọn tên có trong KHO HÌNH được gửi kèm và hình phải đúng vật thể/hành động chính của Ô (nói điện thoại/màn hình thì hình phải có điện thoại/màn hình, nói tiền thì hình phải có tiền). Không có hình đúng thì KHÔNG ghi @tên_hình nào (để trống còn hơn chèn bừa). Tuyệt đối không chọn hình học sinh/trường học trừ khi chủ đề đúng là học hành. Ngoài @tên_hình đó, @logo và 3 kiểu ô đặc biệt dưới đây, không tự thêm @ nào khác. Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
+KHÔNG ghi @tên_hình cho Ô nội dung: ảnh sẽ được tạo riêng theo nội dung từng Ô sau khi kịch bản xong, Ô để trống chờ tạo ảnh. Chỉ @logo ở Ô cuối và 3 kiểu ô đặc biệt dưới đây mới được dùng @. Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
 
 3 KIỂU Ô ĐẶC BIỆT (dùng khi hợp nội dung, mỗi video 1–2 ô, mỗi dòng nội dung tối đa 30 ký tự):
 - So sánh 2 thứ (2 lựa chọn, 2 nhân vật, 2 cách làm): dòng đầu "CHỮ TO | chữ nhỏ @sosanh", tiếp theo dòng "- Cột trái | Cột phải" (tên 2 thứ), rồi 2–4 dòng "- Tiêu chí: giá trị trái | giá trị phải", cuối cùng là lời đọc.
@@ -473,29 +474,12 @@ function diemHinh(name, big, say, used) {
 function pick(b, used, boAnh) {
   const photos = ((KHO && KHO.rieng) || {})[boAnh] || [];
   pick.score = 99;
-  if (b.img === 'trong') { pick.score = 0; return null; }          // người dùng chọn để trống
+  if (b.img === 'trong') { pick.score = 0; return null; }
   if (b.img && b.img.includes('/')) return b.img.startsWith('anh_rieng/') ? b.img : 'anh_rieng/' + b.img;
   if (b.img) { const f = photos.find(x => x.replace(/\.[^.]+$/, '') === b.img); if (f) return `anh_rieng/${boAnh}/${f}`; }
-  const big = khongDau((b.big + ' ' + b.small).toLowerCase()), say = khongDau(b.say.toLowerCase());
-  if (b.img && KIDX[b.img]) {                                      // @hình Claude/người dùng chọn: vẫn phải qua kiểm tra khớp
-    const sc = diemHinh(b.img, big, say, []);
-    if (sc >= 1.2) { pick.score = Math.max(sc, 2.2); return b.img; }
-  }
-  if (photos.length) {
-    const text = big + ' ' + say;
-    for (const f of photos) {
-      const words = f.replace(/\.[^.]+$/, '').split('_').filter(w => w.length > 3 && !DUNG.has(w) && w !== 'anh' && w !== 'logo' && w !== 'anh_rieng');
-      const p = `anh_rieng/${boAnh}/${f}`;
-      if (!/logo/.test(f) && !used.includes(p) && words.filter(w => text.includes(w)).length >= 2) return p;
-    }
-  }
-  let best = null, score = 0;
-  for (const name of Object.keys(KIDX)) {
-    const sc = diemHinh(name, big, say, used);
-    if (sc > score) { best = name; score = sc; }
-  }
-  pick.score = score;
-  return score >= 2.2 ? best : null;                               // không đủ khớp thì trống, không chèn bừa
+  if (b.img && KIDX[b.img]) return b.img;
+  pick.score = 0;
+  return null;
 }
 pick.score = 99;
 const VN_OK = new Set(['Hai', 'Ba', 'Nam', 'Theo', 'Con', 'Cho', 'Khi', 'Thi', 'Tim', 'Vi', 'Do', 'Ai', 'Anh', 'Em', 'Mai', 'Nay', 'Sau', 'Hoa', 'Lan', 'Tin', 'In', 'Bao', 'Hay', 'Ban', 'Toi', 'Chi', 'Co', 'Sang', 'Tu', 'Ca', 'Ra', 'Vao', 'Da', 'Ta', 'Nhu', 'Quang', 'Han', 'Long', 'Minh', 'Linh', 'Phuong', 'Thu', 'Thanh', 'Trung', 'Bac', 'Dong', 'Tay', 'Ninh', 'Giang', 'Yen', 'Ha', 'Hai Duong']);
@@ -566,15 +550,15 @@ function preview() {
     const thieu = !b.cta && (!img || (!img.startsWith('anh_rieng/') && pick.score < MISS_MIN));
     if (thieu) dsThieu.push({ i, big: b.big, small: b.small, say: b.say });
     const src = img && img.startsWith('anh_rieng/') ? `/img/a/${img}` : HINH_MOI[img] || `/img/kho/${img}.png`;
-    return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : `<div style="width:92px;height:70px;flex:none;border-radius:8px;background:#e8eeff;color:#555;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px">${b.cta ? 'Ô kết' : 'Chưa có hình hợp'}</div>`}
-      <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ' · để trống'}</div>
+    return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : `<div style="width:92px;height:70px;flex:none;border-radius:8px;background:#e8eeff;color:#555;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px">${b.cta ? 'Ô kết' : 'Chờ tạo ảnh'}</div>`}
+      <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ' · chờ tạo ảnh theo nội dung'}</div>
       <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
       <button class="btn ghost" style="margin:8px 0 2px" onclick="moCanh(${i})">Sửa Ô này</button>
-      ${thieu ? `<div class="thieu">Chưa có hình hợp · <a href="#" onclick="missFromCell(${i});return false">chép câu lệnh vẽ hình này</a></div>` : ''}
-      ${b.cta ? '' : `<div><input type="text" placeholder="Đổi hình: gõ tìm (điện thoại, tiền, cưới...)" oninput="timHinh(${i}, this)" style="max-width:420px">
+      ${b.cta ? '' : `<button class="btn" style="margin:8px 0 2px" onclick="taoAnhO(${i})">Tạo ảnh theo nội dung</button> <span id="anhMsg${i}" class="muted"></span>`}
+      ${b.cta ? '' : `<div><input type="text" placeholder="Chọn từ kho (phụ): gõ tìm (điện thoại, tiền, cưới...)" oninput="timHinh(${i}, this)" style="max-width:420px">
       <div id="timHinh${i}"></div></div>`}</div></div>`;
   }).join('');
-  O_THIEU = dsThieu; O_DUNG = used.filter(Boolean); goiMayO();
+  O_THIEU = dsThieu; O_DUNG = used.filter(Boolean); /* kho là lựa chọn phụ, không tự ghép/chèn */
   window.capCanh && capCanh();
 }
 // ---- ô chưa có hình hợp: máy tự tìm trong kho hoặc tự ghép hình mới (anime/o_thieu.js)
@@ -640,6 +624,64 @@ function timHinh(i, inp) {
     ${ds.map(n => `<button class="chip" style="display:flex;align-items:center;gap:6px" onclick="setImg(${i}, '${n}')">
       <img src="${HINH_MOI[n] || '/img/kho/' + n + '.png'}" loading="lazy" style="width:44px;height:34px;object-fit:contain;background:#fff;border-radius:5px">${escH((KIDX[n] && KIDX[n].ten) || n)}</button>`).join('') || '<span class="muted">Không thấy hình nào khớp.</span>'}
   </div>`;
+}
+
+// ---- tạo ảnh theo nội dung từng Ô: Claude viết prompt, Pollinations sinh ảnh (miễn phí, không key,
+// giới hạn 1 ảnh/45 giây mỗi IP, 768px, có logo góc), lưu vào anh_rieng để dựng dùng đúng ảnh này.
+let ANH_DANG_TAO = false, ANH_LAN_CUOI = 0;
+const cho = ms => new Promise(r => setTimeout(r, ms));
+async function promptAnh(cells) {
+  const j = await api('/api/prompt-anh', { method: 'POST', body: JSON.stringify({ topic: $('topic').value.trim(), cells }) });
+  if (!Array.isArray(j.prompts) || j.prompts.length !== cells.length) throw new Error('Claude trả prompt ảnh không đủ.');
+  return j.prompts;
+}
+async function sinhAnhPollinations(prompt) {
+  const wait = Math.max(0, ANH_LAN_CUOI + 46000 - Date.now());
+  if (wait) await cho(wait);
+  for (let lan = 0; lan < 4; lan++) {
+    ANH_LAN_CUOI = Date.now();
+    const seed = Math.floor(Math.random() * 1e9);
+    const u = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + `?width=768&height=768&seed=${seed}&safe=true`;
+    const r = await fetch(u);
+    if (r.ok && (r.headers.get('content-type') || '').includes('image')) return await r.blob();
+    const retry = +(r.headers.get('retry-after') || 0);
+    if (lan === 3) throw new Error('Máy sinh ảnh miễn phí đang bận/giới hạn (1 ảnh mỗi 45 giây), chờ rồi bấm lại.');
+    await cho(Math.max(retry * 1000, 46000));
+  }
+}
+async function luuAnhO(i, blob) {
+  const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+  const name = 'content_' + Date.now().toString(36) + '_' + i;
+  await api('/api/anh-rieng', { method: 'POST', body: JSON.stringify({ boAnh: 'anh_theo_content', name, b64 }) });
+  const A = (KHO.rieng = KHO.rieng || {}).anh_theo_content = (KHO.rieng.anh_theo_content || []);
+  if (!A.includes(name + '.jpg')) A.push(name + '.jpg');
+  setImg(i, `anh_rieng/anh_theo_content/${name}.jpg`);
+}
+async function taoAnhCho(ds, msgEl) {
+  if (ANH_DANG_TAO) return alert('Đang tạo ảnh, chờ xong đã.');
+  const blocks = parse($('script').value).blocks.filter(b => b.say || b.big);
+  const cells = ds.map(i => ({ big: blocks[i].big, small: blocks[i].small, say: blocks[i].say }));
+  ANH_DANG_TAO = true;
+  try {
+    if (msgEl) msgEl.textContent = 'Claude đang viết prompt ảnh...';
+    const prompts = await promptAnh(cells);
+    for (let k = 0; k < ds.length; k++) {
+      const el = $('anhMsg' + ds[k]) || msgEl;
+      if (el) el.textContent = `Đang tạo ảnh ${k + 1}/${ds.length} (miễn phí nên mỗi ảnh cách nhau khoảng 45 giây)...`;
+      const blob = await sinhAnhPollinations(prompts[k]);
+      await luuAnhO(ds[k], blob);
+      const el2 = $('anhMsg' + ds[k]); if (el2) el2.textContent = 'Xong. Prompt: ' + prompts[k];
+    }
+    if (msgEl) msgEl.textContent = 'Tạo xong ' + ds.length + ' ảnh theo nội dung.';
+  } catch (e) { if (msgEl) msgEl.innerHTML = '<span class="warn">' + escH(e.message) + '</span>'; else alert(e.message); }
+  ANH_DANG_TAO = false;
+}
+function taoAnhO(i) { taoAnhCho([i], $('anhMsg' + i)); }
+function taoAnhTatCa() {
+  const blocks = parse($('script').value).blocks.filter(b => b.say || b.big);
+  const ds = blocks.map((b, i) => (!b.cta && !b.kind) ? i : -1).filter(i => i >= 0);
+  if (!ds.length) return alert('Chưa có Ô nội dung nào.');
+  taoAnhCho(ds, $('anhHetMsg'));
 }
 function useSample() { $('script').value = SAMPLE; preview(); }
 

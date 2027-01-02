@@ -1264,15 +1264,6 @@ def make(job, outdir):
     for b in blocks:
         b['image'] = 'logo' if b['cta'] else ('@' + b['kind'] if b.get('kind') else KB.pick_image(b, used, bo_anh))
         used.append(b['image'])
-    if bo_anh:                                                     # ảnh thật chưa dùng: đặt vào các ô chưa có ảnh riêng
-        rest = [p['file'] for p in KB.anh_rieng_photos(bo_anh).values() if p['file'] not in used and not p['logo']]
-        if rest and not blocks[0].get('img') and not blocks[0].get('kind') and not (blocks[0]['image'] or '').startswith('anh_rieng/'):
-            blocks[0]['image'] = rest.pop(0)                       # mở đầu bằng ảnh thật của trường
-        for i, b in enumerate(blocks[1:-1], start=1):
-            if not rest:
-                break
-            if not b.get('img') and not b.get('kind') and not (b['image'] or '').startswith('anh_rieng/') and i % 3 == 1:
-                b['image'] = rest.pop(0)
     log('Số ô:', len(blocks))
     # ---- giọng đọc
     phone = (job['phone'] if 'phone' in job else DEFAULT_PHONE).strip()
