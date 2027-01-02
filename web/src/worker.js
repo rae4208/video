@@ -764,11 +764,34 @@ export default {
       const chuDe = String(d.chuDe || '').slice(0, 500);
       if (!chuDe) return new Response(JSON.stringify({ loi: 'Nhập chủ đề đã' }), { status: 400, headers: { 'content-type': 'application/json', ...cors } });
       try {
-        const r = await claudeCall(env, { maxTokens: 3000, traCuu: false,
-          system: 'Bạn viết cảnh clip hoạt hình 2D Việt dọc 35-55 giây cho Rae. Trả DUY NHẤT JSON hợp lệ, không markdown: {"ten":"...","canh":[{"boi":"choNoi","nv1":"anHai","nv2":"baNam","ve1":"vui","ve2":"cuoi","loi":"...","dan":"..."}]}. Đúng 8-10 cảnh. boi chỉ: choNoi,tro,tiem,hem,quan,san,bep,pho,duong,toi. nv1/nv2 chỉ: anHai,baNam,ongTu,coTho,chuBay,beMi,ven,ga,vit,heo. ve1/ve2 chỉ: vui,cuoi,hoang,buon,gian,liec,ngo,me,ngu. loi là một câu tiếng Việt tự nhiên miền Nam, dưới 24 chữ, có biến cố ngay cảnh đầu, cảnh cuối hỏi gắn tên người quen. dan chữ lớn dưới 18 ký tự viết hoa.',
-          user: 'Chủ đề: ' + chuDe });
-        const m = r.script.match(/\{[\s\S]*\}/); const data = JSON.parse(m ? m[0] : r.script);
-        return new Response(JSON.stringify({ ok: true, ...data, usage: r.usage, model: r.model }), { headers: { 'content-type': 'application/json', ...cors } });
+        const SYS = 'Bạn viết cảnh clip hoạt hình 2D Việt dọc 35-55 giây cho Rae. Trả DUY NHẤT JSON hợp lệ, không markdown: {"ten":"...","canh":[{"boi":"choNoi","nv1":"anHai","nv2":"baNam","ve1":"vui","ve2":"cuoi","loi":"...","dan":"..."}]}. Đúng 8-10 cảnh. boi chỉ: choNoi,tro,tiem,hem,quan,san,bep,pho,duong,toi. nv1/nv2 chỉ: anHai,baNam,ongTu,coTho,chuBay,beMi,ven,ga,vit,heo. ve1/ve2 chỉ: vui,cuoi,hoang,buon,gian,liec,ngo,me,ngu. QUAN TRỌNG NHẤT: loi mỗi cảnh là MỘT câu tiếng Việt trọn ý, đủ chủ ngữ và vị ngữ, 8-18 từ, kết thúc bằng dấu chấm, chấm hỏi hoặc chấm than. Không câu cụt, không thiếu chữ, không bỏ lửng, không viết tắt, đọc lên nghe đủ nghĩa một mình. Tiếng miền Nam tự nhiên. Cảnh đầu có biến cố ngay, cảnh cuối hỏi gắn tên người quen. dan là cụm 2-4 từ NGUYÊN VĂN trích từ loi của chính cảnh đó, viết hoa, không thêm chữ ngoài loi. Phụ đề hiện đúng loi nên loi phải đúng chính tả từng chữ.';
+        const demTu = t => String(t||'').trim().split(/\s+/).filter(Boolean).length;
+        const kiem = data => {
+          const loi = [];
+          if (!data || !Array.isArray(data.canh) || data.canh.length < 8 || data.canh.length > 10) loi.push('số cảnh phải 8-10');
+          (data?.canh||[]).forEach((c,i)=>{
+            const t=String(c.loi||'').trim(), n=demTu(t);
+            if (n<8||n>18) loi.push(`cảnh ${i+1} có ${n} từ, cần 8-18`);
+            if (!/[.?!…]$/.test(t)) loi.push(`cảnh ${i+1} thiếu dấu kết thúc câu`);
+            const dan=String(c.dan||'').trim().toLowerCase();
+            if (!dan || !t.toLowerCase().includes(dan)) loi.push(`cảnh ${i+1} chữ lớn không phải cụm nguyên văn trong lời`);
+          });
+          return loi;
+        };
+        let r = await claudeCall(env, { maxTokens: 3000, traCuu: false, system: SYS, user: 'Chủ đề: ' + chuDe });
+        let m = r.script.match(/\{[\s\S]*\}/); let data = JSON.parse(m ? m[0] : r.script);
+        let loiKiem = kiem(data);
+        if (loiKiem.length) {
+          const r2 = await claudeCall(env, { maxTokens: 3000, traCuu: false, system: SYS,
+            user: 'Chủ đề: ' + chuDe + '\nBản trước bị lỗi: ' + loiKiem.join('; ') + '\nViết lại TOÀN BỘ JSON sửa hết các lỗi trên, giữ ý hay của bản trước: ' + JSON.stringify(data) });
+          m = r2.script.match(/\{[\s\S]*\}/); data = JSON.parse(m ? m[0] : r2.script);
+          r = { usage: { input_tokens: (r.usage?.input_tokens||0)+(r2.usage?.input_tokens||0), output_tokens: (r.usage?.output_tokens||0)+(r2.usage?.output_tokens||0) }, model: r2.model };
+          loiKiem = kiem(data);
+        }
+        // chữ lớn lệch nguyên văn thì tự cắt cụm từ lời cho khớp phụ đề
+        (data.canh||[]).forEach(c=>{ const t=String(c.loi||'').trim(); c.loi=t;
+          if (!t.toLowerCase().includes(String(c.dan||'').trim().toLowerCase())) c.dan=t.split(/\s+/).slice(0,3).join(' ').toUpperCase(); });
+        return new Response(JSON.stringify({ ok: true, ...data, canh_bao: loiKiem, usage: r.usage, model: r.model }), { headers: { 'content-type': 'application/json', ...cors } });
       } catch (e) { return new Response(JSON.stringify({ loi: e.message || String(e) }), { status: e.status || 502, headers: { 'content-type': 'application/json', ...cors } }); }
     }
 
