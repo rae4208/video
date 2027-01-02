@@ -626,28 +626,21 @@ function timHinh(i, inp) {
   </div>`;
 }
 
-// ---- tạo ảnh theo nội dung từng Ô: Claude viết prompt, Pollinations sinh ảnh (miễn phí, không key,
-// giới hạn 1 ảnh/45 giây mỗi IP, 768px, có logo góc), lưu vào anh_rieng để dựng dùng đúng ảnh này.
-let ANH_DANG_TAO = false, ANH_LAN_CUOI = 0;
-const cho = ms => new Promise(r => setTimeout(r, ms));
+// ---- tạo ảnh theo nội dung từng Ô: Claude viết prompt, Workers AI FLUX sinh ảnh không logo
+// (miễn phí 10.000 neurons/ngày), lỗi thì worker dự phòng ảnh CC Openverse kèm nguồn/giấy phép.
+// Ảnh lưu vào anh_rieng để dựng dùng đúng ảnh này.
+let ANH_DANG_TAO = false;
 async function promptAnh(cells) {
   const j = await api('/api/prompt-anh', { method: 'POST', body: JSON.stringify({ topic: $('topic').value.trim(), cells }) });
   if (!Array.isArray(j.prompts) || j.prompts.length !== cells.length) throw new Error('Claude trả prompt ảnh không đủ.');
   return j.prompts;
 }
-async function sinhAnhPollinations(prompt) {
-  const wait = Math.max(0, ANH_LAN_CUOI + 46000 - Date.now());
-  if (wait) await cho(wait);
-  for (let lan = 0; lan < 4; lan++) {
-    ANH_LAN_CUOI = Date.now();
-    const seed = Math.floor(Math.random() * 1e9);
-    const u = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + `?width=768&height=768&seed=${seed}&safe=true`;
-    const r = await fetch(u);
-    if (r.ok && (r.headers.get('content-type') || '').includes('image')) return await r.blob();
-    const retry = +(r.headers.get('retry-after') || 0);
-    if (lan === 3) throw new Error('Máy sinh ảnh miễn phí đang bận/giới hạn (1 ảnh mỗi 45 giây), chờ rồi bấm lại.');
-    await cho(Math.max(retry * 1000, 46000));
-  }
+async function sinhAnhContent(prompt) {
+  const j = await api('/api/anh-content', { method: 'POST', body: JSON.stringify({ prompt }) });
+  if (!j.b64) throw new Error('Máy sinh ảnh không trả ảnh.');
+  const bin = atob(j.b64), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return { blob: new Blob([buf], { type: 'image/jpeg' }), nguon: j.nguon, giay_phep: j.giay_phep, trang_nguon: j.trang_nguon };
 }
 async function luuAnhO(i, blob) {
   const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
@@ -667,10 +660,12 @@ async function taoAnhCho(ds, msgEl) {
     const prompts = await promptAnh(cells);
     for (let k = 0; k < ds.length; k++) {
       const el = $('anhMsg' + ds[k]) || msgEl;
-      if (el) el.textContent = `Đang tạo ảnh ${k + 1}/${ds.length} (miễn phí nên mỗi ảnh cách nhau khoảng 45 giây)...`;
-      const blob = await sinhAnhPollinations(prompts[k]);
-      await luuAnhO(ds[k], blob);
-      const el2 = $('anhMsg' + ds[k]); if (el2) el2.textContent = 'Xong. Prompt: ' + prompts[k];
+      if (el) el.textContent = `Đang tạo ảnh ${k + 1}/${ds.length}...`;
+      const anh = await sinhAnhContent(prompts[k]);
+      await luuAnhO(ds[k], anh.blob);
+      const el2 = $('anhMsg' + ds[k]);
+      if (el2) el2.innerHTML = 'Xong · ' + escH(anh.nguon || '') + (anh.giay_phep ? ' · ' + escH(anh.giay_phep) : '') +
+        (anh.trang_nguon ? ' · <a href="' + escH(anh.trang_nguon) + '" target="_blank">nguồn</a>' : '') + '<br>Prompt: ' + escH(prompts[k]);
     }
     if (msgEl) msgEl.textContent = 'Tạo xong ' + ds.length + ' ảnh theo nội dung.';
   } catch (e) { if (msgEl) msgEl.innerHTML = '<span class="warn">' + escH(e.message) + '</span>'; else alert(e.message); }

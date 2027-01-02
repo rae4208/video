@@ -1341,6 +1341,37 @@ export default {
           return json({ ok: true, prompts: prompts.map(x => String(x).slice(0, 900)), usage: r.usage });
         } catch (e) { return err(e.message || String(e), e.status || 502); }
       }
+      // Tạo ảnh theo nội dung: Workers AI FLUX.1 schnell qua binding AI sẵn có (miễn phí
+      // 10.000 neurons/ngày, khoảng 57 ảnh 1024px, không logo/watermark). AI lỗi/hết lượt
+      // thì dự phòng tìm ảnh CC trên Openverse theo từ khóa rút từ prompt, kèm nguồn/giấy phép.
+      if (p === '/api/anh-content' && req.method === 'POST') {
+        const d = await req.json().catch(() => ({}));
+        const prompt = String(d.prompt || '').slice(0, 900);
+        if (!prompt) return err('Thiếu prompt ảnh.');
+        let loiAI = '';
+        if (env.AI) {
+          try {
+            const r = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt, steps: 4 });
+            if (r && r.image) return json({ ok: true, b64: r.image, nguon: 'Workers AI · FLUX.1 schnell', giay_phep: 'Ảnh AI sinh riêng, không logo' });
+            loiAI = 'AI không trả ảnh';
+          } catch (e) { loiAI = String(e && e.message || e).slice(0, 160); }
+        } else loiAI = 'Chưa bật binding AI';
+        try {
+          const q = prompt.replace(/warm hand-drawn cartoon illustration|brown outlines|cel shading|plain warm background|no text|no letters|no numbers|no watermark|no logo/gi, '')
+            .replace(/[^a-zA-Z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2).slice(0, 5).join(' ');
+          const { items } = await timAnhNen(env, q || prompt.slice(0, 60), 'openverse', 1);
+          for (const it of items.slice(0, 6)) {
+            const r = await fetch(it.anh, { headers: { 'user-agent': 'rae-video (xuong video ca nhan)' } });
+            if (!r.ok || !(r.headers.get('content-type') || '').includes('image')) continue;
+            const buf = new Uint8Array(await r.arrayBuffer());
+            if (buf.length < 5000 || buf.length > 8000000) continue;
+            let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+            return json({ ok: true, b64: btoa(bin), nguon: 'Openverse · ' + (it.tac_gia || 'không rõ tác giả'),
+              giay_phep: it.giay_phep, trang_nguon: it.trang_nguon, du_phong: loiAI });
+          }
+          return err('Máy sinh ảnh AI đang lỗi (' + loiAI + ') và Openverse không có ảnh CC khớp. Chờ rồi bấm lại.', 503);
+        } catch (e) { return err('Máy sinh ảnh AI đang lỗi (' + loiAI + '); dự phòng Openverse cũng lỗi: ' + (e.message || e), e.status || 503); }
+      }
       if (p === '/api/claude' && req.method === 'POST') {
         try { return json(await claudeTask(env, await req.json().catch(() => ({})))); }
         catch (e) { return err(e.message || String(e), e.status || 502); }
